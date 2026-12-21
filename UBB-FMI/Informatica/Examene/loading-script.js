@@ -1,179 +1,217 @@
+// ==================================================
+// ÎNCARCĂ EXAMENUL ȘI CREEAZĂ GRILELE
+// Examenul vine din adresă: exam.html?exam=Admitere-2025(iulie)
+// ==================================================
+
 const params = new URLSearchParams(window.location.search);
 const exam = params.get("exam");
 
+const questionsList = document.querySelector(".questions-list");
+const loadingText = document.querySelector(".mesaj");
+
+
+// Creează un element cu o clasă și, dacă e cazul, cu un conținut
+
+function createElement(tag, className, html = "") {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+    element.innerHTML = html;
+
+    return element;
+
+}
+
+
+// ==================================================
+// O GRILĂ
+// ==================================================
+
+function createQuestionCard(questionData) {
+
+    const questionCard = createElement("div", "question-card");
+
+    questionCard.dataset.category = questionData.category;
+
+
+    // Numărul: „20a.” devine „20a”
+
+    const number = String(questionData.questionNumber).replace(/\.$/, "");
+
+    questionCard.dataset.number = number;
+
+
+    // ENUNȚUL COMUN MAI MULTOR GRILE
+
+    const context = questionData.chapterContext || questionData.context;
+
+    if (context) {
+
+        questionCard.appendChild(
+            createElement("div", "question-context", context)
+        );
+
+    }
+
+    if (questionData.questionContextImage) {
+
+        // În JSON, adresa e scrisă pentru paginile de capitole
+
+        const contextImage = document.createElement("img");
+
+        contextImage.src =
+            questionData.questionContextImage.replace("../../Examene/", "");
+
+        contextImage.alt = `Enunțul comun pentru întrebarea ${number}`;
+
+        questionCard.appendChild(
+            imageFrame(contextImage, "question-context-media")
+        );
+
+    }
+
+
+    // NUMĂRUL ȘI ENUNȚUL (imagine la Informatică, text la Matematică)
+
+    const questionHeader = createElement("div", "question-header");
+
+    questionHeader.appendChild(
+        createElement("div", "question-number", number)
+    );
+
+    if (questionData.questionImage) {
+
+        const questionImage = document.createElement("img");
+
+        questionImage.src = questionData.questionImage;
+        questionImage.alt = `Întrebarea ${number}`;
+
+        questionHeader.appendChild(imageFrame(questionImage));
+        questionHeader.appendChild(createZoomButton(questionImage));
+
+    }
+    else {
+
+        questionHeader.appendChild(
+            createElement("p", "question-text", questionData.question)
+        );
+
+    }
+
+    questionCard.appendChild(questionHeader);
+
+    questionCard.appendChild(createElement("div", "question-divider"));
+
+
+    // VARIANTELE
+
+    const answers = createElement("div", "answers");
+
+    questionData.answers.forEach(answerData => {
+
+        const answerOption = createElement("div", "answer-option");
+
+        answerOption.dataset.answer = answerData.answer;
+
+        answerOption.appendChild(
+            createElement("div", "answer-letter", answerData.answer)
+        );
+
+        answerOption.appendChild(
+            createElement("p", "answer-text", answerData.text)
+        );
+
+        answers.appendChild(answerOption);
+
+    });
+
+    questionCard.appendChild(answers);
+
+    return questionCard;
+
+}
+
+
+// ==================================================
+// AȘTEPTĂM FORMULELE, FONTURILE ȘI PRIMA IMAGINE
+// ==================================================
+
+async function typesetMath() {
+
+    while (
+        typeof MathJax === "undefined" ||
+        typeof MathJax.typesetPromise !== "function"
+    ) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+    }
+
+    await MathJax.typesetPromise([questionsList]);
+
+}
+
+function firstImagesReady() {
+
+    const images = [...questionsList.firstElementChild.querySelectorAll("img")];
+
+    return Promise.all(
+        images.map(image => image.decode().catch(() => {}))
+    );
+
+}
+
+
+// ==================================================
+// PORNIRE
+// ==================================================
+
 fetch(`${exam}/exam.json`)
-    .then(response => response.json())
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error(`Nu s-a putut încărca ${exam}: ${response.status}`);
+        }
+
+        return response.json();
+
+    })
+
     .then(async data => {
 
-        document.querySelector(".exam-title").textContent =
-            data.examTitle;
+        document.querySelector(".exam-title").textContent = data.examTitle;
 
-        const questionsList =
-            document.querySelector(".questions-list");
-
-
-        // ==========================================
-        // GENERĂM TOATE ÎNTREBĂRILE
-        // ==========================================
+        document.title = `${data.examTitle} – ${document.title}`;
 
         data.questions.forEach(questionData => {
-
-            const questionCard =
-                document.createElement("div");
-
-            questionCard.classList.add("question-card");
-
-            questionCard.dataset.category =
-                questionData.category;
-
-            if (questionData.context) {
-
-                const context = document.createElement("div");
-
-                context.classList.add("question-context");
-
-                context.innerHTML = questionData.context;
-
-                questionCard.appendChild(context);
-            }
-
-            const questionHeader =
-                document.createElement("div");
-
-            questionHeader.classList.add("question-header");
-
-
-            const questionNumber =
-                document.createElement("div");
-
-            questionNumber.classList.add("question-number");
-
-            questionNumber.textContent =
-                questionData.questionNumber;
-
-
-            questionHeader.appendChild(questionNumber);
-
-            if (questionData.questionImage) {
-
-                const questionImage =
-                    document.createElement("img");
-
-                questionImage.classList.add("question-image");
-
-                questionImage.src =
-                    questionData.questionImage;
-
-                questionHeader.appendChild(questionImage);
-
-            }
-            else {
-
-                const questionText =
-                    document.createElement("p");
-
-                questionText.classList.add("question-text");
-
-                questionText.innerHTML =
-                    questionData.question;
-
-                questionHeader.appendChild(questionText);
-
-            }
-
-            questionCard.appendChild(questionHeader);
-
-
-            const divider =
-                document.createElement("div");
-
-            divider.classList.add("question-divider");
-
-            questionCard.appendChild(divider);
-
-
-            const answers =
-                document.createElement("div");
-
-            answers.classList.add("answers");
-
-
-            questionData.answers.forEach(answerData => {
-
-                
-
-                const answerOption =
-                    document.createElement("div");
-
-                answerOption.classList.add("answer-option");
-
-                answerOption.dataset.answer =
-                    answerData.answer;
-
-
-                const answerLetter =
-                    document.createElement("div");
-
-                answerLetter.classList.add("answer-letter");
-
-                answerLetter.textContent =
-                    answerData.answer;
-
-
-                const answerText =
-                    document.createElement("p");
-
-                answerText.classList.add("answer-text");
-
-                answerText.innerHTML =
-                    answerData.text;
-
-
-                answerOption.appendChild(answerLetter);
-                answerOption.appendChild(answerText);
-                if (answerData.image) {
-
-                    const answerImage =
-                        document.createElement("img");
-
-                    answerImage.classList.add("answer-image");
-
-                    answerImage.src =
-                        answerData.image;
-
-                    answerOption.appendChild(answerImage);
-                }
-
-                answers.appendChild(answerOption);
-
-            });
-
-
-            questionCard.appendChild(answers);
-
-            questionsList.appendChild(questionCard);
-
+            questionsList.appendChild(createQuestionCard(questionData));
         });
 
 
-        // ==========================================
-        // AȘTEPTĂM CA MATHJAX SĂ TERMINE
-        // ==========================================
+        // Examenul apare când e gata; după 8 secunde îl arătăm oricum
 
-        while (
-            typeof MathJax === "undefined" ||
-            typeof MathJax.typesetPromise !== "function"
-        ) {
-            await new Promise(resolve => setTimeout(resolve, 50));
-        }
-
-        const elementsToTypeset = [
-            ...document.querySelectorAll(".question-card"),
-        ];
-
-        await MathJax.typesetPromise(elementsToTypeset);
+        await Promise.race([
+            Promise.all([
+                typesetMath(),
+                document.fonts.ready,
+                firstImagesReady()
+            ]),
+            new Promise(resolve => setTimeout(resolve, 8000))
+        ]);
 
         initExam(data);
 
+        loadingText.remove();
+
+        questionsList.classList.remove("in-pregatire");
+
+    })
+
+    .catch(error => {
+
+        console.error("EROARE LA ÎNCĂRCAREA EXAMENULUI:", error);
+
+        loadingText.textContent =
+            "Examenul nu s-a putut încărca. Întoarce-te la lista de examene.";
 
     });

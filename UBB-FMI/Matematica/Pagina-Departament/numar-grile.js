@@ -11,10 +11,10 @@ const examene = [
     "../Examene/Admitere-2023(iulie)/exam.json",
     "../Examene/Concurs-2023/exam.json",
     "../Examene/Admitere-2022(septembrie)/exam.json",
-    "../Examene/Admitere-2022(septembrie)/exam.json",
+    "../Examene/Admitere-2022(iulie)/exam.json",
     "../Examene/Concurs-2022/exam.json",
     "../Examene/Admitere-2021(septembrie)/exam.json",
-    "../Examene/Admitere-2021(septembrie)/exam.json",
+    "../Examene/Admitere-2021(iulie)/exam.json",
     "../Examene/Concurs-2021/exam.json",
     
     "../Grile-Capitole/Trigonometrie/exam.json",

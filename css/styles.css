@@ -12,11 +12,13 @@
    - Aici schimbi: marimi de text, spatii, forme, pozitii.
 
    Cuprins:
-     1. Baza            5. Hero: text si statistici
-     2. Butoane         6. Hero: ilustratia
-     3. Hero: fundal    7. Sectiunea cu facultati
-     4. Header          8. Footer
-                        9. Telefon / ecrane mici
+     1. Baza            4. Hero: text si statistici
+     2. Butoane         5. Hero: ilustratia
+     3. Hero: fundal    6. Sectiunea cu facultati
+                        7. Header si footer (doar homepage)
+                        8. Telefon / ecrane mici
+
+   Headerul si footerul sunt in layout.css (comune tuturor paginilor).
    ========================================================================== */
 
 
@@ -44,7 +46,9 @@ html {
 /* Setarile de baza ale paginii: fundal, culoare text, font, marime text */
 body {
   margin: 0;                            /* scoate marginea implicita */
-  background: var(--bg);                /* culoare din tokens.css */
+  /* Degrade: culoarea paginii sus, albastru spre footer (culoarea de jos: --bg-end) */
+  --bg-end: #cfe3fc;
+  background: var(--bg) linear-gradient(to bottom, var(--bg) 50%, var(--bg-end));
   color: var(--ink);                    /* culoarea textului */
   font-family: var(--sans);             /* fontul principal (DM Sans) */
   font-size: 17px;                      /* marimea textului normal */
@@ -66,13 +70,14 @@ a {
   border-radius: 8px;
 }
 
-/* ".wrap" = containerul care tine continutul centrat, maxim 1160px latime.
+/* ".wrap" = containerul care tine continutul centrat (latimea e in tokens.css).
    Il vezi in HTML ca <div class="wrap"> */
 .wrap {
-  max-width: 1160px;
+  max-width: var(--wrap);
   margin: 0 auto;      /* "auto" pe laterale = centrat */
-  padding: 0 28px;     /* spatiu pe margini */
+  padding: 0 var(--gutter);     /* spatiu pe margini */
 }
+:root[data-theme="dark"] body { --bg-end: #152a5a; }
 
 
 /* ==========================================================================
@@ -130,7 +135,7 @@ a {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Continutul real (header + text) sta deasupra luminilor si texturii */
+/* Continutul real (textul) sta deasupra luminilor si texturii */
 .top > .wrap {
   position: relative;
   z-index: 2;
@@ -160,14 +165,15 @@ a {
   filter: blur(72px);       /* il face neclar */
   will-change: transform;
 }
+/* "50%" = mijlocul paginii: luminile raman langa ilustratie la orice latime. */
 /* Fiecare cerc: marime, pozitie, culoare (din tokens), transparenta, miscare */
-.aura .o1 { width: 540px; height: 540px; right: clamp(0px, 5vw, 150px); top: -10px;
+.aura .o1 { width: 540px; height: 540px; right: calc(50% - 640px); top: -10px;
             background: var(--orb-1); opacity: var(--o1);
             animation: drift 15s ease-in-out infinite alternate; }
-.aura .o2 { width: 380px; height: 380px; right: clamp(260px, 26vw, 520px); top: 330px;
+.aura .o2 { width: 380px; height: 380px; right: calc(50% - 160px); top: 330px;
             background: var(--orb-2); opacity: var(--o2);
             animation: drift 19s ease-in-out infinite alternate-reverse; }
-.aura .o3 { width: 460px; height: 460px; right: -120px; top: 250px;
+.aura .o3 { width: 460px; height: 460px; right: calc(50% - 760px); top: 250px;
             background: var(--orb-3); opacity: var(--o3);
             animation: drift 17s ease-in-out infinite alternate; }
 .aura .o4 { width: 420px; height: 420px; left: -160px; top: 360px;
@@ -181,81 +187,16 @@ a {
 
 
 /* ==========================================================================
-   4. HEADER - logo, meniu, butoane
+   4. HERO: textul de prezentare si statisticile
    ========================================================================== */
 
-/* Bara de sus: logo in stanga, meniu la mijloc, butoane in dreapta */
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;   /* imparte spatiul intre cele 3 parti */
-  gap: 20px;
-  padding: 22px 0;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 16px;                        /* spatiu intre desen si text */
-  font-weight: 700;
-  font-size: 23px;
-  letter-spacing: -.015em;
-}
-.logo svg { flex: none; }           /* desenul logo nu se micsoreaza */
-
-/* Meniul: Facultati, Materii, Examene, Despre noi */
-header nav {
-  display: flex;
-  gap: 34px;
-  font-weight: 500;
-  font-size: 15.5px;
-}
-header nav a:hover { color: var(--accent); }
-
-/* ".hr" = grupul din dreapta: buton tema + Autentificare + Inregistrare */
-.hr {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.hr .btn {
-  padding: 10px 22px;
-  font-size: 15px;
-  border: 1.5px solid transparent;
-}
-/* ".btn-o" = butonul cu contur (Autentificare) */
-.hr .btn-o {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: transparent;
-}
-.hr .btn-o:hover { background: var(--soft); }
-
-/* Butonul rotund pentru tema (luna / soare) */
-.theme {
+/* Doua coloane: textul (maxim 560px) si ilustratia, care ocupa locul ramas */
+.hero {
   display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--badge);
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color .15s;
+  grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+  align-items: start;     /* textul si ilustratia incep de sus, aproape de header */
+  padding: 16px 0 0;
 }
-.theme:hover { border-color: var(--accent); }
-/* Arata soarele SAU luna, in functie de tema (vezi --sun / --moon in tokens.css) */
-.theme .sun  { display: var(--sun); }
-.theme .moon { display: var(--moon); }
-
-
-/* ==========================================================================
-   5. HERO: textul de prezentare si statisticile
-   ========================================================================== */
-
-.hero { padding: 34px 0 0; }
-.hero > div { max-width: 560px; }     /* coloana de text nu se intinde pe toata latimea */
 
 /* Eticheta mica de deasupra titlului ("Pregatirea pentru admitere incepe aici") */
 .badge {
@@ -292,11 +233,11 @@ h1 span {
   font-size: 19px;
   color: var(--muted);
   max-width: 26em;
-  margin: 0 0 34px;
+  margin: 0 0 28px;
 }
 
 /* Randul cu cele 3 statistici (Grile, Examene, Focus pe tine) */
-.stats { display: flex; margin: 48px 0 44px; }
+.stats { display: flex; margin: 36px 0 32px; }
 .stat {
   display: flex;
   align-items: center;
@@ -319,37 +260,40 @@ h1 span {
 
 
 /* ==========================================================================
-   6. HERO: ilustratia (cladirea cu toca)
+   5. HERO: ilustratia (cladirea cu toca)
    Desenul e un SVG scris direct in index.html, ca sa poata prelua culorile
    din tokens.css. Aici doar il pozitionam.
    ========================================================================== */
 
+/* E a doua coloana din .hero, deci ramane aliniata cu continutul la orice zoom */
 .scene {
-  position: absolute;                   /* plutitor in dreapta hero-ului */
-  z-index: 1;
-  right: clamp(10px, 6vw, 150px);
-  top: 60px;
-  width: min(43vw, 540px);
+  --disc-1: #ffffff;  --disc-2: #cfe3fb;   /* discul din spatele cladirii */
+  justify-self: end;
+  width: 580px;
+  margin-top: -26px;                    /* toca incepe la nivelul mesajului de bun venit */
+  margin-bottom: 10px;
+  /* Iese cu 90px in dreapta continutului; pe ferestre inguste mai putin, ca sa nu depaseasca ecranul */
+  margin-right: clamp(-90px, calc(570px - 50vw), -16px);
   pointer-events: none;
 }
+:root[data-theme="dark"] .scene { --disc-1: #35599f;  --disc-2: #14244c; }
 .scene-svg {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 26px 40px var(--scene-shadow));  /* umbra */
   /* partea de jos a desenului dispare lin */
-  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
-  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 93%, transparent);
+  mask-image: linear-gradient(to bottom, #000 93%, transparent);
 }
 /* In tema inchisa, cladirea are o usoara stralucire (--glow e transparent la tema deschisa) */
 .scene .bld { filter: drop-shadow(0 0 6px var(--glow)); }
 
 
 /* ==========================================================================
-   7. SECTIUNEA CU FACULTATI
+   6. SECTIUNEA CU FACULTATI
    ========================================================================== */
 
-section { padding: 84px 0 0; }
+section { padding: 72px 0 84px; }
 
 /* Textul mic de deasupra titlului, cu liniuta ("ALEGE FACULTATEA") */
 .kicker {
@@ -386,12 +330,13 @@ h2 {
   max-width: 36em;
 }
 
-/* ".facs" = grila cu cardurile. "auto-fill" = cate carduri incap pe rand
-   (fiecare minim 310px lat), restul trece pe randul urmator. */
+/* ".facs" = grila cu cardurile. "auto-fit" = cardurile impart tot randul
+   (fiecare minim 310px lat), restul trec pe randul urmator. */
 .facs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
   gap: 22px;
+  max-width: 862px;                     /* doua carduri de 420px; pentru trei pe rand: 1104px */
 }
 
 /* ".fac" = un card de facultate.
@@ -404,10 +349,10 @@ h2 {
   display: flex;
   flex-direction: column;
   padding: 30px 30px 24px;
-  min-height: 320px;
   border-radius: 22px;
   border: 1px solid var(--card-line);
-  background: linear-gradient(160deg, var(--card1) 45%, rgba(var(--c), .06));
+  /* var(--bg) dedesubt: degradeul paginii nu se vede prin card */
+  background: linear-gradient(160deg, var(--card1) 45%, rgba(var(--c), .06)) var(--bg);
   box-shadow: 0 12px 30px -20px var(--shadow);
   transition: transform .2s, box-shadow .2s, border-color .2s;
 }
@@ -417,39 +362,12 @@ h2 {
   border-color: rgba(var(--c), .45);
   box-shadow: 0 22px 40px -22px rgba(var(--c), .5);
 }
-/* Cele 2 "pete" colorate decorative din coltul cardului */
-.fac::before, .fac::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  background: rgba(var(--c), .15);
-}
-.fac::before {
-  top: -40px; right: -30px;
-  width: 170px; height: 140px;
-  border-radius: 58% 42% 55% 45% / 52% 60% 40% 48%;
-}
-.fac::after {
-  top: -26px; right: 84px;
-  width: 70px; height: 58px;
-  border-radius: 50%;
-  background: rgba(var(--c), .09);
-}
-
 /* CULORILE FIECARUI CARD. Fiecare facultate are o clasa (ubb, utcn).
-   --ubb / --utcn si --ubb-ink / --utcn-ink se definesc in tokens.css.
+   --ubb si --utcn se definesc in tokens.css.
    Pentru o facultate noua: adaugi aici o linie la fel. */
-.fac.ubb  { --c: var(--ubb);  --ink2: var(--ubb-ink); }
-.fac.utcn { --c: var(--utcn); --ink2: var(--utcn-ink); }
+.fac.ubb  { --c: var(--ubb); }
+.fac.utcn { --c: var(--utcn); }
 
-/* Iconita cladirii din card */
-.fac .ico {
-  display: block;
-  width: 70px;
-  height: 56px;
-  color: var(--ink2);
-  margin-bottom: 22px;
-}
 /* Numele scurt (UBB, UTCN) */
 .fac strong {
   display: block;
@@ -462,7 +380,6 @@ h2 {
 /* Numele complet al facultatii (".d" = descriere) */
 .fac .d {
   display: block;
-  max-width: 15em;
   font-size: 17px;
   line-height: 1.4;
   color: var(--muted);
@@ -470,6 +387,8 @@ h2 {
   font-weight: 500;
   text-wrap: balance;
 }
+/* Numele universitatii */
+.fac .uni { font-size: 14.5px; line-height: 1.5; color: var(--muted); margin-top: 2px; }
 /* Etichetele "Matematica", "Informatica" */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
 .chips span {
@@ -486,8 +405,8 @@ h2 {
 .fac .foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;                      /* pe telefon "Explorează" trece pe randul urmator */
+  gap: 12px 18px;
   padding-top: 18px;
   border-top: 1px solid rgba(var(--c), .2);
 }
@@ -498,65 +417,78 @@ h2 {
   font-size: 14.5px;
   color: var(--ink);
   font-weight: 600;
+  white-space: nowrap;
 }
 .fac .n svg { color: rgb(var(--c)); }
-.fac .go { font-weight: 700; font-size: 15px; color: var(--accent); }
+.fac .go { margin-left: auto; font-weight: 700; font-size: 15px; color: var(--accent); }
 
 
 /* ==========================================================================
-   8. FOOTER
+   7. HEADER SI FOOTER - ajustari doar pentru homepage
+   Baza este in layout.css. Dupa ce stabilim forma finala, mutam regulile acolo.
    ========================================================================== */
 
-footer {
-  margin-top: 84px;
-  background: var(--foot);
-  color: var(--foot-ink);
-  font-size: 14px;
+/* Logo-ul sta in stanga, iar tema si butoanele de cont in dreapta */
+.site-header .site-logo { margin-right: auto; }
+@media (min-width: 821px) {
+  .site-header .site-menu { flex: none; }
 }
-footer .wrap {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;                      /* pe ecran ingust, elementele trec pe randul urmator */
-  padding-top: 28px;
-  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+
+/* Logo-ul din footer are aceleasi proportii ca cel din header */
+footer.site-footer .site-logo {
+  gap: 16px;
+  font-size: 23px;
+  /* Aceleasi nuante ca in header (albastru inchis -> albastru deschis), putin
+     mai luminoase, fiindca navy-ul din header nu s-ar vedea pe fundalul inchis */
+  --la: #4f7bd6;
+  --lx: #7da2ee;
 }
-/* Logo din footer: culori proprii, mai deschise (fundalul e inchis) */
-footer .logo { gap: 14px; color: #fff; font-size: 20px; --la: #9cc2ff; --lx: #c3d9ff; }
-footer nav   { display: flex; gap: 28px; font-weight: 500; }
-footer a:hover { color: #fff; }
+/* In tema inchisa: exact culorile din header */
+:root[data-theme="dark"] footer.site-footer .site-logo { --la: #8fb8ff; --lx: #a9c8ff; }
+/* Copyright-ul: doua randuri, la dreapta pe desktop si la stanga pe telefon */
+.site-footer .copy { text-align: right; }
+@media (max-width: 820px) {
+  footer.site-footer .site-logo { gap: 12px; font-size: 20px; }
+  .site-footer .copy { text-align: left; }
+}
 
 
 /* ==========================================================================
-   9. TELEFON / ECRANE MICI
+   8. TELEFON / ECRANE MICI
    "@media (max-width: X)" = regulile dinauntru se aplica DOAR cand ecranul
    are latimea maxim X pixeli. Se suprapun peste regulile de mai sus.
    ========================================================================== */
 
-/* Tableta / ecran mediu: ilustratia coboara sub text, pe tot randul */
-@media (max-width: 980px) {
-  .scene { position: relative; z-index: 1; top: 0; right: auto; width: min(86vw, 460px); margin: 0 auto; }
-  .aura .o1 { right: -80px; top: 380px; }
-  .aura .o2 { right: auto; left: -80px; top: 560px; }
-  .aura .o3 { top: 520px; }
+/* Laptop mic: titlul ocupa mai putine randuri, deci si ilustratia e mai mica */
+@media (max-width: 1300px) {
+  .scene { width: 41vw; }
 }
 
-/* Ecran mic: meniul din header dispare, statisticile se pot rupe pe 2 randuri */
+/* Tableta / ecran mediu: ilustratia coboara sub text, pe tot randul */
+@media (max-width: 980px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero > div:first-child { max-width: 560px; }
+  .scene { width: 100%; max-width: 460px; margin: 0 auto; }
+  .aura .o1 { right: -80px; top: 380px; }
+  .aura .o2 { right: auto; left: -80px; top: 560px; }
+  .aura .o3 { right: -120px; top: 520px; }
+  /* In tema inchisa luminile ajung sub text; le slabim ca textul sa ramana lizibil */
+  :root[data-theme="dark"] .aura { opacity: .4; }
+}
+
+/* Mobil: fara ilustratie, iar statisticile se pot rupe pe 2 randuri */
 @media (max-width: 820px) {
-  header nav { display: none; }
-  .stats { flex-wrap: wrap; gap: 18px 0; }
+  .scene { display: none; }             /* pe mobil nu afisam ilustratia */
+  .stats { flex-wrap: wrap; gap: 18px 0; margin: 32px 0 24px; }
+  section { padding-top: 32px; }        /* mai putin spatiu pana la "Alege facultatea" */
   .stat { padding: 0 20px; }
 }
 
-/* Telefon: butonul de tema dispare, butoanele si logo se micsoreaza */
+/* Telefon: statisticile stau mai apropiate, a treia singura pe randul 2, centrata */
 @media (max-width: 560px) {
-  .theme { display: none; }
-  .hr { gap: 8px; }
-  .hr .btn { padding: 8px 14px; font-size: 14px; }
-  .logo { font-size: 20px; gap: 12px; }
+  .stats { justify-content: center; }
   .stat { padding: 0 14px; }
-  footer nav { gap: 18px; }
+  .stat:last-child { flex-basis: 100%; justify-content: center; border-left: 0; }
 }
 
 /* Pentru cei care au dezactivat animatiile in sistem: oprim miscarea */

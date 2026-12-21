@@ -33,6 +33,14 @@
   --sans:  "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* text normal */
   --serif: "Newsreader", Georgia, "Times New Roman", serif;                      /* titluri */
 
+  /* ---------- DIMENSIUNI SI SPATIERI COMUNE ---------- */
+  --wrap:   1160px;    /* latimea maxima a continutului */
+  --gutter: 28px;      /* marginea din stanga si dreapta (pe telefon: vezi sectiunea 3) */
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 20px;
+  --radius-pill: 999px;   /* colturi complet rotunjite (butoane) */
+
   /* ---------- PALETA SITE-ULUI (cele mai importante culori) ---------- */
   --accent: #1f3a8a;   /* linkuri, titlul evidentiat, accente */
   --btn:    #1b2f6e;   /* butonul principal (Inregistrare, Incepe...) */
@@ -152,4 +160,12 @@
   /* Lumini si textura, mai intense pe fundal inchis */
   --o1: .60;  --o2: .40;  --o3: .46;  --o4: .26;
   --grain: .45;
+}
+
+
+/* ==========================================================================
+   3. TELEFON - margini laterale mai mici
+   ========================================================================== */
+@media (max-width: 560px) {
+  :root { --gutter: 20px; }
 }

@@ -33,6 +33,14 @@ console.log("Categoria selectată:", category);
 
 
 // ==================================================
+// DUPĂ CÂTE ÎNCERCĂRI APARE BUTONUL
+// „Afișează răspunsul corect”
+// ==================================================
+
+const INCERCARI_PANA_LA_RASPUNS = 2;
+
+
+// ==================================================
 // ÎNCĂRCĂM TOATE JSON-URILE
 // ==================================================
 
@@ -206,7 +214,14 @@ Promise.all(
 
     function showQuestion(index) {
 
-        questionsList.innerHTML = "";
+        // Grila nouă se construiește ascuns, lângă cea veche.
+        // Le schimbăm abia când e gata (vezi showWhenReady)
+
+        const page = document.createElement("div");
+
+        page.classList.add("in-pregatire");
+
+        questionsList.appendChild(page);
 
 
         const questionData =
@@ -232,7 +247,7 @@ Promise.all(
             questionData.source;
 
 
-        questionsList.appendChild(source);
+        page.appendChild(source);
 
         if (question.author) {
 
@@ -246,7 +261,7 @@ Promise.all(
             author.textContent =
                 `Autor: ${question.author}`;
 
-            questionsList.appendChild(author);
+            page.appendChild(author);
 
         }
 
@@ -469,12 +484,40 @@ Promise.all(
         );
 
 
+        // ==================================================
+        // MESAJ + „AFIȘEAZĂ RĂSPUNSUL CORECT”
+        // ==================================================
+
+        const feedback = document.createElement("div");
+
+        feedback.classList.add("feedback");
+
+        feedback.hidden = true;
+
+
+        const feedbackText = document.createElement("p");
+
+        feedbackText.setAttribute("role", "status");
+
+
+        const revealButton = document.createElement("button");
+
+        revealButton.classList.add("reveal-button");
+
+        revealButton.textContent = "Afișează răspunsul corect";
+
+
+        feedback.append(feedbackText, revealButton);
+
+        questionCard.appendChild(feedback);
+
+
         questionGroup.appendChild(
             questionCard
         );
 
 
-        questionsList.appendChild(
+        page.appendChild(
             questionGroup
         );
 
@@ -537,7 +580,7 @@ Promise.all(
         );
 
 
-        questionsList.appendChild(
+        page.appendChild(
             buttonsContainer
         );
 
@@ -552,65 +595,77 @@ const answerOptions =
     );
 
 
+// Starea grilei curente (o ia de la capăt când grila e afișată din nou)
+
+let attempts = 0;         // încercări greșite sau incomplete
+let lastChecked = "";     // ultima combinație verificată
+let canReveal = false;    // se poate afișa răspunsul corect?
+let locked = false;       // răspunsul corect a fost afișat
+
+
+// „Verifică răspunsul” se poate apăsa doar dacă e bifat ceva
+// (sau când a devenit „Încearcă din nou”)
+
+function updateCheckButton() {
+
+    checkButton.textContent =
+        locked ? "Încearcă din nou" : "Verifică răspunsul";
+
+    checkButton.disabled =
+        !locked &&
+        !questionCard.querySelector(".answer-letter.selected");
+
+}
+
+updateCheckButton();
+
+
+function showFeedback(text, extraClass = "") {
+
+    feedbackText.textContent = text;
+
+    feedbackText.className = `feedback-text ${extraClass}`;
+
+    feedbackText.hidden = !text;
+
+    revealButton.hidden = !canReveal;
+
+    feedback.hidden = !text && !canReveal;
+
+}
+
+
 answerOptions.forEach(option => {
 
     option.addEventListener(
         "click",
         () => {
 
-            // ------------------------------------------
-            // ȘTERGEM REZULTATUL VECHI
-            // ------------------------------------------
-
-            answerOptions.forEach(opt => {
-
-                const l =
-                    opt.querySelector(
-                        ".answer-letter"
-                    );
-
-                l.classList.remove(
-                    "correct"
-                );
-
-                l.classList.remove(
-                    "wrong"
-                );
-
-                l.classList.remove(
-                    "correct-unselected"
-                );
-
-            });
+            if (locked) {
+                return;
+            }
 
 
             // ------------------------------------------
             // SELECTARE / DESELECTARE
+            // Doar varianta apăsată își pierde culoarea;
+            // celelalte rămân colorate până la verificare
             // ------------------------------------------
 
             const letter =
-                option.querySelector(
-                    ".answer-letter"
-                );
+                option.querySelector(".answer-letter");
+
+            letter.classList.remove("correct", "wrong");
+
+            letter.classList.toggle("selected");
+
+            updateCheckButton();
 
 
-            letter.classList.toggle(
-                "selected"
-            );
+            // Mesajul vechi nu mai e valabil
 
+            showFeedback("");
 
-            // ------------------------------------------
-            // VERIFICĂM DACĂ MAI EXISTĂ
-            // RĂSPUNSURI SELECTATE
-            // ------------------------------------------
-
-            const selectedAnswers =
-                questionCard.querySelectorAll(
-                    ".answer-letter.selected"
-                );
-
-
-            
         }
     );
 
@@ -624,6 +679,36 @@ answerOptions.forEach(option => {
         checkButton.addEventListener(
             "click",
             () => {
+
+                // ------------------------------------------
+                // „ÎNCEARCĂ DIN NOU”: grila o ia de la capăt
+                // ------------------------------------------
+
+                if (locked) {
+
+                    answerOptions.forEach(option => {
+
+                        option.querySelector(".answer-letter")
+                            .classList.remove(
+                                "selected",
+                                "correct",
+                                "wrong",
+                                "correct-unselected"
+                            );
+
+                    });
+
+                    locked = false;
+                    lastChecked = "";
+
+                    questionCard.classList.remove("blocat");
+
+                    updateCheckButton();
+
+                    return;
+
+                }
+
 
                 const correctAnswers =
                     questionData.correctAnswer;
@@ -705,78 +790,106 @@ answerOptions.forEach(option => {
 
 
                 // ------------------------------------------
-                // AFIȘĂM REZULTATUL
+                // COLORĂM DOAR VARIANTELE BIFATE
+                // (răspunsul corect nu se arată încă)
                 // ------------------------------------------
 
                 answerOptions.forEach(option => {
 
                     const letter =
-                        option.querySelector(
-                            ".answer-letter"
-                        );
+                        option.querySelector(".answer-letter");
 
-                    const answer =
-                        option.dataset.answer;
-
-
-                    // --------------------------------------
-                    // RĂSPUNS CORECT
-                    // --------------------------------------
-
-                    if (
-                        correctAnswers.includes(
-                            answer
-                        )
-                    ) {
-
-                        // Corect și selectat
-
-                        if (
-                            letter.classList.contains(
-                                "selected"
-                            )
-                        ) {
-
-                            letter.classList.add(
-                                "correct"
-                            );
-
-                        }
-
-
-                        // Corect, dar neselectat
-
-                        else {
-
-                            letter.classList.add(
-                                "correct-unselected"
-                            );
-
-                        }
-
+                    if (!letter.classList.contains("selected")) {
+                        return;
                     }
 
-
-                    // --------------------------------------
-                    // RĂSPUNS GREȘIT ȘI SELECTAT
-                    // --------------------------------------
-
-                    else if (
-                        letter.classList.contains(
-                            "selected"
-                        )
-                    ) {
-
-                        letter.classList.add(
-                            "wrong"
-                        );
-
-                    }
+                    letter.classList.add(
+                        correctAnswers.includes(option.dataset.answer)
+                            ? "correct"
+                            : "wrong"
+                    );
 
                 });
 
+
+                // ------------------------------------------
+                // MESAJUL
+                // ------------------------------------------
+
+                const goodCount =
+                    selectedAnswers.filter(
+                        answer => correctAnswers.includes(answer)
+                    ).length;
+
+                const complete =
+                    goodCount === selectedAnswers.length &&
+                    goodCount === correctAnswers.length;
+
+
+                // Aceeași combinație verificată de două ori
+                // se numără o singură dată
+
+                const combination = selectedAnswers.join("");
+
+                if (!complete && combination !== lastChecked) {
+                    attempts++;
+                }
+
+                lastChecked = combination;
+
+                canReveal =
+                    !complete &&
+                    attempts >= INCERCARI_PANA_LA_RASPUNS;
+
+
+                if (complete) {
+                    showFeedback("Corect!", "bine");
+                }
+                else if (goodCount > 0) {
+                    showFeedback("Parțial corect!", "partial");
+                }
+                else {
+                    showFeedback("Greșit!", "rau");
+                }
+
             }
         );
+
+
+        // ==================================================
+        // AFIȘEAZĂ RĂSPUNSUL CORECT
+        // ==================================================
+
+        revealButton.addEventListener("click", () => {
+
+            answerOptions.forEach(option => {
+
+                const letter = option.querySelector(".answer-letter");
+
+                const isCorrect =
+                    questionData.correctAnswer.includes(option.dataset.answer);
+
+                const isSelected = letter.classList.contains("selected");
+
+                letter.classList.toggle("correct", isCorrect && isSelected);
+                letter.classList.toggle("wrong", !isCorrect && isSelected);
+                letter.classList.toggle("correct-unselected", isCorrect && !isSelected);
+
+            });
+
+            // Grila se blochează până la „Încearcă din nou”
+
+            attempts = 0;
+            canReveal = false;
+            locked = true;
+
+            questionCard.classList.add("blocat");
+
+            updateCheckButton();
+
+            showFeedback("");
+
+        });
 
 
         // ==================================================
@@ -841,7 +954,43 @@ answerOptions.forEach(option => {
         // MATHJAX
         // ==================================================
 
-        typesetMath(questionGroup);
+        showWhenReady(page, typesetMath(questionGroup));
+
+    }
+
+
+    // ==================================================
+    // SCHIMBĂM GRILA CÂND E GATA
+    // Așteptăm formulele și imaginile, ca să nu se vadă cum
+    // se încarcă. Dacă durează prea mult, o arătăm oricum:
+    // după 6 secunde prima grilă (până atunci scrie „Se încarcă
+    // grilele…”), după 2 secunde celelalte.
+    // ==================================================
+
+    async function showWhenReady(page, mathReady) {
+
+        const imagesReady =
+            [...page.querySelectorAll("img")].map(
+                image => image.decode().catch(() => {})
+            );
+
+        const isFirst = questionsList.querySelector(".mesaj") !== null;
+
+        await Promise.race([
+            Promise.all([mathReady, document.fonts.ready, ...imagesReady]),
+            new Promise(resolve => setTimeout(resolve, isFirst ? 6000 : 2000))
+        ]);
+
+        // Între timp s-a apăsat din nou: rămâne doar ultima grilă
+
+        if (page !== questionsList.lastElementChild) {
+            page.remove();
+            return;
+        }
+
+        page.classList.remove("in-pregatire");
+
+        questionsList.replaceChildren(page);
 
     }
 
@@ -897,5 +1046,8 @@ answerOptions.forEach(option => {
         "EROARE LA ÎNCĂRCAREA GRILELOR:",
         error
     );
+
+    questionsList.innerHTML =
+        "<p class=\"mesaj\">Grilele nu s-au putut încărca. Reîncarcă pagina.</p>";
 
 });
