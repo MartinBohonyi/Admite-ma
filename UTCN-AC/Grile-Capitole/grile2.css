@@ -1,0 +1,96 @@
+/* Grile (Analiză etc.): stil nou, scris pe clasele generate de grile-script2.js.
+   Construit peste variables / base / header / hero / responsive. */
+:root{--g-bg:#fff;--g-tint:#f3f7fd;--g-sh:rgba(28,42,122,.08);--g-sh2:rgba(28,42,122,.16);--ok:#0f9d63;--ok-bg:#e6f6ee;--bad:#d6334a}
+:root[data-theme="dark"]{--g-bg:#152049;--g-tint:#1b2a5c;--g-sh:rgba(0,0,0,.25);--g-sh2:rgba(0,0,0,.4);--ok:#2fcf8a;--ok-bg:rgba(47,207,138,.14);--bad:#ff6b7a}
+
+/* Hero compact, centrat */
+.hero{min-height:0;padding-bottom:12px;
+  background:radial-gradient(ellipse 55% 62% at 50% 40%,var(--glow),transparent 70%),linear-gradient(180deg,var(--hero1),var(--bg))}
+.titles{text-align:center;padding:28px 0 40px}
+.titles .uni{margin:0 0 10px;font:600 clamp(25px,4vw,48px)/1.15 Newsreader,Georgia,serif;color:var(--acc)}
+.titles .facl{margin:0;font:500 clamp(15px,1.8vw,20px)/1.3 "DM Sans",system-ui,sans-serif;letter-spacing:.01em;color:var(--mut)}
+.titles h1{margin:22px 0 0;font:600 clamp(26px,3.4vw,40px)/1.15 Newsreader,Georgia,serif;letter-spacing:-.5px;color:var(--ink);text-wrap:balance}
+
+main{padding:0 0 76px}
+.grila{max-width:960px;margin:0 auto}
+.divider{height:1px;background:var(--line);margin:8px 0 32px}
+
+/* Sursă și autor */
+.question-source{margin:0 0 18px;font:italic 500 clamp(26px,3vw,32px)/1.25 Newsreader,Georgia,serif;color:var(--ink)}
+.question-author{margin:-8px 0 18px;font:italic 400 20px/1.3 Newsreader,Georgia,serif;color:var(--mut)}
+
+/* Cardul: .question-group = context + întrebare + variante */
+.question-group{background:var(--g-bg);border:1px solid var(--line);border-radius:20px;padding:40px 32px 36px;
+  box-shadow:0 1px 2px var(--g-sh),0 10px 30px var(--g-sh)}
+.question-context{margin:0 0 26px;font:500 clamp(19px,2.1vw,23px)/1.6 Newsreader,Georgia,serif;color:var(--ink)}
+.question-header{display:flex;align-items:center;gap:22px}
+.question-number{flex:none;box-sizing:border-box;width:56px;height:56px;border-radius:12px;background:var(--btn);color:var(--btnt);
+  display:grid;place-items:center;padding-top:7px;font:600 26px/1 Newsreader,Georgia,serif;font-variant-numeric:lining-nums}
+.question-text{margin:0;font:500 clamp(19px,2.1vw,23px)/1.5 Newsreader,Georgia,serif;color:var(--ink)}
+.question-divider{height:1px;background:var(--line);margin:28px 0 0}
+
+/* Variante: fără casete, doar litera în cerc + conținut */
+.answers{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:28px}
+.answer-option{display:flex;align-items:center;gap:14px;max-width:100%;padding:4px 0;cursor:pointer;
+  font:500 20px/1.2 Newsreader,Georgia,serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.answer-text{margin:0;min-width:0}
+.answer-letter{flex:none;box-sizing:border-box;width:40px;height:40px;border-radius:50%;border:2px solid var(--bord);background:var(--g-bg);color:var(--bord);
+  display:grid;place-items:center;padding-top:6px;font:700 18px/1 Newsreader,Georgia,serif;user-select:none;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .2s,color .2s,border-color .2s}
+.answer-option:hover .answer-letter{transform:scale(1.06);box-shadow:0 3px 8px var(--g-sh2);background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+/* stări (clasele puse de JS pe .answer-letter) */
+.answer-option .answer-letter.selected{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.answer-option .answer-letter.correct{background:var(--ok);border-color:var(--ok);color:#fff}
+.answer-option .answer-letter.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.answer-option .answer-letter.correct-unselected{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.answer-option:has(.correct),.answer-option:has(.correct-unselected){color:var(--ok)}
+.answer-option:has(.wrong){color:var(--bad)}
+.answer-option:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+
+/* Butoane de navigare */
+.question-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:22px}
+.question-buttons button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 28px;
+  border:1.5px solid var(--bord);border-radius:99px;background:var(--card);color:var(--bord);
+  font:600 15px/1.2 "DM Sans",sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:background .2s,opacity .2s}
+.question-buttons button:hover{background:var(--chip)}
+.question-buttons .check-button{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.question-buttons .check-button:hover{background:var(--btn);opacity:.9}
+/* Dark mode: butoane secundare mai vizibile */
+:root[data-theme="dark"] .question-buttons button:not(.check-button),
+:root[data-theme="dark"] .back{color:var(--ink);border-color:var(--bl);background:rgba(143,178,255,.12)}
+:root[data-theme="dark"] .question-buttons button:not(.check-button):hover,
+:root[data-theme="dark"] .back:hover{background:rgba(143,178,255,.26)}
+
+/* Buton mic „Afișează răspunsul corect” (apare după 2 greșeli) */
+.reveal-row{display:flex;justify-content:flex-end;margin-top:20px}
+.reveal-row[hidden]{display:none}
+.reveal-button{padding:8px 18px;border:1.5px solid var(--bord);border-radius:99px;background:transparent;color:var(--bord);
+  font:600 13.5px/1.2 "DM Sans",sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.reveal-button:hover{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+:root[data-theme="dark"] .reveal-button{color:var(--ink);border-color:var(--bl)}
+:root[data-theme="dark"] .reveal-button:hover{background:var(--btn);border-color:var(--btn)}
+
+/* Indicație (JS pune/scoate .show) */
+.hint-card{display:none;margin-top:22px;padding:18px 22px;background:var(--g-tint);border:1px solid var(--line);
+  border-left:4px solid var(--bl);border-radius:16px}
+.hint-card.show{display:block;animation:hintIn .35s ease both}
+@keyframes hintIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hint-title{margin:0 0 6px;font:600 15px/1.3 "DM Sans",sans-serif;letter-spacing:.04em;color:var(--bl)}
+.hint-text{margin:0;font:500 20px/1.5 Newsreader,Georgia,serif;color:var(--ink);overflow-wrap:break-word}
+
+@media (max-width:900px){.titles{padding:20px 0 32px}main{padding:0 0 56px}}
+@media (max-width:640px){
+  .question-group{padding:26px 20px 22px}
+  .question-header{gap:14px}
+  .question-number{width:46px;height:46px;padding-top:6px;font-size:21px}
+}
+@media (max-width:420px){.answer-option{width:100%}.question-buttons button{flex:1 1 100%}.question-buttons .check-button{order:-1}}
+@media (prefers-reduced-motion:reduce){.answer-letter{transition:none}.answer-option:hover .answer-letter{transform:none}.hint-card.show{animation:none}}
+
+/* Centrare exactă pe înălțimea majusculei/cifrei, independentă de font (unde e suportat) */
+@supports (text-box:trim-both cap alphabetic){
+  .question-number{display:block;text-align:center;text-box:trim-both cap alphabetic;padding-top:calc((56px - 1cap)/2)}
+  .answer-letter{display:block;text-align:center;text-box:trim-both cap alphabetic;padding-top:calc((36px - 1cap)/2)}
+  @media (max-width:640px){.question-number{padding-top:calc((46px - 1cap)/2)}}
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-C263R13KZR"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-C263R13KZR');
+        </script>
+
+        <meta charset="UTF-8">
+
+         <link rel="preconnect" href="https://fonts.googleapis.com">
+         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        
+          <link rel="stylesheet" href="header.css">
+          <link rel="stylesheet" href="general.css">
+          <link rel="stylesheet" href="register.css">
+
+    </head>
+    <body>
+        <div class="container">
+              <header class="header" id="header">
+                  <div class="logo-section">
+                    <div class="logo">
+                        <p>A!</p>
+                    </div>
+                   <div class="mid-section">
+                        <p>Admite-mă!</p>
+                   </div>
+                </div>
+
+                <div class="nav">
+                   <a class="header-button" href="index.html">
+                         Înapoi
+                    </a>
+                </div>
+              </header>
+
+        <div class="register-page">
+              <div class="register-card">
+
+                    <h2>Înregistrare</h2>
+
+                    <form id="register-form" novalidate>
+
+                        <div class="register-field">
+                            <label for="email">Email</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                required
+                            >
+                            <div class="input-error-message" id="email-error"></div>
+                        </div>
+
+                        <div class="register-field">
+                            <label for="username">Username</label>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                required
+                            >
+                            <div class="input-error-message" id="username-error"></div>
+                        </div>
+
+                        <div class="register-field">
+                            <label for="password">Parolă</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                required
+                            >
+                            <div class="input-error-message" id="password-error"></div>
+                        </div>
+
+                        <div class="register-field">
+                            <label for="confirm-password">Confirmă parola</label>
+                            <input
+                                type="password"
+                                id="confirm-password"
+                                name="confirm-password"
+                                required
+                            >
+                            <div class="input-error-message" id="confirm-password-error"></div>
+                        </div>
+
+                        <button type="submit" class="register-button">
+                            Înregistrare
+                        </button>
+
+                    </form>
+
+                    <p class="register-login">
+                        Ai deja cont?
+                        <a href="login.html">Loghează-te!</a>
+                    </p>
+
+                </div>
+        
+        </div>
+        </div>
+
+        <div id="popup-message" class="popup-message">
+        <div class="popup-title"></div>
+        <div class="popup-text"></div>
+        </div>
+
+        <script src="register.js"></script>
+    </body>
+    
+</html>

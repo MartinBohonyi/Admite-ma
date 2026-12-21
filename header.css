@@ -1,8 +1,13 @@
-.header{
-    display:flex;
-    align-items:center;
+.header {
+    width: 90%;
+    max-width: 1400px;
+
+    margin: 20px auto 0;
+
+    display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap : 30px;
+    gap: 30px;
 }
 
 .logo {
@@ -68,4 +73,93 @@
         justify-content: center;
         box-sizing: border-box;
     }
+}
+
+.profile-menu {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+}
+
+.username {
+    color: #1F3A5F;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.profile-button {
+    width: 48px;
+    height: 48px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: #1F3A5F;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-button:hover {
+    opacity: 0.85;
+}
+
+.profile-dropdown {
+    display: none;
+
+    position: absolute;
+    top: 52px;
+    right: 0;
+
+    min-width: 160px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 8px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    z-index: 1000;
+}
+
+.profile-dropdown.show {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+    padding: 10px 12px;
+
+    border: none;
+    background: none;
+
+    text-decoration: none;
+
+    color: #1F3A5F;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    text-align: left;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+    background-color: #f0f2f5;
+}
+
+.profile-icon {
+    width: 25px;
+    height: 25px;
 }

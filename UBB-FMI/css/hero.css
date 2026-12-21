@@ -1,0 +1,50 @@
+/* Hero: fundal, fotografia (.art), blocul UBB, slogan, statistici */
+.hero{position:relative;isolation:isolate;min-height:640px;overflow:hidden;padding-bottom:48px;
+background:radial-gradient(ellipse 60% 70% at 82% 42%,var(--glow),transparent 70%),linear-gradient(180deg,var(--hero1),var(--bg))}
+.art {
+    position: absolute;
+    z-index: -1;
+    top: 100px;
+    right: 0;
+    width: min(54%, 800px);
+    height: 570px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 12%,
+        #000 65%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        180deg,
+        transparent 0%,
+        #000 12%,
+        #000 65%,
+        transparent 100%
+    );
+}
+.art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right top;
+}
+:root[data-theme="dark"] .art{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 8%,#000 25%),linear-gradient(180deg,transparent 0,#000 12%,#000 76%,transparent);mask-image:linear-gradient(90deg,transparent 0,transparent 8%,#000 25%),linear-gradient(180deg,transparent 0,#000 12%,#000 76%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+:root[data-theme="dark"] .art img{filter:brightness(.8) saturate(.9)}
+.back{margin-top:22px;border-color:var(--line);color:var(--ink);padding:9px 20px;font-size:14px;background:var(--card)}
+.brand{display:flex;align-items:center;gap:28px;margin-top:36px}
+.brand>svg{width:112px;flex:none;color:var(--ink)}
+.brand div{border-left:2px solid var(--line);padding-left:28px}
+h1{font:600 clamp(68px,9vw,96px)/.95 Newsreader,Georgia,serif;margin:0 0 8px;letter-spacing:-1px}
+.brand span{font:500 clamp(21px,2.6vw,30px)/1.2 Newsreader,Georgia,serif;display:block}
+.brand .fac{font:500 clamp(16px,1.9vw,21px)/1.3 "DM Sans",sans-serif;letter-spacing:.01em;color:var(--acc);margin-top:10px}
+.tag{font:italic 400 clamp(30px,3.6vw,42px)/1.2 Newsreader,Georgia,serif;color:var(--acc);margin:28px 0 14px}
+.lead{max-width:500px;color:var(--mut);font-size:18px;margin:0}
+.stats{display:flex;margin:38px 0 0;padding:0;list-style:none}
+.stats li{display:flex;align-items:flex-start;gap:14px;padding:4px 34px;border-left:1px solid var(--line)}
+.stats li:first-child{padding-left:0;border:0}
+.stats svg{width:36px;height:36px;color:var(--acc);flex:none;display:block}
+.stats b{display:block;font:500 36px/36px Newsreader,serif}
+.stats span{display:block;margin-top:8px;color:var(--mut);font-size:14px;line-height:1.2}

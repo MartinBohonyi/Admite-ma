@@ -70,3 +70,47 @@ body {
 .site-footer a:hover {
     text-decoration: underline;
 }
+
+.popup-message {
+    position: fixed;
+
+    bottom: 30px;
+    left: 50%;
+
+    width: 320px;
+    padding: 18px 20px;
+
+    background: white;
+    border-radius: 14px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+
+    opacity: 0;
+    transform: translate(-50%, 20px);
+
+    pointer-events: none;
+
+    transition: opacity 0.25s ease, transform 0.25s ease;
+
+    z-index: 9999;
+}
+
+.popup-message.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.popup-title {
+    color: #1F3A5F;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    margin-bottom: 5px;
+}
+
+.popup-text {
+    color: #555;
+
+    font-size: 15px;
+}

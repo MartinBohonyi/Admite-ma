@@ -1,0 +1,155 @@
+/* ==========================================================================
+   tokens.css  -  AICI SE SCHIMBA CULORILE SI FONTURILE
+
+   Ce sunt "variabilele" de mai jos?
+   Sunt nume scurte pentru culori. De exemplu --btn:#1b2f6e inseamna
+   "culoarea butoanelor se numeste --btn si este #1b2f6e".
+   In styles.css apare var(--btn): acolo se foloseste culoarea de aici.
+   Schimbi culoarea O SINGURA DATA, aici, si se schimba peste tot.
+
+   Sunt doua teme:
+     1. TEMA DESCHISA (implicita)   -> blocul ":root"
+     2. TEMA INCHISA                -> blocul ":root[data-theme="dark"]"
+   Tema inchisa schimba doar ce e scris in ea; restul il mosteneste
+   din tema deschisa.
+
+   Cum se alege tema: js/theme.js pune pe <html> atributul
+   data-theme="light" sau data-theme="dark".
+
+   Cum alegi o culoare: #rrggbb este codul hex (ex. #1b2f6e = navy).
+   Poti folosi orice "color picker" online ca sa gasesti codul dorit.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. TEMA DESCHISA (implicita)
+   ========================================================================== */
+:root {
+  color-scheme: light;   /* spune browserului ca pagina e deschisa */
+
+  /* ---------- FONTURI ----------
+     Primul nume e fontul dorit; restul sunt variante de rezerva
+     daca primul nu se incarca. Fonturile se incarca din index.html (Google Fonts). */
+  --sans:  "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* text normal */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;                      /* titluri */
+
+  /* ---------- PALETA SITE-ULUI (cele mai importante culori) ---------- */
+  --accent: #1f3a8a;   /* linkuri, titlul evidentiat, accente */
+  --btn:    #1b2f6e;   /* butonul principal (Inregistrare, Incepe...) */
+  --btn-h:  #13235a;   /* butonul principal cand treci cu mouse-ul peste el */
+  --soft:   #e8f1fd;   /* fundal albastru foarte deschis (hover pe butoane) */
+
+  /* Cele 3 "lumini" neclare din spatele hero-ului (albastru deschis) */
+  --orb-1: #7db4f5;
+  --orb-2: #a9d4ff;
+  --orb-3: #5f93e8;
+
+  /* Culorile logo-ului: A, bara semnului exclamarii, piciorul albastru deschis */
+  --la: #1b2f6e;
+  --lx: #3d62b8;
+  --lc: #62b4f0;
+
+  /* ---------- SUPRAFETE SI TEXT ---------- */
+  --bg:    #ffffff;   /* fundalul paginii */
+  --ink:   #0e1a3d;   /* culoarea textului principal */
+  --muted: #55607f;   /* text secundar (descrieri) */
+  --line:  #dce6f5;   /* linii subtiri, chenare */
+
+  /* Fundalul zonei de sus (hero), degrade de sus in jos */
+  --top1: #e6f1fe;
+  --top2: #f1f7ff;
+  --top3: #ffffff;
+
+  --card1:     #ffffff;   /* fundalul cardurilor */
+  --card-line: #dfe9f7;   /* chenarul cardurilor */
+  --badge:     #ffffff;   /* fundalul etichetelor si al butonului de tema */
+  --shadow: rgba(20, 50, 130, .28);   /* umbra cardurilor */
+
+  --foot:     #0f2352;   /* fundalul footer-ului (navy) */
+  --foot-ink: #c4d3f0;   /* textul din footer */
+
+  /* ---------- CARDURILE DE FACULTATI ----------
+     Culoarea e scrisa ca trei numere "rosu,verde,albastru" (0-255),
+     pentru ca in styles.css o folosim si transparenta (nuante mai deschise).
+     "-ink" = culoarea iconitei cladirii. */
+  --ubb:  33,70,165;    --ubb-ink:  #162f6e;
+  --utcn: 64,158,232;   --utcn-ink: #0b4d82;
+  /* Facultate noua? Adauga aici --numefacultate si --numefacultate-ink,
+     apoi in styles.css o linie ".fac.numefacultate{...}" ca la ubb/utcn. */
+
+  /* Butonul de tema: care iconita se vede (soarele sau luna).
+     "none" = ascuns, "block" = vizibil. In tema deschisa se vede luna
+     (apesi pe ea ca sa treci la tema inchisa). */
+  --sun:  none;
+  --moon: block;
+
+  /* ---------- ILUSTRATIA DIN HERO (cladirea cu toca) ---------- */
+  --st1: #ffffff;  --st2: #dcebfc;                 /* piatra cladirii (degrade) */
+  --stroke: #1f3a7a;                                /* culoarea contururilor */
+  --cA: #a8c2ea;  --cB: #ffffff;  --cC: #d3e3f8;    /* umbrirea coloanelor */
+  --shade: rgba(30, 60, 140, .08);                  /* umbre usoare pe cladire */
+  --inner: rgba(30, 60, 140, .07);                  /* interiorul frontonului */
+  --door:  rgba(20, 45, 110, .22);                  /* usi si ferestre */
+  --cap1: #254a9e;  --cap2: #0f2352;                /* toca: fata de sus (degrade) */
+  --capb: #1a357e;                                  /* toca: partea de jos */
+  --cap-edge: #0b1a40;                              /* toca: contur */
+  --cord: #c99a2e;                                  /* snurul auriu al tocii */
+  --ring: rgba(40, 90, 190, .22);                   /* cercurile subtiri din jurul desenului */
+  --glow: rgba(0, 0, 0, 0);                         /* stralucire (doar tema inchisa) */
+  --scene-shadow: rgba(30, 70, 170, .28);           /* umbra de sub ilustratie */
+
+  /* ---------- INTENSITATEA LUMINILOR SI A TEXTURII ----------
+     Numere intre 0 (invizibil) si 1 (complet vizibil). */
+  --o1: .40;  --o2: .34;  --o3: .30;  --o4: .16;   /* cele 4 lumini */
+  --grain: .30;                                     /* textura fina de "zgomot" */
+}
+
+
+/* ==========================================================================
+   2. TEMA INCHISA
+   Se aplica cand <html> are data-theme="dark".
+   Aici sunt doar valorile care difera fata de tema deschisa.
+   ========================================================================== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Paleta (nuante mai deschise, ca sa se vada pe fundal inchis) */
+  --accent: #8fb8ff;
+  --btn:    #2f63d6;
+  --btn-h:  #4273e6;
+  --soft:   #14213f;
+  --la: #8fb8ff;
+  --lx: #a9c8ff;
+
+  /* Suprafete si text */
+  --bg:    #0a1226;
+  --ink:   #eaf1ff;
+  --muted: #9fb0d4;
+  --line:  #1f2e55;
+  --top1: #0f1b3a;  --top2: #0c1630;  --top3: #0a1226;
+  --card1: #111d3b;  --card-line: #22335f;  --badge: #121d3a;
+  --shadow: rgba(0, 0, 0, .6);
+  --foot: #0c1730;  --foot-ink: #a6b6da;
+
+  /* Carduri de facultati */
+  --ubb:  120,160,255;  --ubb-ink:  #b3cbff;
+  --utcn: 80,184,245;   --utcn-ink: #8fd6ff;
+
+  /* Butonul de tema: acum se vede soarele (apesi ca sa revii la tema deschisa) */
+  --sun:  block;
+  --moon: none;
+
+  /* Ilustratia */
+  --st1: rgba(143, 184, 255, .26);  --st2: rgba(47, 99, 214, .08);
+  --stroke: #9cbcf8;
+  --cA: #0f1a38;  --cB: #5f8fe0;  --cC: #2f4f9a;
+  --shade: rgba(0, 0, 0, .32);  --inner: rgba(143, 184, 255, .12);  --door: rgba(0, 0, 0, .5);
+  --cap1: #4f83ea;  --cap2: #2a4a9a;  --capb: #3a62c4;  --cap-edge: #1b3270;  --cord: #d6a93d;
+  --ring: rgba(143, 184, 255, .28);
+  --glow: rgba(143, 184, 255, .45);
+  --scene-shadow: rgba(80, 140, 255, .38);
+
+  /* Lumini si textura, mai intense pe fundal inchis */
+  --o1: .60;  --o2: .40;  --o3: .46;  --o4: .26;
+  --grain: .45;
+}

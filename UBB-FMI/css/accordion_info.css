@@ -1,0 +1,57 @@
+/* Dropdown-uri (casete albe, animate). Folosește culorile din variables.css. */
+:root{--acc-bg:#fff;--acc-tint:#f3f7fd;--acc-sh:rgba(28,42,122,.08);--acc-sh2:rgba(28,42,122,.16)}
+:root[data-theme="dark"]{--acc-bg:#152049;--acc-tint:#1b2a5c;--acc-sh:rgba(0,0,0,.25);--acc-sh2:rgba(0,0,0,.4)}
+.accs{display:grid;gap:14px;max-width:820px}
+.acc{background:var(--acc-bg);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 1px 2px var(--acc-sh),0 10px 30px var(--acc-sh);transition:box-shadow .3s}
+.acc.is-open{box-shadow:0 1px 2px var(--acc-sh),0 18px 44px var(--acc-sh2)}
+.acc h2{margin:0;font:inherit}
+.acc-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;
+  padding:18px 22px 18px 26px;cursor:pointer;border-radius:20px;transition:background .2s;font-family:inherit}
+.acc-head{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.acc-desc{font:400 14px/1.4 "DM Sans",sans-serif;color:var(--mut)}
+.acc-title{font:500 clamp(22px,2.4vw,26px)/1.2 Newsreader,Georgia,serif;color:var(--ink)}
+.acc-chev{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;
+  border:1.5px solid var(--line);color:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+.acc-chev svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acc-btn:hover .acc-chev{border-color:var(--bord)}
+.is-open .acc-chev{transform:rotate(180deg);background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.acc-panel{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.is-open .acc-panel{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.acc-inner{overflow:hidden;min-height:0;padding-bottom:0px;opacity:0;transform:translateY(-6px);
+  transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.is-open .acc-inner{opacity:1;transform:none;transition-delay:.08s;padding-bottom: 20px;}
+.acc-inner::before{content:"";display:block;height:1px;margin:0 34px 18px;background:var(--line)}
+
+.row{display:flex;align-items:center;gap:18px;margin:0 24px 12px;padding:18px 24px;
+  background:var(--acc-bg);border:1px solid var(--line);border-left:4px solid var(--bl);border-radius:16px;
+  box-shadow:0 1px 2px var(--acc-sh);
+  transition:background .2s,box-shadow .25s,transform .2s,border-color .2s}
+.row:last-child{margin-bottom:0}
+a.row:hover,.exam:hover{background:var(--acc-tint);border-color:var(--bl);
+  box-shadow:0 8px 22px var(--acc-sh2);transform:translateY(-2px)}
+.num{font:600 14px/1 "DM Sans",sans-serif;color:var(--bl);letter-spacing:.08em;min-width:26px}
+.name{font:500 22px/1.25 Newsreader,Georgia,serif;color:var(--ink)}
+.arr{margin-left:auto;width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.4;transition:transform .25s,opacity .25s}
+a.row:hover .arr{transform:translateX(4px);opacity:1}
+.exam .txt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.sub{font:400 13.5px/1.2 "DM Sans",sans-serif;color:var(--mut)}
+.year{font:500 15px/1 "DM Sans",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.btn{flex:none;border:1.5px solid var(--bord);color:var(--bord);border-radius:99px;padding:8px 20px;font:600 14.5px/1.2 "DM Sans",sans-serif;transition:background .2s,color .2s}
+.btn:hover{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.acc-meta{font:500 13.5px/1 "DM Sans",sans-serif;color:var(--mut);background:var(--acc-tint);border:1px solid var(--line);
+  padding:7px 13px;border-radius:99px;white-space:nowrap;
+  transition:background .2s,color .2s,border-color .2s,transform .2s}
+.acc-btn:hover .acc-meta{background:var(--chip);border-color:var(--bl);color:var(--acc)}
+.acc-meta:hover{background:var(--btn);border-color:var(--btn);color:var(--btnt);transform:translateY(-1px)}
+.is-open .acc-meta{background:var(--chip);border-color:var(--bl);color:var(--acc)}
+.acc-chev{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,border-color .25s}
+.acc-btn:hover .acc-chev{background:var(--chip);border-color:var(--bl);color:var(--acc)}
+.is-open .acc-btn:hover .acc-chev{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+@media (max-width:600px){
+ .acc-btn{padding:16px 16px 16px 18px;gap:10px}.acc-meta{display:none}.acc-inner::before{margin:0 22px 14px}
+ .row{margin:0 12px 10px;padding:14px 16px;gap:12px}.name{font-size:19px}
+ .exam{flex-wrap:wrap}.exam .txt{flex:1 1 60%}.year{order:2}.btn{order:3;margin-left:auto}
+}
+@media (prefers-reduced-motion:reduce){.acc,.acc *{transition:none!important}}

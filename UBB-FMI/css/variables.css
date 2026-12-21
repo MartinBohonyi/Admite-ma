@@ -1,0 +1,4 @@
+/* Culori și teme (luminos / întunecat). Aici schimbi paleta. */
+:root{--f1:#f7faff;--f2:#e3ecfb;--st:#2a4aa8;--w1:#a9c3f0;--w2:#6f93dc;--txt:#1d3585;--bg:#f9fbfe;--hero1:#e8f2fe;--hero2:#f6f9fe;--glow:#c9dcf7;--ink:#131f4d;--mut:#55608a;--acc:#1d3585;--logo:#1b2a6b;--bl:#3b6fd8;--sky:#4aa8e8;--line:#d3def2;--card:#ffffffcc;--btn:#1b2a6b;--btnt:#fff;--bord:#1b2a6b;--circ:#fff;--ring:#a9c1ea;--photo-f:none;--go:#1b2a6b;--gt:#fff;--chip:#e3edfc;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0e152e;--hero1:#141f41;--hero2:#0e152e;--glow:#2d4f9a;--ink:#eef3ff;--mut:#a3b0d6;--acc:#7fa6ff;--logo:#8fb2ff;--bl:#8fb2ff;--line:#2a3a6e;--card:#162250cc;--btn:#2f63d6;--bord:#4a6fc4;--circ:#0e1630;--ring:#3a5aa6;--f1:#1b3a82;--f2:#122a63;--st:#8fb2ff;--w1:#3f74e8;--w2:#1d3f9a;--txt:#d6e4ff;--photo-f:none;--go:#2f63d6;--chip:#1b2a5c;color-scheme:dark}
