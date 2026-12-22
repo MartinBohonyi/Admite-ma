@@ -444,7 +444,7 @@ function initExam(data) {
             }
             else {
 
-                if (hasAnswer && mode === "simulare") {
+                if (hasAnswer) {
                     completed++;
                 }
 
@@ -456,10 +456,15 @@ function initExam(data) {
 
         totals.necompletata = questionCards.length - completed;
 
-        const word = mode === "exersare" ? "verificate" : "completate";
+        // La exersare, resetarea se poate apăsa doar dacă ai lucrat ceva
+
+        resetButton.disabled =
+            mode === "exersare" &&
+            completed === 0 &&
+            questionCards.every(card => getSelectedAnswers(card).length === 0);
 
         progressText.textContent =
-            `${completed} din ${questionCards.length} ${word}`;
+            `${completed} din ${questionCards.length} completate`;
 
         progressBar.firstElementChild.style.width =
             `${100 * completed / questionCards.length}%`;
@@ -985,13 +990,23 @@ function initExam(data) {
             button.setAttribute("aria-pressed", String(button.dataset.mod === mode));
         });
 
+        const waiting = isSimulation ? null : loadProgress("simulare");
+
         modeText.textContent = isSimulation
-            ? "Ai 3 ore, ca la admitere. Nota și răspunsurile corecte le afli la final."
-            : "Alegi grilele pe care vrei să le rezolvi și afli pe loc dacă ai răspuns corect.";
+            ? "Ai 3 ore, ca la examen. Nota și răspunsurile corecte le afli la final."
+            : waiting && !waiting.graded
+            ? "Ai o simulare începută. Apasă „Simulare examen” ca să o continui."
+            : "Rezolvi grilele în ritmul tău și te verifici pe parcurs.";
 
         timerBox.hidden = !isSimulation;
         resultCard.hidden = !graded && !(practiceGraded && !isSimulation);
-        resetButton.hidden = !graded;
+
+        // Exersare: se vede mereu. Simulare: doar după notă
+
+        resetButton.hidden = isSimulation && !graded;
+        resetButton.textContent =
+            isSimulation ? "Reia examenul" : "Resetează răspunsurile";
+
         submitButton.hidden = graded;
         progressText.hidden = graded;
         progressBar.hidden = graded;
@@ -1025,13 +1040,17 @@ function initExam(data) {
 
     // ==================================================
     // PROGRESUL SALVAT ÎN BROWSER (localStorage)
-    // Câte o salvare pentru fiecare examen; „Reia examenul” și
-    // schimbarea modului o iau de la capăt
+    // Fiecare examen are două salvări: una la exersare, una la simulare.
+    // Schimbarea modului nu șterge nimic; resetarea o ia de la capăt
     // ==================================================
 
     const STORAGE_KEY =
         "progres:" + location.pathname + "?" +
         new URLSearchParams(location.search).get("exam");
+
+    function getStorageKey(savedMode) {
+        return savedMode === "simulare" ? STORAGE_KEY + ":simulare" : STORAGE_KEY;
+    }
 
     let restoring = false;     // în timpul restaurării nu salvăm
 
@@ -1071,7 +1090,7 @@ function initExam(data) {
         }
 
         try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+            localStorage.setItem(getStorageKey(mode), JSON.stringify(progress));
         }
         catch (error) {
             // Browserul nu permite salvarea: examenul merge și fără ea
@@ -1080,21 +1099,30 @@ function initExam(data) {
     }
 
 
-    function loadProgress() {
+    function loadProgress(savedMode) {
 
         try {
 
-            const progress = JSON.parse(localStorage.getItem(STORAGE_KEY));
+            const progress = JSON.parse(localStorage.getItem(getStorageKey(savedMode)));
 
             // Salvarea trebuie să se potrivească cu examenul de acum
 
             if (
                 progress &&
-                (progress.mode === "exersare" || progress.mode === "simulare") &&
+                progress.mode === savedMode &&
                 Array.isArray(progress.selected) &&
                 progress.selected.length === questionCards.length
             ) {
-                return progress;
+
+                // O simulare fără niciun răspuns începe din nou, cu tot timpul
+
+                const isEmpty =
+                    savedMode === "simulare" &&
+                    !progress.graded &&
+                    progress.selected.every(answers => answers.length === 0);
+
+                return isEmpty ? null : progress;
+
             }
 
         }
@@ -1103,6 +1131,43 @@ function initExam(data) {
         }
 
         return null;
+
+    }
+
+
+    // Înainte era o singură salvare: dacă e o simulare, o mutăm la locul ei
+
+    function moveOldSimulation() {
+
+        try {
+
+            const saved = localStorage.getItem(STORAGE_KEY);
+
+            if (saved && JSON.parse(saved).mode === "simulare") {
+                localStorage.setItem(getStorageKey("simulare"), saved);
+                localStorage.removeItem(STORAGE_KEY);
+            }
+
+        }
+        catch (error) {
+            // Salvare stricată sau indisponibilă: nu avem ce muta
+        }
+
+    }
+
+
+    // Deschide un mod: continuă ce e salvat sau pornește de la zero
+
+    function openMode(newMode) {
+
+        const progress = loadProgress(newMode);
+
+        if (progress) {
+            restoreProgress(progress);
+        }
+        else {
+            startMode(newMode);
+        }
 
     }
 
@@ -1194,12 +1259,31 @@ function initExam(data) {
     }
 
 
-    resetButton.addEventListener("click", () => startMode("simulare"));
+    resetButton.addEventListener("click", async () => {
+
+        if (mode === "exersare") {
+
+            const reset = await askUser(
+                "Resetezi răspunsurile?",
+                "Răspunsurile și verificările de la acest examen se vor șterge.",
+                "Da, resetează",
+                "Le păstrez"
+            );
+
+            if (!reset) {
+                return;
+            }
+
+        }
+
+        startMode(mode);
+
+    });
 
 
     modeButtons.forEach(button => {
 
-        button.addEventListener("click", async () => {
+        button.addEventListener("click", () => {
 
             const newMode = button.dataset.mod;
 
@@ -1207,30 +1291,19 @@ function initExam(data) {
                 return;
             }
 
-            // Ai lucrat deja ceva: întrebăm înainte să ștergem
+            // Simularea se oprește din timp și așteaptă până revii la ea
 
-            const started =
-                testCorectat ||
-                questionCards.some(card => getSelectedAnswers(card).length > 0);
+            if (timerId) {
 
-            if (started) {
+                pausedLeft = getTimeLeft();
 
-                const change = await askUser(
-                    newMode === "simulare"
-                        ? "Treci la simulare?"
-                        : "Treci la exersare?",
-                    "Răspunsurile de până acum se vor șterge.",
-                    "Da, schimbă modul",
-                    "Rămân aici"
-                );
-
-                if (!change) {
-                    return;
-                }
+                stopTimer();
 
             }
 
-            startMode(newMode);
+            saveProgress();
+
+            openMode(newMode);
 
         });
 
@@ -1241,14 +1314,15 @@ function initExam(data) {
     // PORNIRE
     // ==================================================
 
-    const savedProgress = loadProgress();
+    // Examenul se deschide mereu în Exersare
 
-    if (savedProgress) {
-        restoreProgress(savedProgress);
-    }
-    else {
-        startMode("exersare");
-    }
+    moveOldSimulation();
+
+    openMode("exersare");
+
+    // Răspunsurile se păstrează, dar examenul se deschide mereu la prima grilă
+
+    showQuestion(0);
 
     panel.hidden = false;
 

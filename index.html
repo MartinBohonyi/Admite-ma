@@ -25,6 +25,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Admite-mă! Pregătește-te pentru admitere</title>
+<link rel="icon" href="/images/icon-tab.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/icon.png">
 <meta name="description" content="Testează-ți cunoștințele, rezolvă subiecte și descoperă cât de pregătit ești pentru admitere.">
 
 <!-- JS pentru tema deschisa/inchisa. Trebuie sa ramana in <head>, fara "defer",
@@ -42,6 +44,15 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/layout.css">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C263R13KZR"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+
+gtag('config', 'G-C263R13KZR');
+</script>
 </head>
 <body>
 <!-- ==================== HERO: zona de sus a paginii ==================== -->
@@ -82,10 +93,10 @@
          Partea din <span> din titlu apare cursiva si colorata. -->
     <div class="hero">
       <div>
-        <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Bun venit! Ți-am păstrat loc în prima bancă.</span>
+        <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Bun venit! Ți-am păstrat loc în prima bancă</span>
         <h1>Viitorul tău începe cu o <span>pregătire mai bună.</span></h1>
         <p class="lead">Rezolvă subiecte de admitere. Exersează pe capitole. Corectează-ți grilele instant. Simplu cât bifezi o căsuță!</p>
-        <a class="btn btn-p" href="#facultati">Începe autoevaluarea →</a>
+        <a class="btn btn-p" href="#facultati">Începe pregătirea →</a>
         <div class="stats">
           <div class="stat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5V17a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 17V8a3.5 3.5 0 0 1 3.5-3.5H14"/><path d="m8.5 11.5 3.6 3.6L21 5.5" stroke-width="2"/></svg><div><b>2.300+</b><span>Grile</span></div></div>
           <div class="stat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg><div><b>50+</b><span>Examene</span></div></div>
@@ -133,7 +144,7 @@
   <section id="facultati">
     <div class="kicker">Alege facultatea</div>
     <h2>Pregătește-te pentru facultatea dorită</h2>
-    <p class="sub">Grile și examene pe capitole, cu corectare instantanee.</p>
+    <p class="sub">Subiecte din anii trecuți și grile structurate pe capitole.</p>
     <!-- CA SA ADAUGI O FACULTATE NOUA:
          1. Copiaza un bloc <a class="fac ..."> ... </a> de mai jos si lipeste-l langa celelalte.
          2. Schimba textul, numarul de grile si de examene, si adresa din href.

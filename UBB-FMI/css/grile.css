@@ -126,7 +126,7 @@ html:has(.zoom[open]) { overflow: hidden; }   /* pagina din spate nu se deruleaz
 /* Formulele ies cu cativa pixeli din cutia lor. Cei 28px de spatiu din dreapta
    le cuprind, ca bara de derulare sa apara doar la formulele chiar prea lungi.
    Marginea negativa (pusa in regulile fiecaruia) pastreaza latimea textului. */
-.question-context, .question-text, .answer-text {
+.question-context, .question-text, .answer-text, .hint-text {
   overflow: auto hidden;
   scrollbar-width: thin;
   padding-right: 28px;
@@ -210,9 +210,49 @@ html:has(.zoom[open]) { overflow: hidden; }   /* pagina din spate nu se deruleaz
 .question-buttons .check-button:disabled { opacity: .45; cursor: default; }
 .question-buttons .check-button:hover:enabled { border-color: var(--btn-h); background: var(--btn-h); }
 
+/* INDICATIA DE REZOLVARE si enunturile fara variante (UTCN) */
+.hint-card { margin-top: 28px; padding: 18px 22px; border-radius: 14px; background: var(--soft); }
+.hint-card[hidden], .salt[hidden] { display: none; }
+.hint-card h2 { margin: 0 0 6px; font: 600 15px/1.3 var(--sans); color: var(--accent); }
+.hint-text { font: 500 19px/1.5 var(--serif); }
+.fara-variante { margin: 0; font-style: italic; color: var(--muted); }
+
+/* CULEGEREA: "Grila 240 din 240-542, Afiseaza" */
+.salt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--muted); }
+.salt input {
+  width: 84px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card1);
+  color: var(--ink);
+  font: 600 16px/1 var(--sans);
+  text-align: center;
+  appearance: textfield;
+}
+.salt input::-webkit-inner-spin-button { display: none; }
+.salt button {
+  height: 42px;
+  padding: 0 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent);
+  font: 600 15px/1 var(--sans);
+  cursor: pointer;
+}
+.salt button:hover { background: var(--soft); }
+.salt input.gresit { border-color: var(--gresit); }
+.salt-eroare { flex-basis: 100%; margin: 0; font-weight: 600; font-size: 15px; color: var(--gresit); }
+.salt-eroare[hidden] { display: none; }
+
 /* TELEFON */
 @media (max-width: 640px) {
   .grila { padding: 20px 0 56px; }
+  .salt { gap: 7px; }
+  .salt input { width: 68px; }
+  .salt button { padding: 0 13px; }
   .question-group { padding: 22px 18px; }
   .question-header { flex-direction: column; gap: 14px; }
   .question-number { min-width: 46px; height: 46px; padding-top: 6px; font-size: 21px; }
@@ -230,7 +270,8 @@ html:has(.zoom[open]) { overflow: hidden; }   /* pagina din spate nu se deruleaz
 
   /* "Verifica" pe tot randul, sus; celelalte doua unul langa altul */
   .question-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .question-buttons .check-button { grid-column: 1 / -1; order: -1; }
+  .question-buttons .hint-button { grid-column: 1 / -1; order: -1; }
+  .question-buttons .check-button { grid-column: 1 / -1; order: -2; }
   .question-buttons button { padding: 0 8px; }
 }
 

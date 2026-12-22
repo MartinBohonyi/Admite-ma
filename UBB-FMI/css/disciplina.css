@@ -15,6 +15,9 @@
   letter-spacing: .12em;
   color: var(--departament);
 }
+/* UTCN: aceeasi pagina, cu albastrul UTCN de pe homepage */
+.utcn { --ubb: var(--utcn); }
+
 :root { --departament: #3b6fd8; }
 :root[data-theme="dark"] { --departament: #8fb2ff; }
 
@@ -73,6 +76,7 @@
 }
 .an h3 { margin: 0; font: 500 30px/1 var(--serif); }
 .sesiuni { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+.sesiuni-2 { grid-template-columns: 1fr 1fr; }   /* UTCN: Admitere si Simulare */
 .examen {
   display: flex;
   align-items: center;
@@ -111,11 +115,13 @@
   .scurt { display: none; }             /* "Admitere Iulie" devine "Iulie" */
   .examen { padding: 11px 13px; }
   .examen:first-child, .examen:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .sesiuni-2 .examen.examen { grid-column: auto; }
 }
 
 /* Telefoane foarte inguste */
 @media (max-width: 359px) {
   .departament { letter-spacing: .06em; }
+  .cap .nr { white-space: normal; }
   .examen { padding: 10px; }
   .examen .sageata { display: none; }
 }

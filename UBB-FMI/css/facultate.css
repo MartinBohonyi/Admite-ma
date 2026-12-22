@@ -83,3 +83,6 @@
   .nume { gap: 16px; }
   .simbol { width: 44px; height: 44px; }
 }
+
+/* "Cluj-Napoca" ramane pe un singur rand */
+.oras { white-space: nowrap; }

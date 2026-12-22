@@ -15,6 +15,7 @@
    Cuprins:
      1. Header        3. Footer
      2. Butoane       4. Telefon si tableta mica (pana la 820px)
+                      5. Fara autentificare (temporar)
    ========================================================================== */
 
 
@@ -185,3 +186,16 @@ body { min-height: 100vh; }
   .site-footer nav { gap: 18px; }
   .site-footer nav a { padding: 10px 0; }
 }
+
+
+/* ==========================================================================
+   5. FARA AUTENTIFICARE (versiunea 2.0)
+
+   Autentificarea nu functioneaza inca pe site-ul public, asa ca ascundem
+   butoanele de cont si meniul de mobil (in el sunt doar aceste butoane).
+   Cand e gata, sterge toata sectiunea 5: butoanele apar din nou peste tot.
+   ========================================================================== */
+
+.site-header .site-menu,
+.site-header .site-burger { display: none; }
+.site-header .site-theme { margin-left: auto; }

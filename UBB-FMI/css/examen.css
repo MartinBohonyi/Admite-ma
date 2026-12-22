@@ -116,7 +116,9 @@
 }
 .buton-plin:hover { border-color: var(--btn-h); background: var(--btn-h); }
 .buton-contur { border-color: var(--accent); background: transparent; color: var(--accent); }
-.buton-contur:hover { background: var(--soft); }
+.buton-contur:hover:enabled { background: var(--soft); }
+.buton-contur:disabled { opacity: .45; cursor: default; }
+.panou .submit-button:not([hidden]) + .reset-button { margin-top: 10px; }
 
 /* Intrebarea "Ai 3 grile fara raspuns" */
 .intrebare {

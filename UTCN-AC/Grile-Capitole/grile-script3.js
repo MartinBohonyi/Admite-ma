@@ -12,7 +12,6 @@ const examene = [
     "../../Examene/Admitere-2019/exam.json",
     "../../Examene/Admitere-2018/exam.json",
     "../../Examene/Admitere-2017/exam.json",
-
     "../../Examene/Simulare-2026/exam.json",
     "../../Examene/Simulare-2025/exam.json",
     "../../Examene/Simulare-2024/exam.json",
@@ -21,7 +20,7 @@ const examene = [
     "../../Examene/Simulare-2021/exam.json",
     "../../Examene/Simulare-2019/exam.json",
     "../../Examene/Simulare-2018/exam.json",
-    "../../Examene/Simulare-2017/exam.json"
+    "../../Examene/Simulare-2017/exam.json",
 ];
 
 
@@ -29,18 +28,37 @@ const examene = [
 // CATEGORIA SELECTATĂ
 // ==================================================
 
-const category = document.body.dataset.category;
-
-console.log("Categoria selectată:", category);
-
+const category =
+    document.body.dataset.category;
 
 // ==================================================
-// MODIFICAT: după câte greșeli apare butonul
+// CULEGEREA: ...html?sursa=culegere
+// Doar grilele din culegere, în ordinea din carte
+// ==================================================
+
+const doarCulegere =
+    new URLSearchParams(window.location.search).get("sursa") === "culegere";
+
+if (doarCulegere) {
+
+    const title = document.querySelector(".capitol");
+
+    title.textContent =
+        title.textContent.replace("Grile", "Culegere –");
+
+    document.title =
+        document.title.replace("Grile", "Culegere");
+
+    document.querySelector(".back").hash = "culegere";
+
+}
+
+// ==================================================
+// DUPĂ CÂTE ÎNCERCĂRI APARE BUTONUL
 // „Afișează răspunsul corect”
 // ==================================================
 
-const GRESELI_PANA_LA_RASPUNS = 2;
-
+const INCERCARI_PANA_LA_RASPUNS = 2;
 
 // ==================================================
 // ÎNCĂRCĂM TOATE JSON-URILE
@@ -48,7 +66,9 @@ const GRESELI_PANA_LA_RASPUNS = 2;
 
 Promise.all(
 
-    examene.map(async path => {
+    // La culegere nu avem nevoie de examene
+
+    (doarCulegere ? [] : examene).map(async path => {
 
         const response = await fetch(path);
 
@@ -76,7 +96,6 @@ Promise.all(
 
     const analysisQuestions = [];
 
-
     // ==================================================
     // EXTRAGEM GRILELE DIN TOATE EXAMENELE
     // ==================================================
@@ -94,59 +113,49 @@ Promise.all(
             }
 
             analysisQuestions.push({
+
                 question: questionData,
+
                 source: examenData.examTitle,
-                correctAnswer: questionData.correctAnswer,
+
+                correctAnswer:
+                    questionData.correctAnswer,
+
                 basePath: examen.basePath
+
             });
 
         });
 
     });
 
-
     // ==================================================
-    // ÎNCERCĂM SĂ ÎNCĂRCĂM exam.json DIN CAPITOL
+    // CULEGEREA: exam.json DIN FOLDERUL CAPITOLULUI
     // ==================================================
 
-    try {
+    if (doarCulegere) {
 
         const response = await fetch("./exam.json");
 
-        if (response.ok) {
-
-            const capitolData = await response.json();
-
-            capitolData.questions.forEach(questionData => {
-
-                // Luăm doar categoria selectată
-
-                if (questionData.category !== category) {
-                    return;
-                }
-
-                analysisQuestions.push({
-                    question: questionData,
-                    source: capitolData.examTitle,
-                    correctAnswer: questionData.correctAnswer,
-                    basePath: new URL("./", window.location.href).href
-                });
-
-            });
-
+        if (!response.ok) {
+            throw new Error(
+                `Nu s-a putut încărca culegerea: ${response.status}`
+            );
         }
 
+        const capitolData = await response.json();
+
+        capitolData.questions.forEach(questionData => {
+
+            analysisQuestions.push({
+                question: questionData,
+                source: capitolData.examTitle,
+                correctAnswer: questionData.correctAnswer
+            });
+
+        });
+
     }
-
-    catch (error) {
-
-        // Nu există exam.json în acest capitol.
-        // Nu facem nimic și continuăm normal.
-
-    }
-
-
-    console.log("Număr total grile:", analysisQuestions.length);
 
 
     // ==================================================
@@ -155,25 +164,89 @@ Promise.all(
 
     function shuffle(array) {
 
-        for (let i = array.length - 1; i > 0; i--) {
+        for (
+            let i = array.length - 1;
+            i > 0;
+            i--
+        ) {
 
-            const j = Math.floor(Math.random() * (i + 1));
+            const j =
+                Math.floor(
+                    Math.random() * (i + 1)
+                );
 
-            [array[i], array[j]] = [array[j], array[i]];
+            [array[i], array[j]] =
+                [array[j], array[i]];
 
         }
 
     }
 
-
-    shuffle(analysisQuestions);
-
+    if (!doarCulegere) {
+        shuffle(analysisQuestions);
+    }
 
     // ==================================================
     // INDEX GRILĂ
     // ==================================================
 
     let currentQuestion = 0;
+
+    // ==================================================
+    // CULEGERE: SARI LA O GRILĂ DUPĂ NUMĂR
+    // ==================================================
+
+    const jumpForm = document.querySelector(".salt");
+    const jumpInput = document.querySelector("#numarGrila");
+    const jumpError = document.querySelector(".salt-eroare");
+
+    function showJumpError(text) {
+
+        jumpError.textContent = text;
+        jumpError.hidden = !text;
+
+        jumpInput.classList.toggle("gresit", text !== "");
+
+    }
+
+    if (doarCulegere && analysisQuestions.length > 0) {
+
+        const first = analysisQuestions[0].question.questionNumber;
+        const last = analysisQuestions.at(-1).question.questionNumber;
+
+        jumpInput.min = first;
+        jumpInput.max = last;
+
+        jumpForm.querySelector(".interval").textContent =
+            `din ${first}–${last}`;
+
+        jumpForm.hidden = false;
+
+        jumpForm.addEventListener("submit", event => {
+
+            event.preventDefault();
+
+            const index = analysisQuestions.findIndex(
+                item => item.question.questionNumber === Number(jumpInput.value)
+            );
+
+            if (index === -1) {
+                showJumpError(`Introdu un număr între ${first} și ${last}.`);
+                jumpInput.select();
+                return;
+            }
+
+            currentQuestion = index;
+            jumpInput.blur();
+            showQuestion(index);
+
+        });
+
+        // Mesajul dispare când scrii alt număr
+
+        jumpInput.addEventListener("input", () => showJumpError(""));
+
+    }
 
 
     // ==================================================
@@ -182,61 +255,68 @@ Promise.all(
 
     function showQuestion(index) {
 
-        questionsList.innerHTML = "";
+        showJumpError("");
 
+        jumpInput.value =
+            analysisQuestions[index].question.questionNumber;
 
-        const questionData = analysisQuestions[index];
+        // Grila nouă se construiește ascuns, lângă cea veche.
+        // Le schimbăm abia când e gata (vezi showWhenReady)
 
-        const question = questionData.question;
+        const page = document.createElement("div");
 
+        page.classList.add("in-pregatire");
 
-        // ==================================================
-        // EXISTĂ RĂSPUNSURI?
-        // ==================================================
+        questionsList.appendChild(page);
 
-        const hasAnswers =
-            Array.isArray(question.answers) &&
-            question.answers.length > 0;
+        const questionData =
+            analysisQuestions[index];
 
+        const question =
+            questionData.question;
 
         // ==================================================
         // SOURCE
         // ==================================================
 
-        const source = document.createElement("p");
+        const source =
+            document.createElement("p");
 
-        source.classList.add("question-source");
+        source.classList.add(
+            "question-source"
+        );
 
-        source.textContent = questionData.source;
+        source.textContent =
+            questionData.source;
 
-        questionsList.appendChild(source);
-
-
-        // ==================================================
-        // AUTOR
-        // ==================================================
+        page.appendChild(source);
 
         if (question.author) {
 
-            const author = document.createElement("p");
+            const author =
+                document.createElement("p");
 
-            author.classList.add("question-author");
+            author.classList.add(
+                "question-author"
+            );
 
-            author.textContent = `Autor: ${question.author}`;
+            author.textContent =
+                `Autor: ${question.author}`;
 
-            questionsList.appendChild(author);
+            page.appendChild(author);
 
         }
-
 
         // ==================================================
         // QUESTION GROUP
         // ==================================================
 
-        const questionGroup = document.createElement("div");
+        const questionGroup =
+            document.createElement("div");
 
-        questionGroup.classList.add("question-group");
-
+        questionGroup.classList.add(
+            "question-group"
+        );
 
         // ==================================================
         // CONTEXT
@@ -259,58 +339,164 @@ Promise.all(
         // QUESTION CARD
         // ==================================================
 
-        const questionCard = document.createElement("div");
+        const questionCard =
+            document.createElement("div");
 
-        questionCard.classList.add("question-card");
+        questionCard.classList.add(
+            "question-card"
+        );
 
-        questionCard.dataset.category = question.category;
-
+        questionCard.dataset.category =
+            question.category;
 
         // ==================================================
         // QUESTION HEADER
         // ==================================================
 
-        const questionHeader = document.createElement("div");
+        const questionHeader =
+            document.createElement("div");
 
-        questionHeader.classList.add("question-header");
-
+        questionHeader.classList.add(
+            "question-header"
+        );
 
         // NUMĂR
 
-        const questionNumber = document.createElement("div");
+        const questionNumber =
+            document.createElement("div");
 
-        questionNumber.classList.add("question-number");
+        questionNumber.classList.add(
+            "question-number"
+        );
 
-        questionNumber.textContent = question.questionNumber;
-
+        questionNumber.textContent =
+            question.questionNumber;
 
         // TEXT
 
-        const questionText = document.createElement("p");
+        const questionText =
+            document.createElement("p");
 
-        questionText.classList.add("question-text");
+        questionText.classList.add(
+            "question-text"
+        );
 
-        questionText.innerHTML = question.question;
+        questionText.innerHTML =
+            question.question;
 
+        questionHeader.appendChild(
+            questionNumber
+        );
 
-        questionHeader.appendChild(questionNumber);
+        questionHeader.appendChild(
+            questionText
+        );
 
-        questionHeader.appendChild(questionText);
-
-        questionCard.appendChild(questionHeader);
-
+        questionCard.appendChild(
+            questionHeader
+        );
 
         // ==================================================
-        // MODIFICAT: rândul cu butonul „Afișează răspunsul corect”
-        // (ascuns până la a doua greșeală)
+        // DIVIDER
         // ==================================================
 
-        const revealRow = document.createElement("div");
+        const divider =
+            document.createElement("div");
 
-        revealRow.classList.add("reveal-row");
+        divider.classList.add(
+            "question-divider"
+        );
 
-        revealRow.hidden = true;
+        questionCard.appendChild(
+            divider
+        );
 
+        // ==================================================
+        // ANSWERS
+        // ==================================================
+
+        const answers =
+            document.createElement("div");
+
+        answers.classList.add(
+            "answers"
+        );
+
+        question.answers.forEach(answerData => {
+
+            const answerOption =
+                document.createElement("div");
+
+            answerOption.classList.add(
+                "answer-option"
+            );
+
+            answerOption.dataset.answer =
+                answerData.answer;
+
+            const answerLetter =
+                document.createElement("div");
+
+            answerLetter.classList.add(
+                "answer-letter"
+            );
+
+            answerLetter.textContent =
+                answerData.answer;
+
+            const answerText = document.createElement("p");
+
+            answerText.classList.add("answer-text");
+
+            answerText.innerHTML = answerData.text;
+
+        answerOption.appendChild(
+            answerLetter
+        );
+
+        answerOption.appendChild(
+            answerText
+        );
+
+            answers.appendChild(
+                answerOption
+            );
+
+        });
+
+        questionCard.appendChild(
+            answers
+        );
+
+        // Câteva enunțuri teoretice din culegere nu au variante
+
+        const hasAnswers = question.answers.length > 0;
+
+        if (!hasAnswers) {
+
+            const note = document.createElement("p");
+
+            note.classList.add("fara-variante");
+
+            note.textContent = "Enunț teoretic, fără variante de răspuns.";
+
+            questionCard.appendChild(note);
+
+        }
+
+        // ==================================================
+        // MESAJ + „AFIȘEAZĂ RĂSPUNSUL CORECT”
+        // ==================================================
+
+        const feedback = document.createElement("div");
+
+        feedback.classList.add("feedback");
+
+        feedback.hidden = true;
+
+        const feedbackText = document.createElement("p");
+
+        feedbackText.setAttribute("role", "status");
 
         const revealButton = document.createElement("button");
 
@@ -318,441 +504,423 @@ Promise.all(
 
         revealButton.textContent = "Afișează răspunsul corect";
 
-        revealRow.appendChild(revealButton);
+        feedback.append(feedbackText, revealButton);
 
+        questionCard.appendChild(feedback);
 
-        // ==================================================
-        // ANSWERS (doar dacă există)
-        // ==================================================
+        questionGroup.appendChild(
+            questionCard
+        );
 
-        if (hasAnswers) {
-
-            // DIVIDER
-
-            const divider = document.createElement("div");
-
-            divider.classList.add("question-divider");
-
-            questionCard.appendChild(divider);
-
-
-            const answers = document.createElement("div");
-
-            answers.classList.add("answers");
-
-
-            question.answers.forEach(answerData => {
-
-                const answerOption = document.createElement("div");
-
-                answerOption.classList.add("answer-option");
-
-                answerOption.dataset.answer = answerData.answer;
-
-
-                const answerLetter = document.createElement("div");
-
-                answerLetter.classList.add("answer-letter");
-
-                answerLetter.textContent = answerData.answer;
-
-
-                const answerText = document.createElement("p");
-
-                answerText.classList.add("answer-text");
-
-                answerText.innerHTML = answerData.text;
-
-
-                answerOption.appendChild(answerLetter);
-
-                answerOption.appendChild(answerText);
-
-                answers.appendChild(answerOption);
-
-            });
-
-
-            questionCard.appendChild(answers);
-
-            questionCard.appendChild(revealRow);
-
-        }
-
-
-        questionGroup.appendChild(questionCard);
-
-        questionsList.appendChild(questionGroup);
-
+        page.appendChild(
+            questionGroup
+        );
 
         // ==================================================
         // BUTOANE
         // ==================================================
 
-        const buttonsContainer = document.createElement("div");
+        const buttonsContainer =
+            document.createElement("div");
 
-        buttonsContainer.classList.add("question-buttons");
+        buttonsContainer.classList.add(
+            "question-buttons"
+        );
 
+        const previousButton =
+            document.createElement("button");
 
-        const previousButton = document.createElement("button");
+        previousButton.textContent =
+            "← Grila anterioară";
 
-        previousButton.textContent = "← Grila anterioară";
+        previousButton.classList.add(
+            "previous-button"
+        );
 
-        previousButton.classList.add("previous-button");
+        const checkButton =
+            document.createElement("button");
 
+        checkButton.textContent =
+            "Verifică răspunsul";
 
-        const checkButton = document.createElement("button");
+        checkButton.classList.add(
+            "check-button"
+        );
 
-        checkButton.textContent = "Verifică răspunsul";
+        const skipButton =
+            document.createElement("button");
 
-        checkButton.classList.add("check-button");
+        skipButton.textContent =
+            "Grila următoare →";
 
+        skipButton.classList.add(
+            "skip-button"
+        );
 
-        const hintButton = document.createElement("button");
+        buttonsContainer.appendChild(
+            previousButton
+        );
 
-        hintButton.textContent = "💡 Indicație de rezolvare";
-
-        hintButton.classList.add("hint-button");
-
-
-        const skipButton = document.createElement("button");
-
-        skipButton.textContent = "Grila următoare →";
-
-        skipButton.classList.add("skip-button");
-
-
-        buttonsContainer.appendChild(previousButton);
-
-        // Butonul "Verifică răspunsul" există doar dacă există răspunsuri
         if (hasAnswers) {
             buttonsContainer.appendChild(checkButton);
         }
 
         if (question.hint) {
-            buttonsContainer.appendChild(hintButton);
+            buttonsContainer.appendChild(
+                createHintButton(question.hint, questionGroup)
+            );
         }
 
-        buttonsContainer.appendChild(skipButton);
+        buttonsContainer.appendChild(
+            skipButton
+        );
 
-        questionsList.appendChild(buttonsContainer);
-
+        page.appendChild(
+            buttonsContainer
+        );
 
         // ==================================================
-        // SELECTARE / DESELECTARE + VERIFICARE
-        // (doar dacă există răspunsuri)
+// SELECTARE / DESELECTARE
+// ==================================================
+
+const answerOptions =
+    questionCard.querySelectorAll(
+        ".answer-option"
+    );
+
+// Starea grilei curente (o ia de la capăt când grila e afișată din nou)
+
+let attempts = 0;         // încercări greșite
+let lastChecked = "";     // ultima variantă verificată
+let canReveal = false;    // se poate afișa răspunsul corect?
+let locked = false;       // răspunsul corect a fost afișat
+
+// „Verifică răspunsul” se poate apăsa doar dacă e bifat ceva
+// (sau când a devenit „Încearcă din nou”)
+
+function updateCheckButton() {
+
+    checkButton.textContent =
+        locked ? "Încearcă din nou" : "Verifică răspunsul";
+
+    checkButton.disabled =
+        !locked &&
+        !questionCard.querySelector(".answer-letter.selected");
+
+}
+
+updateCheckButton();
+
+function showFeedback(text, extraClass = "") {
+
+    feedbackText.textContent = text;
+
+    feedbackText.className = `feedback-text ${extraClass}`;
+
+    feedbackText.hidden = !text;
+
+    revealButton.hidden = !canReveal;
+
+    feedback.hidden = !text && !canReveal;
+
+}
+
+answerOptions.forEach(option => {
+
+    option.addEventListener(
+        "click",
+        () => {
+
+            if (locked) {
+                return;
+            }
+
+            // O singură variantă bifată: o ștergem pe cea veche
+
+            const letter =
+                option.querySelector(".answer-letter");
+
+            const wasSelected =
+                letter.classList.contains("selected");
+
+            answerOptions.forEach(other => {
+                other.querySelector(".answer-letter")
+                    .classList.remove("selected", "correct", "wrong");
+            });
+
+            letter.classList.toggle("selected", !wasSelected);
+
+            updateCheckButton();
+
+            // Mesajul vechi nu mai e valabil
+
+            showFeedback("");
+
+        }
+    );
+
+});
+
+        // ==================================================
+        // VERIFICARE
         // ==================================================
 
-        if (hasAnswers) {
+        checkButton.addEventListener(
+            "click",
+            () => {
 
-            const answerOptions =
-                questionCard.querySelectorAll(".answer-option");
+                // ------------------------------------------
+                // „ÎNCEARCĂ DIN NOU”: grila o ia de la capăt
+                // ------------------------------------------
 
+                if (locked) {
 
-            // MODIFICAT: starea grilei curente
-            // (se resetează la fiecare afișare a unei grile)
+                    answerOptions.forEach(option => {
 
-            let wrongCount = 0;        // câte răspunsuri greșite a verificat
-            let solved = false;        // a verificat răspunsul corect
-            let revealed = false;      // a apăsat „Afișează răspunsul corect”
-            let checkedAnswer = null;  // ultima variantă verificată
+                        option.querySelector(".answer-letter")
+                            .classList.remove(
+                                "selected",
+                                "correct",
+                                "wrong",
+                                "correct-unselected"
+                            );
 
+                    });
 
-            function clearLetters(classes) {
+                    locked = false;
+                    lastChecked = "";
 
-                answerOptions.forEach(opt => {
+                    questionCard.classList.remove("blocat");
 
-                    opt.querySelector(".answer-letter")
-                        .classList.remove(...classes);
+                    updateCheckButton();
 
-                });
+                    return;
+
+                }
+
+                const selectedLetter =
+                    questionCard.querySelector(".answer-letter.selected");
+
+                if (!selectedLetter) {
+                    return;
+                }
+
+                const selectedAnswer =
+                    selectedLetter.parentElement.dataset.answer;
+
+                const complete =
+                    selectedAnswer === questionData.correctAnswer;
+
+                // Colorăm varianta bifată (răspunsul corect nu se arată încă)
+
+                selectedLetter.classList.toggle("correct", complete);
+                selectedLetter.classList.toggle("wrong", !complete);
+
+                // Aceeași variantă verificată de două ori
+                // se numără o singură dată
+
+                const combination = selectedAnswer;
+
+                if (!complete && combination !== lastChecked) {
+                    attempts++;
+                }
+
+                lastChecked = combination;
+
+                canReveal =
+                    !complete &&
+                    attempts >= INCERCARI_PANA_LA_RASPUNS;
+
+                if (complete) {
+                    showFeedback("Corect!", "bine");
+                }
+                else {
+                    showFeedback("Greșit!", "rau");
+                }
 
             }
+        );
 
+        // ==================================================
+        // AFIȘEAZĂ RĂSPUNSUL CORECT
+        // ==================================================
 
-            function getLetter(answer) {
-
-                const option = Array.from(answerOptions).find(
-                    opt => opt.dataset.answer === answer
-                );
-
-                return option
-                    ? option.querySelector(".answer-letter")
-                    : null;
-
-            }
-
-
-            // Butonul apare după 2 greșeli (numărate de la ultima afișare a
-            // răspunsului), cât timp grila nu e rezolvată
-
-            function updateReveal() {
-
-                revealRow.hidden = !(
-                    wrongCount >= GRESELI_PANA_LA_RASPUNS &&
-                    !solved &&
-                    !revealed
-                );
-
-            }
-
+        revealButton.addEventListener("click", () => {
 
             answerOptions.forEach(option => {
 
-                option.addEventListener("click", () => {
+                const letter = option.querySelector(".answer-letter");
 
-                    const letter = option.querySelector(".answer-letter");
+                const isCorrect =
+                    option.dataset.answer === questionData.correctAnswer;
 
-                    const wasSelected =
-                        questionCard.dataset.selected ===
-                        option.dataset.answer;
+                const isSelected = letter.classList.contains("selected");
 
-
-                    clearLetters([
-                        "selected",
-                        "correct",
-                        "wrong",
-                        "correct-unselected"
-                    ]);
-
-
-                    // Selecția s-a schimbat: se poate verifica din nou
-
-                    checkedAnswer = null;
-                    solved = false;
-                    revealed = false;
-
-
-                    if (wasSelected) {
-
-                        delete questionCard.dataset.selected;
-
-                    }
-
-                    else {
-
-                        letter.classList.add("selected");
-
-                        questionCard.dataset.selected =
-                            option.dataset.answer;
-
-                    }
-
-                    updateReveal();
-
-                });
+                letter.classList.toggle("correct", isCorrect && isSelected);
+                letter.classList.toggle("wrong", !isCorrect && isSelected);
+                letter.classList.toggle("correct-unselected", isCorrect && !isSelected);
 
             });
 
+            // Grila se blochează până la „Încearcă din nou”
 
-            // ==================================================
-            // VERIFICARE
-            // MODIFICAT: o greșeală NU arată răspunsul corect
-            // ==================================================
+            attempts = 0;
+            canReveal = false;
+            locked = true;
 
-            checkButton.addEventListener("click", () => {
+            questionCard.classList.add("blocat");
 
-                const selectedAnswer = questionCard.dataset.selected;
+            updateCheckButton();
 
-                if (!selectedAnswer) {
-                    return;
-                }
+            showFeedback("");
 
-                // Aceeași variantă verificată de două ori nu se numără
-
-                if (selectedAnswer === checkedAnswer) {
-                    return;
-                }
-
-                checkedAnswer = selectedAnswer;
-
-                questionCard.classList.remove("unanswered");
-
-
-                const correctAnswer = questionData.correctAnswer;
-
-                clearLetters([
-                    "correct",
-                    "wrong",
-                    "correct-unselected"
-                ]);
-
-                revealed = false;
-
-
-                const selectedLetter = getLetter(selectedAnswer);
-
-
-                if (selectedAnswer === correctAnswer) {
-
-                    selectedLetter.classList.add("correct");
-
-                    solved = true;
-
-                }
-
-                else {
-
-                    selectedLetter.classList.add("wrong");
-
-                    wrongCount++;
-
-                    solved = false;
-
-                }
-
-                updateReveal();
-
-            });
-
-
-            // ==================================================
-            // AFIȘEAZĂ RĂSPUNSUL CORECT (după 2 greșeli)
-            // ==================================================
-
-            revealButton.addEventListener("click", () => {
-
-                const correctLetter = getLetter(questionData.correctAnswer);
-
-                if (correctLetter) {
-
-                    correctLetter.classList.remove("selected", "wrong");
-
-                    correctLetter.classList.add("correct-unselected");
-
-                }
-
-                revealed = true;
-
-                // MODIFICAT: după ce a văzut răspunsul, contorul se
-                // resetează; butonul revine doar după încă 2 greșeli
-
-                wrongCount = 0;
-
-                updateReveal();
-
-            });
-
-        }
-
+        });
 
         // ==================================================
         // URMĂTOAREA GRILĂ
         // ==================================================
 
-        skipButton.addEventListener("click", () => {
+        skipButton.addEventListener(
+            "click",
+            () => {
 
-            currentQuestion++;
+                currentQuestion++;
 
-            if (currentQuestion >= analysisQuestions.length) {
+                if (
+                    currentQuestion >=
+                    analysisQuestions.length
+                ) {
 
-                currentQuestion = 0;
-
-            }
-
-            showQuestion(currentQuestion);
-
-        });
-
-
-        // ==================================================
-        // INDICAȚIE
-        // MODIFICAT: cardul de indicație se adaugă ÎN card
-        // (în .question-group), nu după butoane
-        // ==================================================
-
-        hintButton.addEventListener("click", () => {
-
-            let hintCard = questionsList.querySelector(".hint-card");
-
-            // Dacă există deja
-            if (hintCard) {
-
-                hintCard.classList.toggle("show");
-
-                if (hintCard.classList.contains("show")) {
-
-                    hintButton.textContent = "✕ Închide indicația";
-
-                    hintCard.scrollIntoView({
-                        behavior: "smooth",
-                        block: "center"
-                    });
-
-                } else {
-
-                    hintButton.textContent = "💡 Indicație de rezolvare";
-
-                    questionCard.scrollIntoView({
-                        behavior: "smooth",
-                        block: "center"
-                    });
+                    currentQuestion = 0;
 
                 }
 
-                return;
+                showQuestion(
+                    currentQuestion
+                );
+
             }
-
-
-            // Creăm hint-card
-            hintCard = document.createElement("div");
-
-            hintCard.classList.add("hint-card");
-
-            hintCard.innerHTML = `
-                <div class="hint-title">
-                    💡 Indicație
-                </div>
-
-                <div class="hint-text">
-                    ${question.hint}
-                </div>
-            `;
-
-            questionGroup.appendChild(hintCard);
-
-            typesetMath(hintCard);
-
-            hintCard.classList.add("show");
-
-            // Schimbăm butonul
-            hintButton.textContent = "✕ Închide indicația";
-
-            hintCard.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-
-        });
-
+        );
 
         // ==================================================
         // GRILA ANTERIOARĂ
         // ==================================================
 
-        previousButton.addEventListener("click", () => {
+        previousButton.addEventListener(
+            "click",
+            () => {
 
-            currentQuestion--;
+                currentQuestion--;
 
-            if (currentQuestion < 0) {
+                if (
+                    currentQuestion < 0
+                ) {
 
-                currentQuestion = analysisQuestions.length - 1;
+                    currentQuestion =
+                        analysisQuestions.length - 1;
+
+                }
+
+                showQuestion(
+                    currentQuestion
+                );
 
             }
-
-            showQuestion(currentQuestion);
-
-        });
-
+        );
 
         // ==================================================
         // MATHJAX
         // ==================================================
 
-        typesetMath(questionGroup);
+        showWhenReady(page, typesetMath(questionGroup));
 
     }
 
+    // ==================================================
+    // INDICAȚIA DE REZOLVARE (doar la unele grile din culegere)
+    // ==================================================
+
+    function createHintButton(hint, questionGroup) {
+
+        const button = document.createElement("button");
+
+        button.classList.add("hint-button");
+
+        button.textContent = "Indicație de rezolvare";
+
+        let card = null;
+
+        button.addEventListener("click", async () => {
+
+            if (!card) {
+
+                card = document.createElement("div");
+
+                card.classList.add("hint-card");
+
+                card.innerHTML =
+                    `<h2>Indicație</h2><div class="hint-text">${hint}</div>`;
+
+                card.hidden = true;
+
+                // Formulele se pregătesc înainte să apară cardul
+
+                await typesetMath(card);
+
+                questionGroup.appendChild(card);
+
+            }
+
+            card.hidden = !card.hidden;
+
+            button.textContent =
+                card.hidden ? "Indicație de rezolvare" : "Închide indicația";
+
+            if (!card.hidden) {
+                card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+
+        });
+
+        return button;
+
+    }
+
+
+    // ==================================================
+    // SCHIMBĂM GRILA CÂND E GATA
+    // Așteptăm formulele și imaginile, ca să nu se vadă cum
+    // se încarcă. Dacă durează prea mult, o arătăm oricum:
+    // după 6 secunde prima grilă (până atunci scrie „Se încarcă
+    // grilele…”), după 2 secunde celelalte.
+    // ==================================================
+
+    async function showWhenReady(page, mathReady) {
+
+        const imagesReady =
+            [...page.querySelectorAll("img")].map(
+                image => image.decode().catch(() => {})
+            );
+
+        const isFirst = questionsList.querySelector(".mesaj") !== null;
+
+        await Promise.race([
+            Promise.all([mathReady, document.fonts.ready, ...imagesReady]),
+            new Promise(resolve => setTimeout(resolve, isFirst ? 6000 : 2000))
+        ]);
+
+        // Între timp s-a apăsat din nou: rămâne doar ultima grilă
+
+        if (page !== questionsList.lastElementChild) {
+            page.remove();
+            return;
+        }
+
+        page.classList.remove("in-pregatire");
+
+        questionsList.replaceChildren(page);
+
+    }
 
     // ==================================================
     // AȘTEPTĂM MATHJAX
@@ -765,14 +933,18 @@ Promise.all(
             typeof MathJax.typesetPromise !== "function"
         ) {
 
-            await new Promise(resolve => setTimeout(resolve, 50));
+            await new Promise(
+                resolve =>
+                    setTimeout(resolve, 50)
+            );
 
         }
 
-        await MathJax.typesetPromise([element]);
+        await MathJax.typesetPromise([
+            element
+        ]);
 
     }
-
 
     // ==================================================
     // PORNIM CU PRIMA GRILĂ
@@ -795,6 +967,12 @@ Promise.all(
 
 .catch(error => {
 
-    console.error("EROARE LA ÎNCĂRCAREA GRILELOR:", error);
+    console.error(
+        "EROARE LA ÎNCĂRCAREA GRILELOR:",
+        error
+    );
+
+    questionsList.innerHTML =
+        "<p class=\"mesaj\">Grilele nu s-au putut încărca. Reîncarcă pagina.</p>";
 
 });
