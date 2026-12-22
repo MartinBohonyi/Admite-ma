@@ -1,8 +1,0 @@
-/* Culorile paginilor interioare. Paleta comună este în /css/tokens.css (se încarcă înainte);
-   aici doar îi dăm numele scurte folosite în UBB-FMI/css și adăugăm culorile specifice acestor pagini. */
-:root{
-  /* preluate din tokens.css */
-  --acc:var(--accent);--mut:var(--muted);--hero1:var(--top1);--bord:var(--btn);--go:var(--btn);
-  /* specifice paginilor interioare */
-  --btnt:#fff;--gt:#fff;--bl:#3b6fd8;--glow:#c9dcf7;--card:#ffffffcc;--chip:#e3edfc}
-:root[data-theme="dark"]{--bord:var(--accent);--bl:#8fb2ff;--glow:#2d4f9a;--card:#162250cc;--chip:#1b2a5c}

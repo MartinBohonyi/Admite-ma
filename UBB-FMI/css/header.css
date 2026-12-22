@@ -1,2 +1,0 @@
-/* Butonul „Înapoi” (.pill). Headerul comun este în /css/layout.css */
-.pill{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--bord);border-radius:99px;padding:12px 26px;font-weight:600;font-size:14.5px;color:var(--bord);background:var(--card);cursor:pointer;font-family:inherit;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
