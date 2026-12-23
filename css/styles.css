@@ -491,6 +491,11 @@ footer.site-footer .site-logo {
   .stat:last-child { flex-basis: 100%; justify-content: center; border-left: 0; }
 }
 
+/* Pe telefon luminile din fundal stau pe loc: miscarea lor ingreuneaza pagina */
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .aura i { animation: none !important; will-change: auto; }
+}
+
 /* Pentru cei care au dezactivat animatiile in sistem: oprim miscarea */
 @media (prefers-reduced-motion: reduce) {
   * {

@@ -34,25 +34,16 @@
 <script src="js/theme.js"></script>
 
 <!-- Fonturile (DM Sans si Newsreader) se descarca din Google Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
 
 <!-- CSS: mai intai culorile si fonturile (tokens), apoi aspectul paginii (styles)
      si headerul + footerul comune (layout).
      Ordinea conteaza: styles.css foloseste variabilele din tokens.css. -->
+<link rel="stylesheet" href="css/fonturi.css">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/layout.css">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-C263R13KZR"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-gtag('config', 'G-C263R13KZR');
-</script>
+<!-- Mesajul de cookies; Google Analytics porneste doar dupa accept -->
+<script defer src="js/cookies.js"></script>
 </head>
 <body>
 <!-- ==================== HERO: zona de sus a paginii ==================== -->
@@ -81,10 +72,6 @@ gtag('config', 'G-C263R13KZR');
       <svg class="close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
     <div class="site-menu" id="site-menu">
-      <div class="site-actions">
-        <a class="site-btn" href="/login.html">Autentificare</a>
-        <a class="site-btn site-btn-fill" href="/register.html">Înregistrare</a>
-      </div>
     </div>
   </div>
 </header>
@@ -184,7 +171,9 @@ gtag('config', 'G-C263R13KZR');
       </svg>
       Admite-mă!
     </a>
-    <span class="copy">© 2026 Admite-mă!<br>Platform made with ❤️ by Martin Bohonyi</span>
+    <span class="copy">© 2026 Admite-mă! · <a href="/confidentialitate.html">Confidențialitate</a><br>Platform made with ❤️ by Martin Bohonyi</span>
+    <!-- Mentiune ceruta de contractul de bursa -->
+    <p class="sustinere">Proiect susținut prin Fondul de burse pentru robotică și programare, inițiat de Fundația Comunitară București și ING Hubs România, cu sprijinul ING Bank.</p>
   </div>
 </footer>
 <script src="js/menu.js"></script>

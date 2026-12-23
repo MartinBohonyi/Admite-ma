@@ -27,6 +27,17 @@ function imageFrame(image, extraClass) {
 
     frame.appendChild(image);
 
+    // Pe telefon, imaginea lată se derulează în card (vezi grile.css)
+
+    image.addEventListener("load", () => {
+        frame.style.setProperty("--marime", `${image.naturalWidth}px`);
+        updateScrollLine(frame);
+    });
+
+    new ResizeObserver(() => updateScrollLine(frame)).observe(frame);
+
+    frame.addEventListener("scroll", () => updateScrollLine(frame));
+
     frame.addEventListener("click", () => openZoom(image));
 
     return frame;
@@ -91,7 +102,11 @@ function openZoom(image) {
 
     zoomArea.scrollTo(0, 0);
 
+    updateScrollLine(zoomArea);
+
 }
+
+zoomArea.addEventListener("scroll", () => updateScrollLine(zoomArea));
 
 
 zoomDialog.addEventListener("click", () => zoomDialog.close());

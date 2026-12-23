@@ -4,7 +4,13 @@
 // ==================================================
 
 const params = new URLSearchParams(window.location.search);
-const exam = params.get("exam");
+
+// Acceptăm doar un nume de examen: litere, cifre, „-” și paranteze.
+// Altfel, cineva ar putea trimite un link care încarcă aici un
+// fișier de pe alt site.
+
+const examName = params.get("exam") ?? "";
+const exam = /^[\w()-]+$/.test(examName) ? examName : null;
 
 const questionsList = document.querySelector(".questions-list");
 const loadingText = document.querySelector(".mesaj");
@@ -137,7 +143,7 @@ function createQuestionCard(questionData) {
 // AȘTEPTĂM FORMULELE, FONTURILE ȘI PRIMA IMAGINE
 // ==================================================
 
-async function typesetMath() {
+async function typesetMath(card) {
 
     while (
         typeof MathJax === "undefined" ||
@@ -146,7 +152,38 @@ async function typesetMath() {
         await new Promise(resolve => setTimeout(resolve, 50));
     }
 
-    await MathJax.typesetPromise([questionsList]);
+    await MathJax.typesetPromise([card]);
+
+    card.classList.remove("fara-formule");
+
+}
+
+// Prima grilă apare imediat; formulele celorlalte se pregătesc
+// în fundal, una câte una. Dacă sari la o grilă care nu e gata,
+// ea trece prima la rând.
+
+async function typesetOtherCards() {
+
+    let card;
+
+    while (
+        card =
+            questionsList.querySelector(".fara-formule:not([hidden])") ??
+            questionsList.querySelector(".fara-formule")
+    ) {
+
+        try {
+            await typesetMath(card);
+        } catch (error) {
+            console.error("Formulă care nu s-a putut afișa:", error);
+            card.classList.remove("fara-formule");
+        }
+
+        // Lăsăm pagina să răspundă la atingeri între două grile
+
+        await new Promise(resolve => setTimeout(resolve, 0));
+
+    }
 
 }
 
@@ -165,7 +202,7 @@ function firstImagesReady() {
 // PORNIRE
 // ==================================================
 
-fetch(`${exam}/exam.json`)
+(exam ? fetch(`${exam}/exam.json`) : Promise.reject(new Error("Examen necunoscut")))
 
     .then(response => {
 
@@ -184,7 +221,9 @@ fetch(`${exam}/exam.json`)
         document.title = `${data.examTitle} – ${document.title}`;
 
         data.questions.forEach(questionData => {
-            questionsList.appendChild(createQuestionCard(questionData));
+            const card = createQuestionCard(questionData);
+            card.classList.add("fara-formule");
+            questionsList.appendChild(card);
         });
 
 
@@ -192,7 +231,7 @@ fetch(`${exam}/exam.json`)
 
         await Promise.race([
             Promise.all([
-                typesetMath(),
+                typesetMath(questionsList.firstElementChild),
                 document.fonts.ready,
                 firstImagesReady()
             ]),
@@ -204,6 +243,8 @@ fetch(`${exam}/exam.json`)
         loadingText.remove();
 
         questionsList.classList.remove("in-pregatire");
+
+        typesetOtherCards();
 
     })
 

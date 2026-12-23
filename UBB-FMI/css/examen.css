@@ -20,6 +20,10 @@
 .zona-grila { position: relative; min-width: 0; }
 .question-card { scroll-margin-top: 60px; }
 .pagina-examen [hidden], .bara-jos[hidden], .fundal[hidden] { display: none; }
+/* Grilele ale caror formule se pregatesc in fundal: ascunse, dar cu latimea lor
+   adevarata, ca MathJax sa poata masura */
+.pagina-examen .fara-formule[hidden] { display: block; position: absolute; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; }
+.fara-formule > * { visibility: hidden; }
 
 .nav-grile { justify-content: space-between; }
 .nav-grile button { min-width: 170px; }

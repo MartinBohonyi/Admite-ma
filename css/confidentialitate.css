@@ -1,0 +1,25 @@
+/* ==========================================================================
+   confidentialitate.css  -  TEXTUL PAGINII DE CONFIDENTIALITATE
+   ========================================================================== */
+
+.politica { max-width: 760px; padding-top: 36px; padding-bottom: 80px; }
+.politica h2 { margin: 34px 0 8px; font: 600 24px/1.25 var(--serif); color: var(--ink); }
+.politica p, .politica li { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); }
+.politica a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.politica .pe-scurt { padding: 20px 24px; border: 1px solid var(--card-line); border-radius: 18px; background: var(--card1); }
+.politica .pe-scurt h2 { margin-top: 0; }
+.politica b { color: var(--ink); }
+
+/* "Detalii tehnice": inchis la inceput */
+.politica details { margin-top: 38px; padding: 0 24px; border: 1px solid var(--card-line); border-radius: 18px; }
+.politica summary { display: flex; align-items: center; gap: 14px; padding: 16px 0; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+.politica summary::-webkit-details-marker { display: none; }
+/* Sageata desenata de noi, ca distanta pana la text sa fie la fel pe orice telefon */
+.politica summary::before { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .15s; }
+.politica details[open] summary::before { transform: rotate(45deg); }
+.politica details ul { margin: 0; padding: 0 0 20px 20px; }
+.politica details li { font-size: 15px; }
+.politica details li + li { margin-top: 10px; }
+
+.politica .actualizat { margin-top: 24px; font-size: 14px; }

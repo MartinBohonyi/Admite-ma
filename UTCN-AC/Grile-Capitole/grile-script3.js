@@ -846,7 +846,7 @@ answerOptions.forEach(option => {
 
         button.classList.add("hint-button");
 
-        button.textContent = "Indicație de rezolvare";
+        button.textContent = "💡 Indicație de rezolvare";
 
         let card = null;
 
@@ -859,7 +859,7 @@ answerOptions.forEach(option => {
                 card.classList.add("hint-card");
 
                 card.innerHTML =
-                    `<h2>Indicație</h2><div class="hint-text">${hint}</div>`;
+                    `<h2>💡 Indicație</h2><div class="hint-text">${hint}</div>`;
 
                 card.hidden = true;
 
@@ -874,7 +874,7 @@ answerOptions.forEach(option => {
             card.hidden = !card.hidden;
 
             button.textContent =
-                card.hidden ? "Indicație de rezolvare" : "Închide indicația";
+                card.hidden ? "💡 Indicație de rezolvare" : "Închide indicația";
 
             if (!card.hidden) {
                 card.scrollIntoView({ behavior: "smooth", block: "nearest" });

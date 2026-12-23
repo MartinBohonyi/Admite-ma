@@ -7,6 +7,8 @@
    ========================================================================== */
 
 /* --corect / --gresit: mesajele si marginile; "-bg": fundalul literelor (litera e mereu alba) */
+/* --iesire: cat trece zona de derulare a textului de marginea lui din dreapta */
+:root { --iesire: 28px; }
 :root {
   --corect: #0f8a57;   --corect-bg: #0f8a57;   --nebifat-bg: #74c49e;
   --gresit: #d0304a;   --gresit-bg: #d0304a;   --partial: #35a873;
@@ -21,6 +23,9 @@
 .titles .uni { margin: 0 0 10px; font: 600 clamp(25px, 4vw, 48px)/1.15 var(--serif); }
 .titles .facl { margin: 0; font: 500 clamp(15px, 1.8vw, 20px)/1.3 var(--sans); letter-spacing: .01em; color: var(--muted); }
 .titles h1.capitol { max-width: none; margin: 22px 0 0; font: 600 clamp(26px, 3.4vw, 40px)/1.15 var(--serif); letter-spacing: -.5px; }
+
+/* Paginile cu grile folosesc varianta Newsreader pentru text (vezi css/fonturi.css) */
+:root { --serif: "Newsreader Grile", Georgia, "Times New Roman", serif; }
 
 .grila { max-width: 960px; margin: 0 auto; padding: 32px 0 76px; }
 /* Grila urmatoare, cat timp i se incarca formulele si imaginea */
@@ -45,7 +50,7 @@
   background: var(--card1);
   box-shadow: 0 12px 30px -20px var(--shadow);
 }
-.question-context { margin: 0 -28px 24px 0; }
+.question-context { margin: 0 calc(-1 * var(--iesire)) 24px 0; }
 .question-context, .question-text { font: 500 clamp(19px, 2.1vw, 23px)/1.5 var(--serif); }
 .question-header { display: flex; align-items: flex-start; gap: 22px; }
 .question-number {
@@ -61,7 +66,7 @@
   font: 600 26px/1 var(--serif);
   font-variant-numeric: lining-nums;   /* cifre de aceeasi inaltime */
 }
-.question-text { flex: 1; min-width: 0; margin: 0 -28px 0 0; padding-top: 10px; }
+.question-text { flex: 1; min-width: 0; margin: 0 calc(-1 * var(--iesire)) 0 0; padding-top: 10px; }
 
 /* Enunturile de la Informatica sunt imagini: raman pe fundal alb si in tema inchisa */
 .question-media { overflow-x: auto; min-width: 0; border-radius: 12px; background: #fff; cursor: zoom-in; }
@@ -122,14 +127,17 @@
 .zoom-zona:focus-visible { outline: none; }
 html:has(.zoom[open]) { overflow: hidden; }   /* pagina din spate nu se deruleaza */
 
+/* Formula si semnul de dupa ea raman pe acelasi rand */
+.formula-cu-semn { white-space: nowrap; }
+
 /* Formulele prea lungi pentru ecran se deruleaza in locul lor, nu ies din card */
-/* Formulele ies cu cativa pixeli din cutia lor. Cei 28px de spatiu din dreapta
-   le cuprind, ca bara de derulare sa apara doar la formulele chiar prea lungi.
+/* Formulele ies cu cativa pixeli din cutia lor. Spatiul din dreapta (--iesire)
+   le cuprinde, ca bara de derulare sa apara doar la formulele chiar prea lungi.
    Marginea negativa (pusa in regulile fiecaruia) pastreaza latimea textului. */
 .question-context, .question-text, .answer-text, .hint-text {
   overflow: auto hidden;
   scrollbar-width: thin;
-  padding-right: 28px;
+  padding-right: var(--iesire);
 }
 /* Textul ascuns pus de MathJax pentru cititoarele de ecran nu trebuie sa ocupe loc */
 .grila mjx-assistive-mml, .pagina-examen mjx-assistive-mml { width: 1px !important; height: 1px !important; }
@@ -149,7 +157,7 @@ html:has(.zoom[open]) { overflow: hidden; }   /* pagina din spate nu se deruleaz
 }
 /* Dupa afisarea raspunsului corect, variantele nu se mai pot schimba */
 .question-card.blocat .answer-option { cursor: default; }
-.answer-text { min-width: 0; margin: 0 -28px 0 0; padding: 4px 28px 4px 0; }
+.answer-text { min-width: 0; margin: 0 calc(-1 * var(--iesire)) 0 0; padding: 4px var(--iesire) 4px 0; }
 .answer-text:empty { display: none; }
 .answer-letter {
   display: grid;
@@ -249,19 +257,38 @@ html:has(.zoom[open]) { overflow: hidden; }   /* pagina din spate nu se deruleaz
 
 /* TELEFON */
 @media (max-width: 640px) {
-  .grila { padding: 20px 0 56px; }
-  .salt { gap: 7px; }
-  .salt input { width: 68px; }
-  .salt button { padding: 0 13px; }
+  :root { --iesire: 10px; }              /* mai mic decat marginea cardului (18px) */
   .question-group { padding: 22px 18px; }
   .question-header { flex-direction: column; gap: 14px; }
   .question-number { min-width: 46px; height: 46px; padding-top: 6px; font-size: 21px; }
-  .question-text { flex: none; max-width: calc(100% + 28px); padding-top: 0; }
+  .question-text { flex: none; max-width: calc(100% + var(--iesire)); padding-top: 0; }
 
   .question-media { width: 100%; }
+  /* Imaginea lata nu se mai strange la latimea cardului: ramane la 75% si se deruleaza */
+  .question-media img { max-width: none; width: min(var(--marime, 100%), max(100%, .75 * var(--marime, 0px))); }
   .question-header:has(.lupa) { min-height: 0; }
   .lupa { left: auto; right: 0; top: 1px; }
   :root[data-theme="dark"] .question-media { padding: 8px; }
+  /* Imaginea sta pe fond alb si pe tema inchisa, deci linia ramane albastra */
+  .question-media.deruleaza { --linie: rgba(27, 46, 107, .6); --linie-fond: rgba(27, 46, 107, .15); border-radius: 0; }
+  :root[data-theme="dark"] .question-media.deruleaza { padding-top: 22px; border-radius: 12px; }
+
+  /* Linia subtire de deasupra unui text sau a unei imagini care se deruleaza
+     (lungimea si pozitia vin din js/derulare.js) */
+  .deruleaza {
+    --linie: color-mix(in srgb, var(--accent) 60%, transparent);
+    --linie-fond: var(--line);
+    --linie-sus: -13px;
+    background-image: linear-gradient(var(--linie) 0 0), linear-gradient(var(--linie-fond) 0 0);
+    background-position: var(--linie-pozitie) var(--linie-sus), 0 var(--linie-sus);
+    background-size: var(--linie-lungime) 2px, 100% 1px;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    scrollbar-width: none;
+  }
+  .question-group .deruleaza { padding-top: 13px; }
+  /* In fereastra de zoom fundalul e inchis, deci linia e alba */
+  .zoom .deruleaza { --linie: rgba(255, 255, 255, .8); --linie-fond: rgba(255, 255, 255, .3); --linie-sus: -9px; }
 
   .question-divider { margin-top: 20px; }
   .answers { gap: 14px; margin-top: 20px; }
