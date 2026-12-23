@@ -1,342 +1,203 @@
+// ==================================================
+// ÎNCARCĂ EXAMENUL ȘI CREEAZĂ GRILELE
+// Examenul vine din adresă: exam.html?exam=Admitere-2026
+// ==================================================
 
 const params = new URLSearchParams(window.location.search);
-const exam = params.get("exam");
 
+// Acceptăm doar un nume de examen: litere, cifre, „-” și paranteze.
+// Altfel, cineva ar putea trimite un link care încarcă aici un
+// fișier de pe alt site.
 
-// ==========================================
-// VERIFICĂM DACĂ EXISTĂ EXAMENUL
-// ==========================================
+const examName = params.get("exam") ?? "";
+const exam = /^[\w()-]+$/.test(examName) ? examName : null;
 
-if (!exam) {
-    console.error("Nu a fost specificat niciun examen.");
+const questionsList = document.querySelector(".questions-list");
+const loadingText = document.querySelector(".mesaj");
+
+// Creează un element cu o clasă și, dacă e cazul, cu un conținut
+
+function createElement(tag, className, html = "") {
+
+    const element = document.createElement(tag);
+
+    element.className = className;
+    element.innerHTML = html;
+
+    return element;
+
 }
 
+// ==================================================
+// O GRILĂ
+// ==================================================
 
-// ==========================================
-// ÎNCĂRCĂM JSON-UL
-// ==========================================
+function createQuestionCard(questionData) {
 
-fetch(`${exam}/exam.json`)
+    const questionCard = createElement("div", "question-card");
+
+    questionCard.dataset.category = questionData.category;
+
+    const number = String(questionData.questionNumber);
+
+    questionCard.dataset.number = number;
+
+    // CONTEXTUL (datele problemei)
+
+    if (questionData.context) {
+
+        questionCard.appendChild(
+            createElement("div", "question-context", questionData.context)
+        );
+
+    }
+
+
+    // NUMĂRUL ȘI ENUNȚUL
+
+    const questionHeader = createElement("div", "question-header");
+
+    questionHeader.appendChild(
+        createElement("div", "question-number", number)
+    );
+
+    questionHeader.appendChild(
+        createElement("p", "question-text", questionData.question)
+    );
+
+    questionCard.appendChild(questionHeader);
+
+    questionCard.appendChild(createElement("div", "question-divider"));
+
+    // VARIANTELE
+
+    const answers = createElement("div", "answers");
+
+    questionData.answers.forEach(answerData => {
+
+        const answerOption = createElement("div", "answer-option");
+
+        answerOption.dataset.answer = answerData.answer;
+
+        answerOption.appendChild(
+            createElement("div", "answer-letter", answerData.answer)
+        );
+
+        answerOption.appendChild(
+            createElement("p", "answer-text", answerData.text)
+        );
+
+        answers.appendChild(answerOption);
+
+    });
+
+    questionCard.appendChild(answers);
+
+    return questionCard;
+
+}
+
+// ==================================================
+// AȘTEPTĂM FORMULELE ȘI FONTURILE
+// ==================================================
+
+async function typesetMath(card) {
+
+    while (
+        typeof MathJax === "undefined" ||
+        typeof MathJax.typesetPromise !== "function"
+    ) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+    }
+
+    await MathJax.typesetPromise([card]);
+
+    card.classList.remove("fara-formule");
+
+}
+
+// Prima grilă apare imediat; formulele celorlalte se pregătesc
+// în fundal, una câte una. Dacă sari la o grilă care nu e gata,
+// ea trece prima la rând.
+
+async function typesetOtherCards() {
+
+    let card;
+
+    while (
+        card =
+            questionsList.querySelector(".fara-formule:not([hidden])") ??
+            questionsList.querySelector(".fara-formule")
+    ) {
+
+        try {
+            await typesetMath(card);
+        } catch (error) {
+            console.error("Formulă care nu s-a putut afișa:", error);
+            card.classList.remove("fara-formule");
+        }
+
+        // Lăsăm pagina să răspundă la atingeri între două grile
+
+        await new Promise(resolve => setTimeout(resolve, 0));
+
+    }
+
+}
+
+// ==================================================
+// PORNIRE
+// ==================================================
+
+(exam ? fetch(`${exam}/exam.json`) : Promise.reject(new Error("Examen necunoscut")))
+
     .then(response => {
 
         if (!response.ok) {
-            throw new Error(
-                `Nu s-a putut încărca examenul: ${response.status}`
-            );
+            throw new Error(`Nu s-a putut încărca ${exam}: ${response.status}`);
         }
 
         return response.json();
+
     })
 
     .then(async data => {
 
-        // ==========================================
-        // TITLUL EXAMENULUI
-        // ==========================================
+        document.querySelector(".exam-title").textContent = data.examTitle;
 
-        document.querySelector(".exam-title").textContent =
-            data.examTitle;
-
-
-        const questionsList =
-            document.querySelector(".questions-list");
-
-
-        // ==========================================
-        // GENERĂM TOATE ÎNTREBĂRILE
-        // ==========================================
-
-        let currentGroup = null;
-        let currentGroupId = null;
-
+        document.title = `${data.examTitle} – ${document.title}`;
 
         data.questions.forEach(questionData => {
-
-
-            // ==========================================
-            // ÎNTREBARE INDEPENDENTĂ
-            // ==========================================
-
-            if (questionData.groupId === null) {
-
-                currentGroup = null;
-                currentGroupId = null;
-
-                createQuestion(
-                    questionData,
-                    questionsList
-                );
-
-                return;
-            }
-
-
-            // ==========================================
-            // ÎNTREBARE DINTR-UN GROUP NOU
-            // ==========================================
-
-            if (questionData.groupId !== currentGroupId) {
-
-                currentGroupId = questionData.groupId;
-
-                currentGroup =
-                    document.createElement("div");
-
-                currentGroup.classList.add(
-                    "question-group"
-                );
-
-
-                // Contextul grupului
-
-                if (questionData.context) {
-
-                    const context =
-                        document.createElement("div");
-
-                    context.classList.add(
-                        "question-context"
-                    );
-
-                    context.innerHTML =
-                        questionData.context;
-
-                    currentGroup.appendChild(context);
-                }
-
-
-                questionsList.appendChild(
-                    currentGroup
-                );
-            }
-
-
-            // ==========================================
-            // ADAUGĂM ÎNTREBAREA ÎN GROUP
-            // ==========================================
-
-            createQuestion(
-                questionData,
-                currentGroup
-            );
-
+            const card = createQuestionCard(questionData);
+            card.classList.add("fara-formule");
+            questionsList.appendChild(card);
         });
 
+        // Examenul apare când e gata; după 8 secunde îl arătăm oricum
 
-        // ==========================================
-        // AȘTEPTĂM CA MATHJAX SĂ TERMINE
-        // ==========================================
-
-
-        if (
-            typeof MathJax !== "undefined" &&
-            typeof MathJax.typesetPromise === "function"
-        ) {
-
-            const elementsToTypeset = [
-                ...document.querySelectorAll(".question-card"),
-                ...document.querySelectorAll(".question-context")
-            ];
-
-            await MathJax.typesetPromise(elementsToTypeset);
-        }
+        await Promise.race([
+            Promise.all([
+                typesetMath(questionsList.firstElementChild),
+                document.fonts.ready
+            ]),
+            new Promise(resolve => setTimeout(resolve, 8000))
+        ]);
 
         initExam(data);
 
-            })
+        loadingText.remove();
+
+        questionsList.classList.remove("in-pregatire");
+
+        typesetOtherCards();
+
+    })
 
     .catch(error => {
-        console.error(error);
-    });
 
+        console.error("EROARE LA ÎNCĂRCAREA EXAMENULUI:", error);
 
-// ==================================================
-// FUNCȚIE PENTRU CREAREA UNEI ÎNTREBĂRI
-// ==================================================
-
-function createQuestion(questionData, container) {
-
-
-    // ==========================================
-    // QUESTION CARD
-    // ==========================================
-
-    const questionCard =
-        document.createElement("div");
-
-    questionCard.classList.add(
-        "question-card"
-    );
-
-
-    questionCard.dataset.category =
-        questionData.category;
-
-
-    // ==========================================
-    // QUESTION HEADER
-    // ==========================================
-
-    const questionHeader =
-        document.createElement("div");
-
-    questionHeader.classList.add(
-        "question-header"
-    );
-
-
-    // ==========================================
-    // NUMĂRUL ÎNTREBĂRII
-    // ==========================================
-
-    const questionNumber =
-        document.createElement("div");
-
-    questionNumber.classList.add(
-        "question-number"
-    );
-
-    questionNumber.textContent =
-        questionData.questionNumber;
-
-
-    // ==========================================
-    // TEXTUL ÎNTREBĂRII
-    // ==========================================
-
-    const questionText =
-        document.createElement("p");
-
-    questionText.classList.add(
-        "question-text"
-    );
-
-    questionText.innerHTML =
-        questionData.question;
-
-
-    questionHeader.appendChild(
-        questionNumber
-    );
-
-    questionHeader.appendChild(
-        questionText
-    );
-
-
-    questionCard.appendChild(
-        questionHeader
-    );
-
-
-    // ==========================================
-    // DIVIDER
-    // ==========================================
-
-    const divider =
-        document.createElement("div");
-
-    divider.classList.add(
-        "question-divider"
-    );
-
-    questionCard.appendChild(
-        divider
-    );
-
-
-    // ==========================================
-    // ANSWERS
-    // ==========================================
-
-    const answers =
-        document.createElement("div");
-
-    answers.classList.add(
-        "answers"
-    );
-
-
-    questionData.answers.forEach(answerData => {
-
-
-        // ==========================================
-        // ANSWER OPTION
-        // ==========================================
-
-        const answerOption =
-            document.createElement("div");
-
-        answerOption.classList.add(
-            "answer-option"
-        );
-
-
-        answerOption.dataset.answer =
-            answerData.answer;
-
-
-        // ==========================================
-        // LITERA RĂSPUNSULUI
-        // ==========================================
-
-        const answerLetter =
-            document.createElement("div");
-
-        answerLetter.classList.add(
-            "answer-letter"
-        );
-
-        answerLetter.textContent =
-            answerData.answer;
-
-
-        // ==========================================
-        // TEXTUL RĂSPUNSULUI
-        // ==========================================
-
-        const answerText =
-            document.createElement("p");
-
-        answerText.classList.add(
-            "answer-text"
-        );
-
-        answerText.innerHTML =
-            answerData.text;
-
-
-        // ==========================================
-        // ASAMBLĂM RĂSPUNSUL
-        // ==========================================
-
-        answerOption.appendChild(
-            answerLetter
-        );
-
-        answerOption.appendChild(
-            answerText
-        );
-
-
-        answers.appendChild(
-            answerOption
-        );
+        loadingText.textContent =
+            "Examenul nu s-a putut încărca. Întoarce-te la lista de examene.";
 
     });
-
-
-    // ==========================================
-    // ASAMBLĂM QUESTION CARD
-    // ==========================================
-
-    questionCard.appendChild(
-        answers
-    );
-
-
-    container.appendChild(
-        questionCard
-    );
-}
-

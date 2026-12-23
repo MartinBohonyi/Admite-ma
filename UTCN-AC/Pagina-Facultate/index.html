@@ -1,439 +1,189 @@
 <!DOCTYPE html>
-<html>
-    <head>
-
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-C263R13KZR"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'G-C263R13KZR');
-        </script>
-
-         <meta charset="UTF-8">
-
-         <link rel="preconnect" href="https://fonts.googleapis.com">
-         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-         
-         <link rel="stylesheet" href="general.css">
-         <link rel="stylesheet" href="header.css">
-         <link rel="stylesheet" href="main.css">
-         <link rel="stylesheet" href="exams-cards.css">
-    </head>
-    <body>
-
-          <div class="container">
-              <header class="header" id="header">
-                  <div class="logo-section">
-                    <div class="logo">
-                        <p>A!</p>
-                    </div>
-                   <div class="mid-section">
-                        <p>Admite-mă!</p>
-                   </div>
-                </div>
-
-                <div class="nav">
-                   <a class="header-button" href="../../index.html">
-                         Înapoi
-                    </a>
-                </div>
-              </header>
- 
-              <section class="main">
-                    <h1>Universitatea Tehnică din Cluj-Napoca</h1>
-                    <h2>Facultatea de Automatică și Calculatoare</h2>
-              </section>
-
-              <!--Grile disponibile-->
-              <section class="exams" id="grile">
-                    <div id="firstGrila"></div>
-                    <button class="exams-toggle" id="grileToggle">
-                        <span>Exersează pe capitole</span>
-                        <span class="exams-arrow"></span>
-                    </button>
-
-                    <div class="exams-list" id="grileList">
-
-                            <a href="../Grile-Capitole/Analiza-Matematica/analiza.html" class="exam-card">
-
-                                <div class="exam-info" data-category="analiza">
-
-                                    <h3>Analiză Matematică</h3>
-
-                                    <p></p>
-
-                                </div>
-
-                                <div class="arrow">
-                                    ➜
-                                </div>
-
-                            </a>
-
-                            <a href="../Grile-Capitole/Algebra/algebra.html" class="exam-card">
-
-                                <div class="exam-info" data-category="algebra">
-
-                                    <h3>Algebră</h3>
-
-                                    <p></p>
-
-                                </div>
-
-                                <div class="arrow">
-                                    ➜
-                                </div>
-
-                            </a>
-
-                            <a href="../Grile-Capitole/Geometrie/geometrie.html" class="exam-card">
-
-                                <div class="exam-info" data-category="geometrie">
-
-                                    <h3>Geometrie Analitică</h3>
-
-                                    <p></p>
-
-                                </div>
-
-                                <div class="arrow">
-                                    ➜
-                                </div>
-
-                            </a>
-
-                            <a href="../Grile-Capitole/Trigonometrie/trig.html" class="exam-card">
-
-                                <div class="exam-info" data-category="trigonometrie">
-
-                                    <h3>Trigonometrie</h3>
-
-                                    <p></p>
-
-                                </div>
-
-                                <div class="arrow">
-                                    ➜
-                                </div>
-
-                            </a>
-                    </div>
-     
-
-              </section>
-
-              <!--Examene disponibile-->
-              <section class="exams" id="examene">
-                    <div id="firstExam"></div>
-                    <button class="exams-toggle" id="examsToggle">
-                        <span>Examene disponibile</span>
-                        <span class="exams-arrow"></span>
-                    </button>
-     
-                
-                <div class="exams-list" id="examsList">
-
-                    <a href="../Examene/exam.html?exam=Admitere-2026" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2026</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2026" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2026</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2025" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2025</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2025" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2025</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2024" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2024</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2024" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2024</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2023" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2023</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2023" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2023</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2022" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2022</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2022" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2022</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2021" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2021</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2021" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2021</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2019" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2019</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2019" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2019</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2018" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2018</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2018" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2018</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Admitere-2017" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Admitere 2017</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-
-                    <a href="../Examene/exam.html?exam=Simulare-2017" class="exam-card">
-
-                        <div class="exam-info">
-
-                            <h3>Simulare 2017</h3>
-
-                            <p>30 de grile - Matematică</p>
-
-                        </div>
-
-                        <div class="arrow">
-                            ➜
-                        </div>
-
-                    </a>
-                    </div>
-
-                </div>
-
-              </section>
-              
-              
+<!-- Pagina facultatii (UTCN are doar matematica). Foloseste aspectul UBB:
+     css/styles.css, UBB-FMI/css/facultate.css si UBB-FMI/css/disciplina.css. -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematică – UTCN | Admite-mă!</title>
+<link rel="icon" href="/images/icon-tab.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/icon.png">
+<meta name="description" content="Grile de matematică pe capitole, culegerea de teste grilă și examene din anii anteriori pentru admiterea la Automatică și Calculatoare, UTCN.">
+<script src="../../js/theme.js"></script>
+<link rel="stylesheet" href="../../css/fonturi.css">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../../UBB-FMI/css/facultate.css">
+<link rel="stylesheet" href="../../UBB-FMI/css/disciplina.css">
+<!-- Mesajul de cookies; Google Analytics porneste doar dupa accept -->
+<script defer src="../../js/cookies.js"></script>
+</head>
+<body class="utcn">
+<!-- ==================== ZONA DE SUS: header si titlu ==================== -->
+<div class="top">
+  <div class="aura" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<!-- HEADER: identic cu cel din index.html -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="/" aria-label="Admite-mă! Prima pagină">
+      <svg width="48" height="38" viewBox="0 0 56 44" fill="none" stroke-linejoin="round" aria-hidden="true">
+        <defs><linearGradient id="logo-header" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="34" y2="0"><stop offset="0" style="stop-color:var(--la)"/><stop offset="1" style="stop-color:var(--lc)"/></linearGradient></defs>
+        <path d="M4 38 19 7 34 38" stroke="url(#logo-header)" stroke-width="8.5" stroke-linecap="round"/>
+        <path d="M9 30.5h20" stroke="url(#logo-header)" stroke-width="6"/>
+        <path d="M42 8a5 5 0 0 1 10 0l-1.8 19a3.2 3.2 0 0 1-6.4 0z" fill="var(--lx)"/>
+        <circle cx="47" cy="36.5" r="4.6" fill="var(--la)"/>
+      </svg>
+      Admite-mă!
+    </a>
+    <button class="site-icon site-theme" id="theme" type="button" aria-label="Schimbă tema">
+      <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="site-icon site-burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="site-menu">
+      <svg class="open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="site-menu" id="site-menu">
+    </div>
+  </div>
+</header>
+  <div class="wrap">
+    <a class="back" href="../../index.html#facultati"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Înapoi la facultăți</a>
+    <div class="titles">
+      <p class="uni">Universitatea Tehnică din <span class="oras">Cluj-Napoca</span></p>
+      <h1>Facultatea de Automatică și Calculatoare</h1>
+      <!-- Cifrele: capitole + culegere, examene, culegere. Se schimba manual. -->
+      <div class="stats">
+        <div class="stat"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="13.5" r="8.5"/><circle cx="10.5" cy="13.5" r="4.3"/><path d="M10.5 13.5 18.5 5.5m0 0V2.5l-2.700 2.700v3h3L21.5 5.5z"/></svg><div><b>1.199</b><span>Grile structurate<br>pe capitole</span></div></div>
+        <div class="stat"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg><div><b>18</b><span>Examene<br>și simulări</span></div></div>
+        <div class="stat"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg><div><b>659</b><span>Grile din<br>culegerea UTCN</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fade" aria-hidden="true"></div>
+</div>
+
+<!-- ==================== LISTELE: capitole si examene ==================== -->
+<main class="wrap">
+  <section class="liste">
+
+    <!-- CAPITOLE. id="grile" e folosit de butonul "Inapoi" din paginile de capitole: nu-l schimba.
+         Numarul = grilele din toate examenele (culegerea e separat, mai jos). Se schimba manual. -->
+    <div class="grup" id="grile">
+      <h2 class="kicker">Exersează pe capitole</h2>
+      <div class="caps caps-2">
+        <a class="cap" href="../Grile-Capitole/Algebra/algebra.html"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text class="mat" x="9.5" y="18.5" font-size="22">x</text><text class="mat" x="18.5" y="11" font-size="12.5">2</text></svg></span><span><b>Algebră</b><span class="nr">242 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+        <a class="cap" href="../Grile-Capitole/Analiza-Matematica/analiza.html"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text class="mat" x="8" y="18" font-size="21">f</text><path d="M20.5 3.5 18.7 9.5" stroke-width="2.1"/></svg></span><span><b>Analiză Matematică</b><span class="nr">202 grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+        <a class="cap" href="../Grile-Capitole/Geometrie/geometrie.html"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V2.5M2.7 4.8 5 2.5l2.3 2.3M2 19h19.5M19.2 16.7l2.3 2.3-2.3 2.3"/><circle cx="11" cy="13.7" r="1.7" fill="currentColor" stroke="none"/><text class="mat" x="17.2" y="10.6" font-size="12">A</text></svg></span><span><b>Geometrie Analitică</b><span class="nr">53 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+        <a class="cap" href="../Grile-Capitole/Trigonometrie/trig.html"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 3.5 2.5 20H22M7.9 14.1A8 8 0 0 1 10.5 20"/><path d="M21.6 9.4c-1.8 3.6-3.8 7.4-5.9 7.4-1.2 0-2-.9-2-2.2s.8-2.2 2-2.2c1.9 0 2.9 4.4 5.5 4.4" stroke-width="1.4"/></svg></span><span><b>Trigonometrie</b><span class="nr">43 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <!-- CULEGEREA: aceleasi pagini de capitole, dar ?sursa=culegere arata doar grilele
+         din Grile-Capitole/<capitol>/exam.json, in ordinea din carte. -->
+    <div class="grup" id="culegere">
+      <h2 class="kicker">Culegerea „Teste grilă de matematică 2026”</h2>
+      <div class="caps caps-2">
+        <a class="cap" href="../Grile-Capitole/Algebra/algebra.html?sursa=culegere"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text class="mat" x="9.5" y="18.5" font-size="22">x</text><text class="mat" x="18.5" y="11" font-size="12.5">2</text></svg></span><span><b>Algebră</b><span class="nr">239 de grile · 1–239</span></span><span class="sageata" aria-hidden="true">→</span></a>
+        <a class="cap" href="../Grile-Capitole/Analiza-Matematica/analiza.html?sursa=culegere"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text class="mat" x="8" y="18" font-size="21">f</text><path d="M20.5 3.5 18.7 9.5" stroke-width="2.1"/></svg></span><span><b>Analiză Matematică</b><span class="nr">303 grile · 240–542</span></span><span class="sageata" aria-hidden="true">→</span></a>
+        <a class="cap" href="../Grile-Capitole/Geometrie/geometrie.html?sursa=culegere"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V2.5M2.7 4.8 5 2.5l2.3 2.3M2 19h19.5M19.2 16.7l2.3 2.3-2.3 2.3"/><circle cx="11" cy="13.7" r="1.7" fill="currentColor" stroke="none"/><text class="mat" x="17.2" y="10.6" font-size="12">A</text></svg></span><span><b>Geometrie Analitică</b><span class="nr">35 de grile · 543–577</span></span><span class="sageata" aria-hidden="true">→</span></a>
+        <a class="cap" href="../Grile-Capitole/Trigonometrie/trig.html?sursa=culegere"><span class="simbol"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 3.5 2.5 20H22M7.9 14.1A8 8 0 0 1 10.5 20"/><path d="M21.6 9.4c-1.8 3.6-3.8 7.4-5.9 7.4-1.2 0-2-.9-2-2.2s.8-2.2 2-2.2c1.9 0 2.9 4.4 5.5 4.4" stroke-width="1.4"/></svg></span><span><b>Trigonometrie</b><span class="nr">82 de grile · 578–659</span></span><span class="sageata" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <!-- EXAMENE. id="examene" e folosit de butonul "Inapoi" din pagina de examen.
+         Examen nou: copiaza un <a> si pune in link numele folderului din UTCN-AC/Examene. -->
+    <div class="grup" id="examene">
+      <h2 class="kicker">Examene din anii anteriori</h2>
+      <div class="ani">
+        <div class="an">
+          <h3>2026</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2026" aria-label="Simulare 2026, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2026" aria-label="Admitere 2026, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
           </div>
+        </div>
+        <div class="an">
+          <h3>2025</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2025" aria-label="Simulare 2025, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2025" aria-label="Admitere 2025, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="an">
+          <h3>2024</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2024" aria-label="Simulare 2024, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2024" aria-label="Admitere 2024, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="an">
+          <h3>2023</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2023" aria-label="Simulare 2023, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2023" aria-label="Admitere 2023, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="an">
+          <h3>2022</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2022" aria-label="Simulare 2022, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2022" aria-label="Admitere 2022, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="an">
+          <h3>2021</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2021" aria-label="Simulare 2021, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2021" aria-label="Admitere 2021, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="an">
+          <h3>2019</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2019" aria-label="Simulare 2019, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2019" aria-label="Admitere 2019, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="an">
+          <h3>2018</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2018" aria-label="Simulare 2018, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2018" aria-label="Admitere 2018, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="an">
+          <h3>2017</h3>
+          <div class="sesiuni sesiuni-2">
+            <a class="examen" href="../Examene/exam.html?exam=Simulare-2017" aria-label="Simulare 2017, 30 de grile"><span><b>Simulare</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+            <a class="examen" href="../Examene/exam.html?exam=Admitere-2017" aria-label="Admitere 2017, 30 de grile"><span><b>Admitere</b><span class="nr">30 de grile</span></span><span class="sageata" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
 
-          <script src="numar-grile.js"></script>
-          <script src="dropdown-script.js"></script>
-    </body>
+  </section>
+</main>
+
+<!-- FOOTER: identic cu cel din index.html -->
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <a class="site-logo" href="/" aria-label="Admite-mă! Prima pagină">
+      <svg width="48" height="38" viewBox="0 0 56 44" fill="none" stroke-linejoin="round" aria-hidden="true">
+        <defs><linearGradient id="logo-footer" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="34" y2="0"><stop offset="0" style="stop-color:var(--la)"/><stop offset="1" style="stop-color:var(--lc)"/></linearGradient></defs>
+        <path d="M4 38 19 7 34 38" stroke="url(#logo-footer)" stroke-width="8.5" stroke-linecap="round"/>
+        <path d="M9 30.5h20" stroke="url(#logo-footer)" stroke-width="6"/>
+        <path d="M42 8a5 5 0 0 1 10 0l-1.8 19a3.2 3.2 0 0 1-6.4 0z" fill="var(--lx)"/>
+        <circle cx="47" cy="36.5" r="4.6" fill="var(--la)"/>
+      </svg>
+      Admite-mă!
+    </a>
+    <span class="copy">© 2026 Admite-mă! · <a href="/confidentialitate.html">Confidențialitate</a><br>Platform made with ❤️ by Martin Bohonyi</span>
+    <!-- Mentiune ceruta de contractul de bursa -->
+    <p class="sustinere">Proiect susținut prin Fondul de burse pentru robotică și programare, inițiat de Fundația Comunitară București și ING Hubs România, cu sprijinul ING Bank.</p>
+  </div>
+</footer>
+<script src="../../js/menu.js"></script>
+</body>
 </html>

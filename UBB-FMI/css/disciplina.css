@@ -1,0 +1,129 @@
+/* ==========================================================================
+   disciplina.css  -  PAGINA UNEI DISCIPLINE (ex. Informatica)
+
+   Se incarca dupa css/styles.css (homepage) si facultate.css (titlu, butonul
+   "Inapoi", fundal). Aici sunt titlurile si listele de capitole si examene.
+   ========================================================================== */
+
+/* TITLURILE: universitatea si facultatea sunt ca pe pagina facultatii (facultate.css);
+   aici e doar randul cu departamentul */
+.departament {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(16px, 1.7vw, 21px);
+  line-height: 1.3;
+  letter-spacing: .12em;
+  color: var(--departament);
+}
+/* UTCN: aceeasi pagina, cu albastrul UTCN de pe homepage */
+.utcn { --ubb: var(--utcn); }
+
+:root { --departament: #3b6fd8; }
+:root[data-theme="dark"] { --departament: #8fb2ff; }
+
+.liste { max-width: 960px; margin: 0 auto; padding-top: 40px; }
+/* Titlurile mici cu liniuta sunt h2, dar arata ca pe homepage */
+.liste h2.kicker { font-family: inherit; line-height: inherit; margin: 0 0 22px; }
+.liste .grup { scroll-margin-top: 24px; }
+.liste .grup + .grup { margin-top: 60px; }
+
+/* Aspectul comun: cardul unui capitol si cardul unui an */
+.cap, .an {
+  border: 1px solid var(--card-line);
+  border-radius: 18px;
+  background: var(--card1);
+  box-shadow: 0 12px 30px -20px var(--shadow);
+}
+.sageata { flex: none; margin-left: auto; font-weight: 700; color: var(--accent); transition: transform .2s; }
+.cap:hover .sageata, .examen:hover .sageata { transform: translateX(3px); }
+.nr { display: block; white-space: nowrap; margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+/* CAPITOLELE: cate 3 pe rand */
+.caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.caps-2 { grid-template-columns: 1fr 1fr; }   /* cate 2 pe rand, la discipline cu 4 capitole */
+.cap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  transition: transform .2s, border-color .2s;
+}
+.cap:hover { transform: translateY(-2px); border-color: rgba(var(--ubb), .5); }
+.cap b { display: block; font: 500 22px/1.2 var(--serif); }
+.cap .simbol { --c: var(--ubb); width: 46px; height: 46px; border-radius: 13px; }
+/* Semnul & de la "Operatii pe biti" */
+.cap .simbol text { font-family: inherit; font-weight: 600; text-anchor: middle; fill: currentColor; stroke: none; }
+/* Notatiile de la matematica: x la patrat si f derivat */
+.cap .simbol text.mat { font-family: var(--serif); font-style: italic; font-weight: 500; }
+
+/* EXAMENELE: fiecare an are cardul lui, cu o linie albastra in stanga */
+.ani { display: grid; gap: 14px; }
+.an {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px 16px 30px;
+}
+.an::before {                           /* linia albastra */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: rgb(var(--ubb));
+}
+.an h3 { margin: 0; font: 500 30px/1 var(--serif); }
+.sesiuni { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; }
+.sesiuni-2 { grid-template-columns: 1fr 1fr; }   /* UTCN: Admitere si Simulare */
+.examen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border: 1px solid var(--card-line);
+  border-radius: 13px;
+  background: rgba(var(--ubb), .05);
+  transition: border-color .15s, background .15s;
+}
+.examen:hover { border-color: rgba(var(--ubb), .5); background: rgba(var(--ubb), .1); }
+.examen b { display: block; font-weight: 600; font-size: 15.5px; line-height: 1.3; }
+.examen .nr { margin-top: 2px; font-size: 13.5px; }
+
+/* Tableta: 2 capitole pe rand, anul deasupra examenelor */
+@media (max-width: 920px) {
+  .liste { padding-top: 32px; }
+  .caps { grid-template-columns: 1fr 1fr; }
+  .cap:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* ultimul, daca ramane singur */
+  .an { grid-template-columns: 1fr; gap: 12px; padding: 18px 18px 18px 24px; }
+  .an h3 { font-size: 27px; }
+}
+
+/* Telefon: concursul pe tot randul, Iulie si Septembrie dedesubt */
+@media (max-width: 640px) {
+  .liste .grup + .grup { margin-top: 44px; }
+  .caps { gap: 10px; }
+  .cap { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px; }
+  .cap:last-child:nth-child(odd) { flex-direction: row; align-items: center; }
+  .cap b { font-size: 18px; }
+  .cap .nr { white-space: normal; }     /* "303 grile · 240-542" nu incape pe un rand la telefoanele inguste */
+  .cap .simbol { width: 40px; height: 40px; border-radius: 11px; }
+  .cap .sageata { display: none; }
+  .ani { gap: 12px; }
+  .an { padding: 16px 14px 14px 20px; }
+  .sesiuni { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .scurt { display: block; }            /* "Admitere" pe un rand, "Iulie" dedesubt */
+  .examen:last-child:nth-child(even) .scurt { display: inline; }   /* pe tot randul incape */
+  .examen { padding: 11px 13px; }
+  .examen:first-child, .examen:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .sesiuni-2 .examen.examen { grid-column: auto; }
+}
+
+/* Telefoane foarte inguste */
+@media (max-width: 359px) {
+  .departament { letter-spacing: .06em; }
+  .cap .nr { white-space: normal; }
+  .examen { padding: 10px; }
+  .examen .sageata { display: none; }
+}

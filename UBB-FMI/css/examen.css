@@ -1,0 +1,255 @@
+/* ==========================================================================
+   examen.css  -  PAGINA UNUI EXAMEN (UBB-FMI)
+
+   Se incarca dupa grile.css, de unde vin cardul grilei, variantele si culorile
+   (corect / partial / gresit). Aici sunt panoul cu numerele grilelor, nota si
+   bara de jos de pe telefon.
+   ========================================================================== */
+
+.titles .departament { margin-top: 12px; }
+
+/* Grila in stanga, panoul cu numere in dreapta */
+.pagina-examen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 296px;
+  align-items: start;
+  gap: 24px;
+  padding-top: 28px;
+  padding-bottom: 76px;
+}
+.zona-grila { position: relative; min-width: 0; }
+.question-card { scroll-margin-top: 60px; }
+.pagina-examen [hidden], .bara-jos[hidden], .fundal[hidden] { display: none; }
+/* Grilele ale caror formule se pregatesc in fundal: ascunse, dar cu latimea lor
+   adevarata, ca MathJax sa poata masura */
+.pagina-examen .fara-formule[hidden] { display: block; position: absolute; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; }
+.fara-formule > * { visibility: hidden; }
+
+.nav-grile { justify-content: space-between; }
+.nav-grile button { min-width: 170px; }
+.nav-grile button:disabled, .bara-jos button:disabled { opacity: .4; cursor: default; }
+
+
+/* ==================== PANOUL CU NUMERELE GRILELOR ==================== */
+.panou {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 22px;
+  border: 1px solid var(--card-line);
+  border-radius: 20px;
+  background: var(--card1);
+  box-shadow: 0 12px 30px -20px var(--shadow);
+}
+.panou h2 { margin: 0; font: 600 21px/1.2 var(--serif); }
+.progress-text { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+.progres { height: 6px; margin-top: 12px; border-radius: 6px; background: var(--soft); overflow: hidden; }
+.progres i { display: block; width: 0; height: 100%; background: var(--btn); transition: width .2s; }
+
+.numere { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 18px; }
+.numere button {
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 16px/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.numere button:hover { border-color: var(--accent); }
+.numere button[aria-current] { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+/* Starea fiecarei grile (clase puse de exam-script.js) */
+.numere .completata { border-color: var(--btn); background: var(--btn); color: #fff; }
+.numere .corecta { border-color: var(--corect-bg); background: var(--corect-bg); color: #fff; }
+.numere .partiala {
+  border-color: var(--nebifat-bg);
+  background: var(--nebifat-bg);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(4, 60, 36, .6);
+}
+.numere .gresita { border-color: var(--gresit-bg); background: var(--gresit-bg); color: #fff; }
+.numere .necompletata { border: 1.5px dashed var(--muted); color: var(--muted); }
+
+/* Ce inseamna culorile, dupa ce se calculeaza nota */
+.legenda {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.legenda li { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+.legenda i { flex: none; width: 13px; height: 13px; border-radius: 4px; }
+.legenda .corecta { background: var(--corect-bg); }
+.legenda .partiala { background: var(--nebifat-bg); }
+.legenda .gresita { background: var(--gresit-bg); }
+.legenda .necompletata { border: 1.5px dashed var(--muted); }
+
+/* Nota */
+.result-card { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); text-align: center; }
+.result-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.result-card strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--accent);
+  font: 600 56px/1.05 var(--serif);
+  font-variant-numeric: lining-nums;
+}
+
+/* Butoanele mari: "Calculeaza nota" si cele secundare */
+.buton-plin, .buton-contur {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 20px;
+  border: 1.5px solid var(--btn);
+  border-radius: var(--radius-pill);
+  background: var(--btn);
+  color: #fff;
+  font: 600 15.5px/1.2 var(--sans);
+  cursor: pointer;
+  transition: background .15s;
+}
+.buton-plin:hover { border-color: var(--btn-h); background: var(--btn-h); }
+.buton-contur { border-color: var(--accent); background: transparent; color: var(--accent); }
+.buton-contur:hover:enabled { background: var(--soft); }
+.buton-contur:disabled { opacity: .45; cursor: default; }
+.panou .submit-button:not([hidden]) + .reset-button { margin-top: 10px; }
+
+/* Intrebarea "Ai 3 grile fara raspuns" */
+.intrebare {
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 32px));
+  padding: 28px;
+  border: 1px solid var(--card-line);
+  border-radius: 20px;
+  background: var(--card1);
+  color: var(--ink);
+  text-align: center;
+}
+.intrebare::backdrop { background: rgba(8, 16, 38, .6); }
+.intrebare h2 { margin: 0 0 6px; font: 600 24px/1.25 var(--serif); }
+.intrebare p { margin: 0; color: var(--muted); }
+.intrebare .buton-contur { margin-top: 10px; }
+
+/* Bara de jos si butonul X exista doar pe ecrane mici */
+.bara-jos, .panou-inchide { display: none; }
+
+
+/* ==================== TABLETA SI TELEFON ====================
+   Panoul sta ascuns sub ecran; se deschide din bara de jos */
+@media (max-width: 920px) {
+  .pagina-examen { display: block; padding-top: 20px; padding-bottom: 60px; }
+  .nav-grile { display: none; }
+
+  .panou {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    max-height: 88vh;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    visibility: hidden;
+    transform: translateY(100%);
+    transition: transform .25s, visibility .25s;
+  }
+  .panou.deschis { visibility: visible; transform: none; }
+  .panou h2 { padding-right: 48px; }
+  .numere button { aspect-ratio: auto; height: 44px; }
+  .fundal { position: fixed; inset: 0; z-index: 15; background: rgba(8, 16, 38, .55); }
+  .panou-inchide {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .bara-jos {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 50px 1fr 50px;
+    gap: 10px;
+    padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line);
+    background: var(--card1);
+  }
+  .bara-jos button {
+    height: 50px;
+    padding: 0;
+    border: 1.5px solid var(--accent);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--accent);
+    font: 600 16px/1 var(--sans);
+    cursor: pointer;
+  }
+  .bara-jos .deschide-panou { border-color: var(--btn); background: var(--btn); color: #fff; }
+  .site-footer { padding-bottom: 74px; }      /* loc pentru bara de jos */
+}
+
+
+/* ==================== MODUL: EXERSARE SAU SIMULARE ==================== */
+.moduri {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 24px;
+  padding: 4px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius-pill);
+  background: var(--card1);
+}
+.moduri button {
+  min-height: 42px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  font: 600 15px/1 var(--sans);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.moduri button:hover { background: var(--soft); }
+.moduri button[aria-pressed="true"] { background: var(--btn); color: #fff; }
+.mod-descriere { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+
+/* Exersare: "Verifica raspunsul" sta intre sageti, iar mesajul in card */
+.nav-grile .check-button { min-width: 190px; }
+.question-card .feedback { margin-top: 22px; }
+
+/* Cronometrul (doar la simulare) */
+.cronometru { margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); text-align: center; }
+.cronometru p { margin: 0; font-size: 14px; color: var(--muted); }
+.cronometru strong { display: block; margin-top: 2px; font: 600 34px/1.1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.cronometru.putin strong { color: var(--gresit); }     /* ultimele 10 minute */
+
+@media (max-width: 920px) {
+  /* Pe telefon sagetile sunt in bara de jos; aici ramane doar verificarea */
+  .nav-grile:has(.check-button:not([hidden])) { display: flex; }
+  .nav-grile .grila-anterioara, .nav-grile .grila-urmatoare { display: none; }
+  .nav-grile .check-button { flex: 1; }
+}
+@media (max-width: 420px) {
+  .moduri { display: flex; }
+  .moduri button { flex: 1; padding: 0 10px; font-size: 14px; }
+}

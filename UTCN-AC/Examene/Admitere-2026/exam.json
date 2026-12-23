@@ -23,7 +23,7 @@
                 },
                 {
                     "answer": "D",
-                    "text": "4"
+                    "text": "-4"
                 },
                 {
                     "answer": "E",
@@ -495,7 +495,7 @@
                     "text": "2"
                 }
             ],
-            "correctAnswer": "A",
+            "correctAnswer": "E",
             "points": 0.2
         },
         {
@@ -557,7 +557,7 @@
                     "text": "\\(\\dfrac{4+2a}{e}\\)"
                 }
             ],
-            "correctAnswer": "B",
+            "correctAnswer": "D",
             "points": 0.2
         },
         {
@@ -619,7 +619,7 @@
                     "text": "\\((0,\\infty)\\)"
                 }
             ],
-            "correctAnswer": "D",
+            "correctAnswer": "B",
             "points": 0.2
         },
         {
@@ -650,7 +650,7 @@
                     "text": "\\(a\\neq7\\)"
                 }
             ],
-            "correctAnswer": "E",
+            "correctAnswer": "B",
             "points": 0.2
         },
         {
@@ -681,7 +681,7 @@
                     "text": "\\(a\\neq3,\\; b=4\\)"
                 }
             ],
-            "correctAnswer": "C",
+            "correctAnswer": "D",
             "points": 0.2
         },
         {
@@ -712,7 +712,7 @@
                     "text": "\\(2\\)"
                 }
             ],
-            "correctAnswer": "A",
+            "correctAnswer": "B",
             "points": 0.2
         },
         {
@@ -774,7 +774,7 @@
                     "text": "\\(\\dfrac{1}{2e}\\)"
                 }
             ],
-            "correctAnswer": "B",
+            "correctAnswer": "C",
             "points": 0.2
         },
         {
@@ -805,7 +805,7 @@
                     "text": "\\(\\dfrac{\\pi\\sqrt3\\,\\ln3}{18}\\)"
                 }
             ],
-            "correctAnswer": "E",
+            "correctAnswer": "D",
             "points": 0.2
         },
         {
@@ -836,7 +836,7 @@
                     "text": "\\(1\\)"
                 }
             ],
-            "correctAnswer": "C",
+            "correctAnswer": "E",
             "points": 0.2
         },
         {
@@ -867,7 +867,7 @@
                     "text": "\\(-2\\)"
                 }
             ],
-            "correctAnswer": "C",
+            "correctAnswer": "E",
             "points": 0.2
         },
         {
@@ -898,7 +898,7 @@
                     "text": "\\(-2\\)"
                 }
             ],
-            "correctAnswer": "D",
+            "correctAnswer": "C",
             "points": 0.2
         },
         {
@@ -929,7 +929,7 @@
                     "text": "\\(3\\)"
                 }
             ],
-            "correctAnswer": "B",
+            "correctAnswer": "D",
             "points": 0.2
         }
     ]

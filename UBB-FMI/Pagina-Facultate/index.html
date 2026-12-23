@@ -1,92 +1,110 @@
 <!DOCTYPE html>
-<html>
-    <head>
+<!-- Pagina facultatii UBB-FMI. Aspectul vine din css/styles.css (homepage);
+     diferentele sunt in UBB-FMI/css/facultate.css. -->
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UBB – Facultatea de Matematică și Informatică | Admite-mă!</title>
+<link rel="icon" href="/images/icon-tab.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/icon.png">
+<meta name="description" content="Grile pe capitole și examene din anii anteriori pentru admiterea la Facultatea de Matematică și Informatică, UBB Cluj-Napoca.">
+<script src="../../js/theme.js"></script>
+<link rel="stylesheet" href="../../css/fonturi.css">
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../css/layout.css">
+<link rel="stylesheet" href="../css/facultate.css">
+<!-- Mesajul de cookies; Google Analytics porneste doar dupa accept -->
+<script defer src="../../js/cookies.js"></script>
+</head>
+<body>
+<!-- ==================== ZONA DE SUS: header si titlu ==================== -->
+<div class="top">
+  <div class="aura" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i></div>
+<!-- HEADER: identic cu cel din index.html -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-logo" href="/" aria-label="Admite-mă! Prima pagină">
+      <svg width="48" height="38" viewBox="0 0 56 44" fill="none" stroke-linejoin="round" aria-hidden="true">
+        <defs><linearGradient id="logo-header" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="34" y2="0"><stop offset="0" style="stop-color:var(--la)"/><stop offset="1" style="stop-color:var(--lc)"/></linearGradient></defs>
+        <path d="M4 38 19 7 34 38" stroke="url(#logo-header)" stroke-width="8.5" stroke-linecap="round"/>
+        <path d="M9 30.5h20" stroke="url(#logo-header)" stroke-width="6"/>
+        <path d="M42 8a5 5 0 0 1 10 0l-1.8 19a3.2 3.2 0 0 1-6.4 0z" fill="var(--lx)"/>
+        <circle cx="47" cy="36.5" r="4.6" fill="var(--la)"/>
+      </svg>
+      Admite-mă!
+    </a>
+    <button class="site-icon site-theme" id="theme" type="button" aria-label="Schimbă tema">
+      <svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+      <svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button class="site-icon site-burger" type="button" aria-label="Deschide meniul" aria-expanded="false" aria-controls="site-menu">
+      <svg class="open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="site-menu" id="site-menu">
+    </div>
+  </div>
+</header>
+  <div class="wrap">
+    <a class="back" href="../../index.html#facultati"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Înapoi la facultăți</a>
+    <div class="titles">
+      <p class="uni">Universitatea Babeș-Bolyai</p>
+      <h1>Facultatea de Matematică și Informatică</h1>
+      <!-- Cifrele aduna informatica + matematica. Se schimba manual. -->
+      <div class="stats">
+        <div class="stat"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="13.5" r="8.5"/><circle cx="10.5" cy="13.5" r="4.3"/><path d="M10.5 13.5 18.5 5.5m0 0V2.5l-2.700 2.700v3h3L21.5 5.5z"/></svg><div><b>1.147</b><span>Grile structurate<br>pe capitole</span></div></div>
+        <div class="stat"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg><div><b>34</b><span>Examene<br>și concursuri</span></div></div>
+        <div class="stat"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/></svg><div><b>259</b><span>Grile din<br>culegerile UBB</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="fade" aria-hidden="true"></div>
+</div>
 
-        <!-- Google tag (gtag.js) -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-C263R13KZR"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
+<!-- ==================== DISCIPLINE: cardurile ==================== -->
+<main class="wrap">
+  <section class="discipline">
+    <div class="kicker">La ce disciplină te pregătești?</div>
+    <!-- Numarul de grile = grilele din examene + cele din capitole. Se schimba manual. -->
+    <div class="facs">
+      <a class="fac ubb" href="../Informatica/Pagina-Departament/index.html">
+        <div class="nume"><span class="simbol"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="1.8"/><path d="M2 19.5h20M9.8 7.8 7.6 10l2.2 2.2M14.2 7.8l2.2 2.2-2.2 2.2"/></svg></span><strong>Informatică</strong></div>
+        <span class="sp"></span>
+        <div class="foot"><span class="n"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.5 3 3 5-6"/></svg>543 grile</span>
+          <span class="n"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>17 examene</span>
+          <span class="go">Explorează →</span></div>
+      </a>
+      <a class="fac ubb" href="../Matematica/Pagina-Departament/index.html">
+        <div class="nume"><span class="simbol"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 7V4H6l7 8-7 8h12v-3"/></svg></span><strong>Matematică</strong></div>
+        <span class="sp"></span>
+        <div class="foot"><span class="n"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.5 3 3 5-6"/></svg>604 grile</span>
+          <span class="n"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/></svg>17 examene</span>
+          <span class="go">Explorează →</span></div>
+      </a>
+    </div>
+  </section>
+</main>
 
-        gtag('config', 'G-C263R13KZR');
-        </script>
-
-         <meta charset="UTF-8">
-
-         <link rel="preconnect" href="https://fonts.googleapis.com">
-         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-         
-         <link rel="stylesheet" href="general.css">
-         <link rel="stylesheet" href="header.css">
-         <link rel="stylesheet" href="main.css">
-         <link rel="stylesheet" href="exams-cards.css">
-    </head>
-    <body>
-
-          <div class="container">
-              <header class="header" id="header">
-                  <div class="logo-section">
-                    <div class="logo">
-                        <p>A!</p>
-                    </div>
-                   <div class="mid-section">
-                        <p>Admite-mă!</p>
-                   </div>
-                </div>
-
-                <div class="nav">
-                   <a class="header-button" href="../../index.html">
-                         Înapoi
-                    </a>
-                </div>
-              </header>
- 
-              <section class="main">
-                    <h1>Universitatea Babeș-Bolyai</h1>
-                    <h2>Facultatea de Matematică și Informatică</h2>
-
-                    <section class="subjects">
-
-                            <p class="section-label">Discipline de admitere</p>
-
-                            <h3>Din ce disciplină dorești să te pregătești?</h3>
-
-                            <div class="subjects-grid">
-
-                                <a href="../Informatica/Pagina-Departament/index.html" class="subject-card">
-
-                                    <span class="subject-number">01</span>
-
-                                    <div class="subject-content">
-                                        <h4>Informatică</h4>
-                                        <p>Subiecte de admitere + Grile pe capitole</p>
-                                    </div>
-
-                                    <span class="subject-arrow">→</span>
-
-                                </a>
-
-                                <a href="../Matematica/Pagina-Departament/index.html" class="subject-card">
-
-                                    <span class="subject-number">02</span>
-
-                                    <div class="subject-content">
-                                        <h4>Matematică</h4>
-                                        <p>Subiecte de admitere + Grile pe capitole</p>
-                                    </div>
-
-                                    <span class="subject-arrow">→</span>
-
-                                </a>
-
-                            </div>
-
-                        </section>
-              </section>
-
-              
-         </div>
-    </body>
+<!-- FOOTER: identic cu cel din index.html -->
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <a class="site-logo" href="/" aria-label="Admite-mă! Prima pagină">
+      <svg width="48" height="38" viewBox="0 0 56 44" fill="none" stroke-linejoin="round" aria-hidden="true">
+        <defs><linearGradient id="logo-footer" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="34" y2="0"><stop offset="0" style="stop-color:var(--la)"/><stop offset="1" style="stop-color:var(--lc)"/></linearGradient></defs>
+        <path d="M4 38 19 7 34 38" stroke="url(#logo-footer)" stroke-width="8.5" stroke-linecap="round"/>
+        <path d="M9 30.5h20" stroke="url(#logo-footer)" stroke-width="6"/>
+        <path d="M42 8a5 5 0 0 1 10 0l-1.8 19a3.2 3.2 0 0 1-6.4 0z" fill="var(--lx)"/>
+        <circle cx="47" cy="36.5" r="4.6" fill="var(--la)"/>
+      </svg>
+      Admite-mă!
+    </a>
+    <span class="copy">© 2026 Admite-mă! · <a href="/confidentialitate.html">Confidențialitate</a><br>Platform made with ❤️ by Martin Bohonyi</span>
+    <!-- Mentiune ceruta de contractul de bursa -->
+    <p class="sustinere">Proiect susținut prin Fondul de burse pentru robotică și programare, inițiat de Fundația Comunitară București și ING Hubs România, cu sprijinul ING Bank.</p>
+  </div>
+</footer>
+<script src="../../js/menu.js"></script>
+</body>
 </html>

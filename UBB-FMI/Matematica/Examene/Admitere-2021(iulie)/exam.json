@@ -254,7 +254,7 @@
     "question": "Dacă \\(\\cos x = -\\dfrac{7}{25}\\) şi \\(x \\in \\left(\\dfrac{5\\pi}{2}, 3\\pi\\right)\\), atunci:",
     "category": "trigonometrie",
     "answers": [
-      {"answer": "A", "text": "\\(\\cos\\dfrac{x}{2} = -\\dfrac{3}{5}\\)"},
+      {"answer": "A", "text": "\\(\\cos\\dfrac{x}{2} = \\dfrac{3}{5}\\)"},
       {"answer": "B", "text": "\\(\\cos\\dfrac{x}{2} = \\dfrac{4}{5}\\)"},
       {"answer": "C", "text": "\\(\\cos\\dfrac{x}{2} = -\\dfrac{3}{5}\\)"},
       {"answer": "D", "text": "\\(\\cos\\dfrac{x}{2} = -\\dfrac{4}{5}\\)"}

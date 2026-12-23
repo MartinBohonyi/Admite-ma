@@ -1,0 +1,266 @@
+/* ==========================================================================
+   layout.css  -  HEADERUL, MENIUL DE MOBIL SI FOOTERUL (comune tuturor paginilor)
+
+   Cum il folosesti pe o pagina noua:
+     1. In <head>: js/theme.js, apoi css/tokens.css (primul CSS) si
+        css/layout.css (ultimul CSS).
+     2. Copiezi blocurile <header class="site-header"> si
+        <footer class="site-footer"> din index.html, fara modificari.
+        Linkurile incep cu "/", deci merg din orice folder.
+     3. Inainte de </body>: js/menu.js.
+     Pagina are nevoie si de clasa ".wrap" (din styles.css sau UBB-FMI/css/base.css).
+
+   Culorile si spatierile vin din tokens.css.
+
+   Cuprins:
+     1. Header        3. Footer
+     2. Butoane       4. Telefon si tableta mica (pana la 820px)
+                      5. Fara autentificare (temporar)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. HEADER - logo, meniu, butoane, tema
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  z-index: 2;                       /* deasupra decorului din hero */
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;                        /* spatiu intre desen si text */
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: -.015em;
+  white-space: nowrap;              /* numele ramane pe un singur rand */
+}
+.site-logo svg { flex: none; }
+
+/* ".site-menu" = linkurile + butoanele de cont. Pe telefon devine meniul care se deschide. */
+.site-menu {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.site-nav {
+  display: flex;
+  gap: 34px;
+  margin: 0 auto;                   /* linkurile stau la mijloc */
+  font-weight: 500;
+  font-size: 15.5px;
+}
+.site-nav a:hover { color: var(--accent); }
+.site-actions { display: flex; gap: var(--space-2); }
+
+
+/* ==========================================================================
+   2. BUTOANE
+   ========================================================================== */
+
+/* Autentificare (contur) si Inregistrare (plin) */
+.site-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 15px;
+  transition: background .15s;
+}
+.site-btn:hover { background: var(--soft); }
+.site-btn-fill {
+  border-color: var(--btn);
+  background: var(--btn);
+  color: #fff;
+}
+.site-btn-fill:hover {
+  border-color: var(--btn-h);
+  background: var(--btn-h);
+}
+
+/* Butoanele rotunde: tema si meniul de mobil */
+.site-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--badge);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .15s;
+}
+.site-icon:hover { border-color: var(--accent); }
+/* Arata soarele SAU luna, in functie de tema (vezi --sun / --moon in tokens.css) */
+.site-icon .sun  { display: var(--sun); }
+.site-icon .moon { display: var(--moon); }
+
+/* Butonul de meniu apare doar pe ecrane mici (vezi sectiunea 4) */
+.site-burger { display: none; }
+
+
+/* ==========================================================================
+   3. FOOTER
+   ========================================================================== */
+
+/* Pe paginile scurte, footerul ramane lipit de marginea de jos a ecranului */
+body { min-height: 100vh; }
+.site-footer {
+  position: sticky;
+  top: 100vh;
+  background: var(--foot);
+  color: var(--foot-ink);
+  font-size: 14px;
+}
+.site-footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;                  /* pe ecran ingust, elementele trec pe randul urmator */
+  padding-top: 28px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+/* Logo din footer: culori proprii, mai deschise (fundalul e inchis) */
+.site-footer .site-logo { gap: 14px; color: #fff; font-size: 20px; --la: #9cc2ff; --lx: #c3d9ff; }
+.site-footer nav { display: flex; gap: 28px; font-weight: 500; }
+.site-footer a:hover { color: #fff; }
+/* Mentiunea despre bursa: pe randul ei, sub logo si copyright */
+.site-footer .sustinere { flex-basis: 100%; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 13px; line-height: 1.55; text-wrap: pretty; }
+
+
+/* ==========================================================================
+   4. TELEFON SI TABLETA MICA
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  .site-header .wrap {
+    flex-wrap: wrap;                /* meniul deschis trece pe randul urmator */
+    gap: var(--space-1);
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .site-header .site-logo { margin-right: auto; font-size: 20px; gap: 12px; }
+
+  /* Ordinea pe ecran: logo, tema, buton meniu, apoi meniul dedesubt */
+  .site-theme  { order: 1; }
+  .site-burger { display: grid; order: 2; }
+
+  .site-menu {
+    display: none;
+    order: 3;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 8px 0 12px;
+    border-top: 1px solid var(--line);
+  }
+  .site-menu.is-open { display: flex; }   /* clasa e pusa de js/menu.js */
+
+  .site-nav { flex-direction: column; gap: 0; margin: 0; font-size: 17px; }
+  .site-nav a { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .site-actions { flex-direction: column; }
+  .site-btn { min-height: 48px; }
+
+  /* Butonul arata "X" cand meniul e deschis si trei linii cand e inchis */
+  .site-burger .close,
+  .site-burger[aria-expanded="true"] .open { display: none; }
+  .site-burger[aria-expanded="true"] .close { display: block; }
+
+  .site-footer nav { gap: 18px; }
+  .site-footer nav a { padding: 10px 0; }
+}
+
+
+/* ==========================================================================
+   5. FARA AUTENTIFICARE (versiunea 2.0)
+
+   Paginile de cont, backendul si butoanele lor au fost scoase inainte de
+   lansare; se gasesc in istoricul git, la commitul 3603654.
+   Meniul din header a ramas gol, deci il ascundem. Cand are iar linkuri,
+   sterge toata sectiunea 5.
+   ========================================================================== */
+
+.site-header .site-menu,
+.site-header .site-burger { display: none; }
+.site-header .site-theme { margin-left: auto; }
+
+
+/* ==========================================================================
+   6. MESAJUL DE COOKIES (creat de js/cookies.js)
+   ========================================================================== */
+
+.cookies {
+  position: fixed;
+  inset: auto 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 12;                      /* peste bara de jos, sub panoul examenului */
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 18px 22px;
+  border: 1px solid var(--card-line);
+  border-radius: 20px;
+  background: var(--card1);
+  box-shadow: 0 18px 44px -18px var(--shadow);
+}
+.cookies-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--accent);
+}
+.cookies-text { flex: 1; }
+.cookies h2 { margin: 0 0 3px; font: 600 20px/1.25 var(--serif); color: var(--ink); }
+.cookies p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.cookies p a, .site-footer .copy a { text-decoration: underline; text-underline-offset: 3px; }
+.cookies-buttons { display: flex; gap: 10px; flex: none; }
+.cookies .site-btn { min-width: 104px; font-family: var(--sans); cursor: pointer; }
+.cookies .site-btn:not(.site-btn-fill) { background: transparent; }
+.cookies .site-btn:not(.site-btn-fill):hover { background: var(--soft); }
+
+/* "Cookies" din subsol: arata ca un link */
+.cookies-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.cookies-link:hover { color: #fff; }
+
+@media (max-width: 640px) {
+  .cookies { inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); flex-wrap: wrap; gap: 14px; padding: 16px; }
+  .cookies-icon { width: 42px; height: 42px; }
+  .cookies-text { flex: 1 1 0; min-width: 0; }
+  .cookies h2 { font-size: 18px; }
+  .cookies p { font-size: 14px; }
+  .cookies-buttons { flex: 1 0 100%; }
+  .cookies .site-btn { flex: 1; min-height: 46px; }
+}

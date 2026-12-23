@@ -1,0 +1,311 @@
+/* ==========================================================================
+   grile.css  -  PAGINILE DE GRILE PE CAPITOLE (UBB-FMI)
+
+   Se incarca dupa css/styles.css (homepage) si facultate.css (titlu, butonul
+   "Inapoi", fundal). Elementele grilei sunt create de grile-script2.js.
+   Modelul este UTCN-AC/Grile-Capitole/Analiza-Matematica.
+   ========================================================================== */
+
+/* --corect / --gresit: mesajele si marginile; "-bg": fundalul literelor (litera e mereu alba) */
+/* --iesire: cat trece zona de derulare a textului de marginea lui din dreapta */
+:root { --iesire: 28px; }
+:root {
+  --corect: #0f8a57;   --corect-bg: #0f8a57;   --nebifat-bg: #74c49e;
+  --gresit: #d0304a;   --gresit-bg: #d0304a;   --partial: #35a873;
+}
+:root[data-theme="dark"] {
+  --corect: #2fcf8a;   --corect-bg: #159f67;   --nebifat-bg: #74c49e;
+  --gresit: #ff6b7a;   --gresit-bg: #dd4258;   --partial: #a5ecca;
+}
+
+/* TITLURILE: aceleasi fonturi si marimi ca pe pagina Analiza de la UTCN */
+.titles { padding: 28px 0 24px; }
+.titles .uni { margin: 0 0 10px; font: 600 clamp(25px, 4vw, 48px)/1.15 var(--serif); }
+.titles .facl { margin: 0; font: 500 clamp(15px, 1.8vw, 20px)/1.3 var(--sans); letter-spacing: .01em; color: var(--muted); }
+.titles h1.capitol { max-width: none; margin: 22px 0 0; font: 600 clamp(26px, 3.4vw, 40px)/1.15 var(--serif); letter-spacing: -.5px; }
+
+/* Paginile cu grile folosesc varianta Newsreader pentru text (vezi css/fonturi.css) */
+:root { --serif: "Newsreader Grile", Georgia, "Times New Roman", serif; }
+
+.grila { max-width: 960px; margin: 0 auto; padding: 32px 0 76px; }
+/* Grila urmatoare, cat timp i se incarca formulele si imaginea */
+.questions-list { position: relative; }
+.in-pregatire { position: absolute; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; }
+/* Tine locul primei grile, ca footerul sa nu sara */
+.mesaj { min-height: 460px; text-align: center; color: var(--muted); }
+
+/* Din ce examen este grila si cine e autorul */
+.question-source {
+  margin: 0 0 18px;
+  font: italic 500 clamp(26px, 3vw, 32px)/1.25 var(--serif);
+  text-wrap: balance;
+}
+.question-author { margin: -8px 0 18px; font: italic 400 20px/1.3 var(--serif); color: var(--muted); }
+
+/* CARDUL: context, enunt, variante */
+.question-group {
+  padding: 36px 32px 32px;
+  border: 1px solid var(--card-line);
+  border-radius: 20px;
+  background: var(--card1);
+  box-shadow: 0 12px 30px -20px var(--shadow);
+}
+.question-context { margin: 0 calc(-1 * var(--iesire)) 24px 0; }
+.question-context, .question-text { font: 500 clamp(19px, 2.1vw, 23px)/1.5 var(--serif); }
+.question-header { display: flex; align-items: flex-start; gap: 22px; }
+.question-number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 56px;
+  height: 56px;
+  padding: 7px 8px 0;                   /* cifrele Newsreader stau putin mai sus */
+  border-radius: 12px;
+  background: var(--btn);
+  color: #fff;
+  font: 600 26px/1 var(--serif);
+  font-variant-numeric: lining-nums;   /* cifre de aceeasi inaltime */
+}
+.question-text { flex: 1; min-width: 0; margin: 0 calc(-1 * var(--iesire)) 0 0; padding-top: 10px; }
+
+/* Enunturile de la Informatica sunt imagini: raman pe fundal alb si in tema inchisa */
+.question-media { overflow-x: auto; min-width: 0; border-radius: 12px; background: #fff; cursor: zoom-in; }
+.question-media img { display: block; max-width: 100%; height: auto; }
+.question-context-media { margin-bottom: 24px; }
+:root[data-theme="dark"] .question-media { padding: 14px; }
+/* Lupa: sub numarul grilei (pe telefon, in dreapta lui) */
+.question-header:has(.lupa) { position: relative; min-height: 108px; }
+.lupa {
+  position: absolute;
+  left: 6px;
+  top: 64px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.lupa:hover { border-color: var(--accent); background: var(--soft); }
+
+/* Fereastra cu imaginea mare: acopera tot ecranul */
+.zoom {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 16, 38, .88);
+}
+.zoom::backdrop { background: none; }
+.zoom-zona { box-sizing: border-box; display: flex; height: 100%; padding: 76px 16px 24px; overflow: auto; cursor: zoom-out; }
+.zoom-zona img { flex: none; margin: auto; border: 14px solid #fff; border-radius: 12px; box-sizing: content-box; }
+.zoom-inchide {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 24px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #1b2f6e;
+  font: 600 18px/1 var(--sans);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+  cursor: pointer;
+}
+.zoom-inchide:hover { background: #dce9fc; }
+.zoom-inchide:focus-visible { outline-color: #8fb8ff; border-radius: 50%; }
+.zoom-zona:focus-visible { outline: none; }
+html:has(.zoom[open]) { overflow: hidden; }   /* pagina din spate nu se deruleaza */
+
+/* Formula si semnul de dupa ea raman pe acelasi rand */
+.formula-cu-semn { white-space: nowrap; }
+
+/* Formulele prea lungi pentru ecran se deruleaza in locul lor, nu ies din card */
+/* Formulele ies cu cativa pixeli din cutia lor. Spatiul din dreapta (--iesire)
+   le cuprinde, ca bara de derulare sa apara doar la formulele chiar prea lungi.
+   Marginea negativa (pusa in regulile fiecaruia) pastreaza latimea textului. */
+.question-context, .question-text, .answer-text, .hint-text {
+  overflow: auto hidden;
+  scrollbar-width: thin;
+  padding-right: var(--iesire);
+}
+/* Textul ascuns pus de MathJax pentru cititoarele de ecran nu trebuie sa ocupe loc */
+.grila mjx-assistive-mml, .pagina-examen mjx-assistive-mml { width: 1px !important; height: 1px !important; }
+
+.question-divider { height: 1px; margin: 28px 0 0; background: var(--line); }
+
+/* VARIANTELE: litera in cerc si textul ei */
+.answers { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; margin-top: 28px; }
+.answer-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 100%;
+  font: 500 20px/1.2 var(--serif);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Dupa afisarea raspunsului corect, variantele nu se mai pot schimba */
+.question-card.blocat .answer-option { cursor: default; }
+.answer-text { min-width: 0; margin: 0 calc(-1 * var(--iesire)) 0 0; padding: 4px var(--iesire) 4px 0; }
+.answer-text:empty { display: none; }
+.answer-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  padding-top: 6px;
+  font: 700 18px/1 var(--serif);
+  user-select: none;
+  transition: background .15s, color .15s, border-color .15s;
+}
+/* Doar cu mouse-ul: pe telefon, efectul ar ramane agatat dupa atingere */
+@media (hover: hover) {
+  .question-card:not(.blocat) .answer-option:hover .answer-letter:not(.selected) { background: var(--soft); }
+}
+/* Starile puse de script; "correct" si "wrong" vin dupa "selected", ca sa o acopere */
+.answer-letter.selected { border-color: var(--btn); background: var(--btn); color: #fff; }
+.answer-letter.correct { border-color: var(--corect-bg); background: var(--corect-bg); color: #fff; }
+.answer-letter.wrong { border-color: var(--gresit-bg); background: var(--gresit-bg); color: #fff; }
+/* Raspuns corect pe care nu l-ai bifat: un verde mai slab decat cel bifat */
+.answer-letter.correct-unselected {
+  border-color: var(--nebifat-bg);
+  background: var(--nebifat-bg);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(4, 60, 36, .6);   /* litera alba se citeste si pe verdele deschis */
+}
+
+/* Randul de sub variante: mesajul si "Afiseaza raspunsul corect" */
+.feedback { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 24px; }
+.feedback[hidden], .feedback [hidden] { display: none; }
+.feedback-text { margin: 0; font-weight: 600; font-size: 16px; }
+.feedback-text.bine { color: var(--corect); }
+.feedback-text.partial { color: var(--partial); }
+.feedback-text.rau { color: var(--gresit); }
+.reveal-button { margin-left: auto; }
+
+/* BUTOANELE */
+.question-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 24px; }
+.question-buttons button, .reveal-button {
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent);
+  font: 600 15px/1.2 var(--sans);
+  cursor: pointer;
+  transition: background .15s;
+}
+.question-buttons button:hover:enabled, .reveal-button:hover { background: var(--soft); }
+.reveal-button { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.question-buttons .check-button { border-color: var(--btn); background: var(--btn); color: #fff; }
+/* Nimic bifat: butonul nu se poate apasa */
+.question-buttons .check-button:disabled { opacity: .45; cursor: default; }
+.question-buttons .check-button:hover:enabled { border-color: var(--btn-h); background: var(--btn-h); }
+
+/* INDICATIA DE REZOLVARE si enunturile fara variante (UTCN) */
+.hint-card { margin-top: 28px; padding: 18px 22px; border-radius: 14px; background: var(--soft); }
+.hint-card[hidden], .salt[hidden] { display: none; }
+.hint-card h2 { margin: 0 0 6px; font: 600 15px/1.3 var(--sans); color: var(--accent); }
+.hint-text { font: 500 19px/1.5 var(--serif); }
+.fara-variante { margin: 0; font-style: italic; color: var(--muted); }
+
+/* CULEGEREA: "Grila 240 din 240-542, Afiseaza" */
+.salt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--muted); }
+.salt input {
+  width: 84px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--card1);
+  color: var(--ink);
+  font: 600 16px/1 var(--sans);
+  text-align: center;
+  appearance: textfield;
+}
+.salt input::-webkit-inner-spin-button { display: none; }
+.salt button {
+  height: 42px;
+  padding: 0 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent);
+  font: 600 15px/1 var(--sans);
+  cursor: pointer;
+}
+.salt button:hover { background: var(--soft); }
+.salt input.gresit { border-color: var(--gresit); }
+.salt-eroare { flex-basis: 100%; margin: 0; font-weight: 600; font-size: 15px; color: var(--gresit); }
+.salt-eroare[hidden] { display: none; }
+
+/* TELEFON */
+@media (max-width: 640px) {
+  :root { --iesire: 10px; }              /* mai mic decat marginea cardului (18px) */
+  .question-group { padding: 22px 18px; }
+  .question-header { flex-direction: column; gap: 14px; }
+  .question-number { min-width: 46px; height: 46px; padding-top: 6px; font-size: 21px; }
+  .question-text { flex: none; max-width: calc(100% + var(--iesire)); padding-top: 0; }
+
+  .question-media { width: 100%; }
+  /* Imaginea lata nu se mai strange la latimea cardului: ramane la 75% si se deruleaza */
+  .question-media img { max-width: none; width: min(var(--marime, 100%), max(100%, .75 * var(--marime, 0px))); }
+  .question-header:has(.lupa) { min-height: 0; }
+  .lupa { left: auto; right: 0; top: 1px; }
+  :root[data-theme="dark"] .question-media { padding: 8px; }
+  /* Imaginea sta pe fond alb si pe tema inchisa, deci linia ramane albastra */
+  .question-media.deruleaza { --linie: rgba(27, 46, 107, .6); --linie-fond: rgba(27, 46, 107, .15); border-radius: 0; }
+  :root[data-theme="dark"] .question-media.deruleaza { padding-top: 22px; border-radius: 12px; }
+
+  /* Linia subtire de deasupra unui text sau a unei imagini care se deruleaza
+     (lungimea si pozitia vin din js/derulare.js) */
+  .deruleaza {
+    --linie: color-mix(in srgb, var(--accent) 60%, transparent);
+    --linie-fond: var(--line);
+    --linie-sus: -13px;
+    background-image: linear-gradient(var(--linie) 0 0), linear-gradient(var(--linie-fond) 0 0);
+    background-position: var(--linie-pozitie) var(--linie-sus), 0 var(--linie-sus);
+    background-size: var(--linie-lungime) 2px, 100% 1px;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    scrollbar-width: none;
+  }
+  .question-group .deruleaza { padding-top: 13px; }
+  /* In fereastra de zoom fundalul e inchis, deci linia e alba */
+  .zoom .deruleaza { --linie: rgba(255, 255, 255, .8); --linie-fond: rgba(255, 255, 255, .3); --linie-sus: -9px; }
+
+  .question-divider { margin-top: 20px; }
+  .answers { gap: 14px; margin-top: 20px; }
+  .answer-option:has(.answer-text:not(:empty)) { width: 100%; }
+  .reveal-button { margin-left: 0; }
+
+  /* "Verifica" pe tot randul, sus; celelalte doua unul langa altul */
+  .question-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .question-buttons .hint-button { grid-column: 1 / -1; order: -1; }
+  .question-buttons .check-button { grid-column: 1 / -1; order: -2; }
+  .question-buttons button { padding: 0 8px; }
+}
+
+/* Centrare exacta a cifrelor si literelor, acolo unde browserul stie (ca la UTCN) */
+@supports (text-box: trim-both cap alphabetic) {
+  .question-number, .answer-letter { display: block; text-align: center; text-box: trim-both cap alphabetic; }
+  .question-number { padding-top: calc((56px - 1cap) / 2); }
+  .answer-letter { padding-top: calc((36px - 1cap) / 2); }
+  @media (max-width: 640px) { .question-number { padding-top: calc((46px - 1cap) / 2); } }
+}
