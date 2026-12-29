@@ -1,7 +1,4 @@
-// ==================================================
-// ÎNCARCĂ EXAMENUL ȘI CREEAZĂ GRILELE
-// Examenul vine din adresă: exam.html?exam=Admitere-2025(iulie)
-// ==================================================
+// exam.html?exam=Admitere-2025(iulie)
 
 const params = new URLSearchParams(window.location.search);
 
@@ -16,8 +13,6 @@ const questionsList = document.querySelector(".questions-list");
 const loadingText = document.querySelector(".mesaj");
 
 
-// Creează un element cu o clasă și, dacă e cazul, cu un conținut
-
 function createElement(tag, className, html = "") {
 
     const element = document.createElement(tag);
@@ -29,10 +24,6 @@ function createElement(tag, className, html = "") {
 
 }
 
-
-// ==================================================
-// O GRILĂ
-// ==================================================
 
 function createQuestionCard(questionData) {
 
@@ -47,8 +38,6 @@ function createQuestionCard(questionData) {
 
     questionCard.dataset.number = number;
 
-
-    // ENUNȚUL COMUN MAI MULTOR GRILE
 
     const context = questionData.chapterContext || questionData.context;
 
@@ -77,8 +66,6 @@ function createQuestionCard(questionData) {
 
     }
 
-
-    // NUMĂRUL ȘI ENUNȚUL (imagine la Informatică, text la Matematică)
 
     const questionHeader = createElement("div", "question-header");
 
@@ -110,8 +97,6 @@ function createQuestionCard(questionData) {
     questionCard.appendChild(createElement("div", "question-divider"));
 
 
-    // VARIANTELE
-
     const answers = createElement("div", "answers");
 
     questionData.answers.forEach(answerData => {
@@ -138,10 +123,6 @@ function createQuestionCard(questionData) {
 
 }
 
-
-// ==================================================
-// AȘTEPTĂM FORMULELE, FONTURILE ȘI PRIMA IMAGINE
-// ==================================================
 
 async function typesetMath(card) {
 
@@ -197,10 +178,6 @@ function firstImagesReady() {
 
 }
 
-
-// ==================================================
-// PORNIRE
-// ==================================================
 
 (exam ? fetch(`${exam}/exam.json`) : Promise.reject(new Error("Examen necunoscut")))
 

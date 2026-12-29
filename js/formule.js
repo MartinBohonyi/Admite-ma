@@ -1,9 +1,6 @@
-// ==================================================
-// FORMULELE PREA LUNGI PENTRU ECRAN
 // O formulă mai lată decât textul se micșorează cât să încapă.
 // Dacă ar ajunge sub 60%, nu s-ar mai citi: o lăsăm la 80%
 // și se derulează în locul ei (vezi grile.css).
-// ==================================================
 
 const MARIME_MINIMA = 0.6;
 const MARIME_LA_DERULARE = 0.8;

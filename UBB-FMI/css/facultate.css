@@ -1,11 +1,5 @@
-/* ==========================================================================
-   facultate.css  -  PAGINA FACULTATII (UBB-FMI)
+/* Se incarca dupa css/styles.css; aici sunt doar diferentele fata de homepage */
 
-   Pagina foloseste stilurile homepage-ului (css/styles.css): fundal, titlu,
-   carduri, footer. Aici sunt DOAR diferentele fata de homepage.
-   ========================================================================== */
-
-/* Butonul "Inapoi la facultati" */
 .back {
   display: inline-flex;
   align-items: center;
@@ -21,7 +15,6 @@
 }
 .back:hover { border-color: var(--accent); }
 
-/* Universitatea, facultatea si cifrele, pe mijloc */
 .titles { padding: 36px 0 20px; text-align: center; }
 .titles .uni {
   margin: 0;
@@ -31,20 +24,17 @@
 .titles h1 {
   max-width: 13em;
   margin: 14px auto 22px;
-  text-wrap: balance;                   /* randuri de lungimi apropiate */
+  text-wrap: balance;
 }
-/* Cele 3 cifre: ca pe homepage, dar pe mijloc */
 .titles .stats { justify-content: center; margin: 32px 0 0; }
-.titles .stat { text-align: center; }               /* cifra sta centrata peste text */
-.titles .stat svg { width: 40px; height: 40px; }   /* simbolul: la mijloc, langa cifra si text */
+.titles .stat { text-align: center; }
+.titles .stat svg { width: 40px; height: 40px; }
 .titles .stat span { display: block; margin-top: 6px; line-height: 1.3; }
 .titles .stat:first-child { padding-left: 30px; }   /* acelasi spatiu ca la celelalte, ca randul sa fie centrat */
 
-/* Cardurile disciplinelor: aceleasi ca pe homepage, dar pe mijloc */
 .discipline { max-width: 862px; margin: 0 auto; padding-top: 40px; }
 .discipline .fac strong { font-size: 36px; }
 .discipline .kicker { margin-bottom: 22px; }
-/* Simbolul si numele disciplinei, pe acelasi rand */
 .nume { display: flex; align-items: center; gap: 24px; }
 .simbol {
   display: grid;
@@ -57,7 +47,6 @@
   background: rgba(var(--c), .12);
 }
 
-/* Luminile din fundal stau in spatele titlului, nu in dreapta */
 .top .aura .o1 { right: calc(50% - 270px); top: -40px; }
 .top .aura .o2 { right: calc(50% + 180px); left: auto; top: 60px; }
 .top .aura .o3 { right: calc(50% - 560px); top: 20px; }
@@ -69,7 +58,6 @@
   .discipline { padding-top: 32px; }
 }
 
-/* Telefon: doua cifre pe primul rand, a treia pe mijloc, dedesubt */
 @media (max-width: 560px) {
   .titles .stats { display: grid; grid-template-columns: auto auto; margin-top: 28px; }
   .titles .stat, .titles .stat:first-child { justify-content: center; gap: 8px; padding: 0 9px; }
@@ -77,12 +65,10 @@
   .titles .stat svg { width: 32px; height: 32px; }
 }
 
-/* Telefoane foarte inguste: simbol si nume mai mici, ca sa incapa in card */
 @media (max-width: 359px) {
   .discipline .fac strong { font-size: 29px; }
   .nume { gap: 16px; }
   .simbol { width: 44px; height: 44px; }
 }
 
-/* "Cluj-Napoca" ramane pe un singur rand */
 .oras { white-space: nowrap; }

@@ -1,11 +1,5 @@
-/* ==========================================================================
-   fonturi.css  -  FONTURILE SITE-ULUI (fisierele sunt in folderul fonts)
-
-   DM Sans = textul normal, Newsreader = titlurile.
-   Newsreader Grile = aceleasi litere, putin mai groase, pentru paginile cu grile.
-   Fiecare font are doua fisiere: "latin" (literele obisnuite) si "latin-ext"
-   (diacriticele). Browserul le descarca doar pe cele de care are nevoie.
-   ========================================================================== */
+/* Newsreader Grile = aceleasi litere, putin mai groase, pentru paginile cu grile.
+   Fisierele "latin-ext" contin diacriticele. */
 
 @font-face {
   font-family: "DM Sans";

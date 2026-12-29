@@ -1,14 +1,7 @@
-/* ==========================================================================
-   examen.css  -  PAGINA UNUI EXAMEN (UBB-FMI)
-
-   Se incarca dupa grile.css, de unde vin cardul grilei, variantele si culorile
-   (corect / partial / gresit). Aici sunt panoul cu numerele grilelor, nota si
-   bara de jos de pe telefon.
-   ========================================================================== */
+/* Se incarca dupa grile.css, de unde vin cardul grilei, variantele si culorile */
 
 .titles .departament { margin-top: 12px; }
 
-/* Grila in stanga, panoul cu numere in dreapta */
 .pagina-examen {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 296px;
@@ -29,8 +22,6 @@
 .nav-grile button { min-width: 170px; }
 .nav-grile button:disabled, .bara-jos button:disabled { opacity: .4; cursor: default; }
 
-
-/* ==================== PANOUL CU NUMERELE GRILELOR ==================== */
 .panou {
   position: sticky;
   top: 20px;
@@ -63,7 +54,7 @@
 }
 .numere button:hover { border-color: var(--accent); }
 .numere button[aria-current] { outline: 2.5px solid var(--accent); outline-offset: 2px; }
-/* Starea fiecarei grile (clase puse de exam-script.js) */
+/* Clase puse de exam-script.js */
 .numere .completata { border-color: var(--btn); background: var(--btn); color: #fff; }
 .numere .corecta { border-color: var(--corect-bg); background: var(--corect-bg); color: #fff; }
 .numere .partiala {
@@ -75,7 +66,6 @@
 .numere .gresita { border-color: var(--gresit-bg); background: var(--gresit-bg); color: #fff; }
 .numere .necompletata { border: 1.5px dashed var(--muted); color: var(--muted); }
 
-/* Ce inseamna culorile, dupa ce se calculeaza nota */
 .legenda {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -93,7 +83,6 @@
 .legenda .gresita { background: var(--gresit-bg); }
 .legenda .necompletata { border: 1.5px dashed var(--muted); }
 
-/* Nota */
 .result-card { margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); text-align: center; }
 .result-card p { margin: 0; font-size: 14.5px; color: var(--muted); }
 .result-card strong {
@@ -104,7 +93,6 @@
   font-variant-numeric: lining-nums;
 }
 
-/* Butoanele mari: "Calculeaza nota" si cele secundare */
 .buton-plin, .buton-contur {
   display: block;
   width: 100%;
@@ -124,7 +112,6 @@
 .buton-contur:disabled { opacity: .45; cursor: default; }
 .panou .submit-button:not([hidden]) + .reset-button { margin-top: 10px; }
 
-/* Intrebarea "Ai 3 grile fara raspuns" */
 .intrebare {
   box-sizing: border-box;
   width: min(400px, calc(100vw - 32px));
@@ -140,12 +127,9 @@
 .intrebare p { margin: 0; color: var(--muted); }
 .intrebare .buton-contur { margin-top: 10px; }
 
-/* Bara de jos si butonul X exista doar pe ecrane mici */
 .bara-jos, .panou-inchide { display: none; }
 
-
-/* ==================== TABLETA SI TELEFON ====================
-   Panoul sta ascuns sub ecran; se deschide din bara de jos */
+/* Panoul sta ascuns sub ecran; se deschide din bara de jos */
 @media (max-width: 920px) {
   .pagina-examen { display: block; padding-top: 20px; padding-bottom: 60px; }
   .nav-grile { display: none; }
@@ -207,8 +191,6 @@
   .site-footer { padding-bottom: 74px; }      /* loc pentru bara de jos */
 }
 
-
-/* ==================== MODUL: EXERSARE SAU SIMULARE ==================== */
 .moduri {
   display: inline-flex;
   gap: 4px;
@@ -233,11 +215,9 @@
 .moduri button[aria-pressed="true"] { background: var(--btn); color: #fff; }
 .mod-descriere { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
 
-/* Exersare: "Verifica raspunsul" sta intre sageti, iar mesajul in card */
 .nav-grile .check-button { min-width: 190px; }
 .question-card .feedback { margin-top: 22px; }
 
-/* Cronometrul (doar la simulare) */
 .cronometru { margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); text-align: center; }
 .cronometru p { margin: 0; font-size: 14px; color: var(--muted); }
 .cronometru strong { display: block; margin-top: 2px; font: 600 34px/1.1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }

@@ -1,14 +1,6 @@
-// ==================================================
-// IMAGINILE GRILELOR DE INFORMATICĂ
 // Folosit de paginile de capitole și de examene.
 // Se încarcă înaintea scriptului paginii.
-// ==================================================
 
-
-// ==================================================
-// CADRUL UNEI IMAGINI
-// La apăsare, imaginea se deschide mare (vezi FEREASTRA DE ZOOM)
-// ==================================================
 
 function imageFrame(image, extraClass) {
 
@@ -45,11 +37,6 @@ function imageFrame(image, extraClass) {
 }
 
 
-// ==================================================
-// FEREASTRA DE ZOOM (una singură, pentru toate grilele)
-// Se închide cu X, cu Esc sau apăsând oriunde
-// ==================================================
-
 const zoomDialog = document.createElement("dialog");
 
 zoomDialog.classList.add("zoom");
@@ -68,8 +55,6 @@ const zoomArea = zoomDialog.querySelector(".zoom-zona");
 const zoomImage = zoomDialog.querySelector("img");
 
 function openZoom(image) {
-
-    // Imaginea nu s-a încărcat: nu avem ce mări
 
     if (!image.naturalWidth) {
         return;
@@ -111,10 +96,6 @@ zoomArea.addEventListener("scroll", () => updateScrollLine(zoomArea));
 
 zoomDialog.addEventListener("click", () => zoomDialog.close());
 
-
-// ==================================================
-// LUPA
-// ==================================================
 
 function createZoomButton(image) {
 
