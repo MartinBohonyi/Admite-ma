@@ -1,7 +1,4 @@
-// ==================================================
-// ÎNCARCĂ EXAMENUL ȘI CREEAZĂ GRILELE
-// Examenul vine din adresă: exam.html?exam=Admitere-2026
-// ==================================================
+// exam.html?exam=Admitere-2026
 
 const params = new URLSearchParams(window.location.search);
 
@@ -15,8 +12,6 @@ const exam = /^[\w()-]+$/.test(examName) ? examName : null;
 const questionsList = document.querySelector(".questions-list");
 const loadingText = document.querySelector(".mesaj");
 
-// Creează un element cu o clasă și, dacă e cazul, cu un conținut
-
 function createElement(tag, className, html = "") {
 
     const element = document.createElement(tag);
@@ -28,10 +23,6 @@ function createElement(tag, className, html = "") {
 
 }
 
-// ==================================================
-// O GRILĂ
-// ==================================================
-
 function createQuestionCard(questionData) {
 
     const questionCard = createElement("div", "question-card");
@@ -42,8 +33,6 @@ function createQuestionCard(questionData) {
 
     questionCard.dataset.number = number;
 
-    // CONTEXTUL (datele problemei)
-
     if (questionData.context) {
 
         questionCard.appendChild(
@@ -52,8 +41,6 @@ function createQuestionCard(questionData) {
 
     }
 
-
-    // NUMĂRUL ȘI ENUNȚUL
 
     const questionHeader = createElement("div", "question-header");
 
@@ -68,8 +55,6 @@ function createQuestionCard(questionData) {
     questionCard.appendChild(questionHeader);
 
     questionCard.appendChild(createElement("div", "question-divider"));
-
-    // VARIANTELE
 
     const answers = createElement("div", "answers");
 
@@ -96,10 +81,6 @@ function createQuestionCard(questionData) {
     return questionCard;
 
 }
-
-// ==================================================
-// AȘTEPTĂM FORMULELE ȘI FONTURILE
-// ==================================================
 
 async function typesetMath(card) {
 
@@ -144,10 +125,6 @@ async function typesetOtherCards() {
     }
 
 }
-
-// ==================================================
-// PORNIRE
-// ==================================================
 
 (exam ? fetch(`${exam}/exam.json`) : Promise.reject(new Error("Examen necunoscut")))
 

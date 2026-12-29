@@ -1,9 +1,5 @@
-// ==================================================
-// LINIA SUBȚIRE DE DERULARE (pe telefon)
-// Arată cât se vede dintr-o formulă sau imagine prea lată și
-// unde ai ajuns. O desenează css-ul (.deruleaza din grile.css);
-// aici îi dăm lungimea și poziția, în procente.
-// ==================================================
+// Lungimea și poziția liniei de derulare, în procente;
+// o desenează .deruleaza din grile.css
 
 function updateScrollLine(element) {
 

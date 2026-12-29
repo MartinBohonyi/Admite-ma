@@ -1,7 +1,3 @@
-// ==================================================
-// EXAMENE JSON
-// ==================================================
-
 const examene = [
     "../../Examene/Admitere-2026(iulie)/exam.json",
     "../../Examene/Concurs-2026/exam.json",
@@ -24,27 +20,14 @@ const examene = [
     ];
 
 
-// ==================================================
-// CATEGORIA SELECTATĂ
-// ==================================================
-
 const category =
     document.body.dataset.category;
 
 console.log("Categoria selectată:", category);
 
 
-// ==================================================
-// DUPĂ CÂTE ÎNCERCĂRI APARE BUTONUL
-// „Afișează răspunsul corect”
-// ==================================================
-
 const INCERCARI_PANA_LA_RASPUNS = 2;
 
-
-// ==================================================
-// ÎNCĂRCĂM TOATE JSON-URILE
-// ==================================================
 
 Promise.all(
 
@@ -77,17 +60,11 @@ Promise.all(
     const analysisQuestions = [];
 
 
-    // ==================================================
-    // EXTRAGEM GRILELE DIN TOATE EXAMENELE
-    // ==================================================
-
     exameneData.forEach(examen => {
 
         const examenData = examen.data;
 
         examenData.questions.forEach(questionData => {
-
-            // Luăm doar categoria selectată
 
             if (questionData.category !== category) {
                 return;
@@ -112,10 +89,6 @@ Promise.all(
     });
 
 
-    // ==================================================
-    // ÎNCERCĂM SĂ ÎNCĂRCĂM exam.json DIN CAPITOL
-    // ==================================================
-
     try {
 
         const response =
@@ -129,8 +102,6 @@ Promise.all(
 
 
             capitolData.questions.forEach(questionData => {
-
-                // Luăm doar categoria selectată
 
                 if (questionData.category !== category) {
                     return;
@@ -163,8 +134,7 @@ Promise.all(
 
     catch (error) {
 
-        // Nu există exam.json în acest capitol.
-        // Nu facem nimic și continuăm normal.
+        // Capitolul nu are exam.json: rămân doar grilele din examene
 
     }
 
@@ -175,10 +145,6 @@ Promise.all(
     );
 
 
-
-    // ==================================================
-    // RANDOMIZARE
-    // ==================================================
 
     function shuffle(array) {
 
@@ -204,16 +170,8 @@ Promise.all(
     shuffle(analysisQuestions);
 
 
-    // ==================================================
-    // INDEX GRILĂ
-    // ==================================================
-
     let currentQuestion = 0;
 
-
-    // ==================================================
-    // AFIȘARE GRILĂ
-    // ==================================================
 
     function showQuestion(index) {
 
@@ -239,10 +197,6 @@ Promise.all(
     `${questionData.basePath}images/Q${question.questionNumber}.png`
 );
 
-
-        // ==================================================
-        // SOURCE
-        // ==================================================
 
         const source =
             document.createElement("p");
@@ -274,10 +228,6 @@ Promise.all(
         }
 
 
-        // ==================================================
-        // QUESTION GROUP
-        // ==================================================
-
         const questionGroup =
             document.createElement("div");
 
@@ -286,11 +236,6 @@ Promise.all(
         );
 
 
-        // ==================================================
-        // CONTEXT
-        // ==================================================
-
-        
         if (question.questionContextImage) {
 
             const contextImage =
@@ -313,10 +258,6 @@ Promise.all(
         }
 
 
-        // ==================================================
-        // QUESTION CARD
-        // ==================================================
-
         const questionCard =
             document.createElement("div");
 
@@ -328,10 +269,6 @@ Promise.all(
             question.category;
 
 
-        // ==================================================
-        // QUESTION HEADER
-        // ==================================================
-
 const questionHeader =
     document.createElement("div");
 
@@ -339,10 +276,6 @@ questionHeader.classList.add(
     "question-header"
 );
 
-
-// ==================================================
-// NUMĂR
-// ==================================================
 
 const questionNumber =
     document.createElement("div");
@@ -358,10 +291,6 @@ questionHeader.appendChild(
     questionNumber
 );
 
-
-// ==================================================
-// ÎNTREBARE - TEXT SAU IMAGINE
-// ==================================================
 
 const questionImage =
     document.createElement("img");
@@ -384,8 +313,6 @@ questionHeader.appendChild(
 );
 
 
-// Lupa (din ../../zoom-script.js)
-
 questionHeader.appendChild(
     createZoomButton(questionImage)
 );
@@ -395,10 +322,6 @@ questionCard.appendChild(
     questionHeader
 );
 
-
-        // ==================================================
-        // DIVIDER
-        // ==================================================
 
         const divider =
             document.createElement("div");
@@ -411,10 +334,6 @@ questionCard.appendChild(
             divider
         );
 
-
-        // ==================================================
-        // ANSWERS
-        // ==================================================
 
         const answers =
             document.createElement("div");
@@ -479,10 +398,6 @@ questionCard.appendChild(
         );
 
 
-        // ==================================================
-        // MESAJ + „AFIȘEAZĂ RĂSPUNSUL CORECT”
-        // ==================================================
-
         const feedback = document.createElement("div");
 
         feedback.classList.add("feedback");
@@ -516,10 +431,6 @@ questionCard.appendChild(
             questionGroup
         );
 
-
-        // ==================================================
-        // BUTOANE
-        // ==================================================
 
         const buttonsContainer =
             document.createElement("div");
@@ -580,21 +491,15 @@ questionCard.appendChild(
         );
 
 
-        // ==================================================
-// SELECTARE / DESELECTARE
-// ==================================================
-
 const answerOptions =
     questionCard.querySelectorAll(
         ".answer-option"
     );
 
 
-// Starea grilei curente (o ia de la capăt când grila e afișată din nou)
-
 let attempts = 0;         // încercări greșite sau incomplete
-let lastChecked = "";     // ultima combinație verificată
-let canReveal = false;    // se poate afișa răspunsul corect?
+let lastChecked = "";
+let canReveal = false;
 let locked = false;       // răspunsul corect a fost afișat
 
 
@@ -641,11 +546,8 @@ answerOptions.forEach(option => {
             }
 
 
-            // ------------------------------------------
-            // SELECTARE / DESELECTARE
             // Doar varianta apăsată își pierde culoarea;
             // celelalte rămân colorate până la verificare
-            // ------------------------------------------
 
             const letter =
                 option.querySelector(".answer-letter");
@@ -657,8 +559,6 @@ answerOptions.forEach(option => {
             updateCheckButton();
 
 
-            // Mesajul vechi nu mai e valabil
-
             showFeedback("");
 
         }
@@ -667,17 +567,11 @@ answerOptions.forEach(option => {
 });
 
 
-        // ==================================================
-        // VERIFICARE
-        // ==================================================
-
         checkButton.addEventListener(
             "click",
             () => {
 
-                // ------------------------------------------
-                // „ÎNCEARCĂ DIN NOU”: grila o ia de la capăt
-                // ------------------------------------------
+                // „Încearcă din nou”: grila o ia de la capăt
 
                 if (locked) {
 
@@ -709,10 +603,6 @@ answerOptions.forEach(option => {
                     questionData.correctAnswer;
 
 
-                // ------------------------------------------
-                // LUĂM RĂSPUNSURILE SELECTATE
-                // ------------------------------------------
-
                 const selectedAnswers = [];
 
 
@@ -739,10 +629,6 @@ answerOptions.forEach(option => {
                 });
 
 
-                // ------------------------------------------
-                // NICIUN RĂSPUNS
-                // ------------------------------------------
-
                 if (
                     selectedAnswers.length === 0
                 ) {
@@ -757,10 +643,6 @@ answerOptions.forEach(option => {
                     "unanswered"
                 );
 
-
-                // ------------------------------------------
-                // ȘTERGEM REZULTATUL PRECEDENT
-                // ------------------------------------------
 
                 answerOptions.forEach(option => {
 
@@ -784,10 +666,7 @@ answerOptions.forEach(option => {
                 });
 
 
-                // ------------------------------------------
-                // COLORĂM DOAR VARIANTELE BIFATE
-                // (răspunsul corect nu se arată încă)
-                // ------------------------------------------
+                // Colorăm doar variantele bifate (răspunsul corect nu se arată încă)
 
                 answerOptions.forEach(option => {
 
@@ -806,10 +685,6 @@ answerOptions.forEach(option => {
 
                 });
 
-
-                // ------------------------------------------
-                // MESAJUL
-                // ------------------------------------------
 
                 const goodCount =
                     selectedAnswers.filter(
@@ -851,10 +726,6 @@ answerOptions.forEach(option => {
         );
 
 
-        // ==================================================
-        // AFIȘEAZĂ RĂSPUNSUL CORECT
-        // ==================================================
-
         revealButton.addEventListener("click", () => {
 
             answerOptions.forEach(option => {
@@ -872,8 +743,6 @@ answerOptions.forEach(option => {
 
             });
 
-            // Grila se blochează până la „Încearcă din nou”
-
             attempts = 0;
             canReveal = false;
             locked = true;
@@ -886,10 +755,6 @@ answerOptions.forEach(option => {
 
         });
 
-
-        // ==================================================
-        // URMĂTOAREA GRILĂ
-        // ==================================================
 
         skipButton.addEventListener(
             "click",
@@ -917,10 +782,6 @@ answerOptions.forEach(option => {
         );
 
 
-        // ==================================================
-        // GRILA ANTERIOARĂ
-        // ==================================================
-
         previousButton.addEventListener(
             "click",
             () => {
@@ -947,22 +808,14 @@ answerOptions.forEach(option => {
         );
 
 
-        // ==================================================
-        // MATHJAX
-        // ==================================================
-
         showWhenReady(page, typesetMath(questionGroup));
 
     }
 
 
-    // ==================================================
-    // SCHIMBĂM GRILA CÂND E GATA
     // Așteptăm formulele și imaginile, ca să nu se vadă cum
     // se încarcă. Dacă durează prea mult, o arătăm oricum:
-    // după 6 secunde prima grilă (până atunci scrie „Se încarcă
-    // grilele…”), după 2 secunde celelalte.
-    // ==================================================
+    // după 6 secunde prima grilă, după 2 secunde celelalte.
 
     async function showWhenReady(page, mathReady) {
 
@@ -1008,10 +861,6 @@ answerOptions.forEach(option => {
     }
 
 
-    // ==================================================
-    // AȘTEPTĂM MATHJAX
-    // ==================================================
-
     async function typesetMath(element) {
 
         while (
@@ -1033,10 +882,6 @@ answerOptions.forEach(option => {
 
     }
 
-
-    // ==================================================
-    // PORNIM CU PRIMA GRILĂ
-    // ==================================================
 
     if (analysisQuestions.length > 0) {
 

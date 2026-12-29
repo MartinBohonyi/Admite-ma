@@ -1,14 +1,9 @@
-// ==================================================
-// MESAJUL DE COOKIES ȘI GOOGLE ANALYTICS
-// Google Analytics se încarcă DOAR după ce vizitatorul
-// apasă „Accept”. Alegerea se ține minte în browser și se
-// poate schimba din linkul „Cookies” din subsol.
-// Aspectul este în css/layout.css.
-// ==================================================
+// Google Analytics se încarcă doar după ce vizitatorul apasă „Accept”.
+// Alegerea se poate schimba din linkul „Cookies” din subsol.
 
 const ANALYTICS_ID = "G-C263R13KZR";
 const COOKIES_KEY = "cookies";      // "accept" sau "refuz", apoi data alegerii
-const COOKIES_DAYS = 365;           // după un an întrebăm din nou
+const COOKIES_DAYS = 365;
 
 let cookiesChoice = null;
 
@@ -25,10 +20,6 @@ try {
     // Browserul nu permite salvarea: întrebăm la fiecare vizită
 }
 
-
-// ==================================================
-// GOOGLE ANALYTICS
-// ==================================================
 
 window.dataLayer = window.dataLayer || [];
 
@@ -84,8 +75,6 @@ function stopAnalytics() {
 
     }
 
-    // Ștergem cookie-urile puse de Google Analytics (_ga, _ga_...)
-
     document.cookie.split("; ").forEach(cookie => {
 
         const name = cookie.split("=")[0];
@@ -99,10 +88,6 @@ function stopAnalytics() {
 
 }
 
-
-// ==================================================
-// MESAJUL
-// ==================================================
 
 function chooseCookies(choice) {
 
@@ -149,8 +134,6 @@ function showCookies() {
             <button class="site-btn site-btn-fill" type="button" data-choice="accept">Accept</button>
         </div>`;
 
-    // Dacă a ales deja, îi arătăm ce a ales
-
     if (cookiesChoice) {
         message.querySelector("p").append(
             cookiesChoice === "accept" ? " · Ai ales: Accept" : " · Ai ales: Refuz"
@@ -171,10 +154,6 @@ function showCookies() {
 
 }
 
-
-// ==================================================
-// LA DESCHIDEREA PAGINII
-// ==================================================
 
 // Fără un acord valabil ștergem și cookie-urile rămase: de la versiunea
 // veche a site-ului sau de la un acord mai vechi de un an

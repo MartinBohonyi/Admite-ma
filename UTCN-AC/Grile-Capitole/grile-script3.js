@@ -1,7 +1,3 @@
-// ==================================================
-// EXAMENE JSON
-// ==================================================
-
 const examene = [
     "../../Examene/Admitere-2026/exam.json",
     "../../Examene/Admitere-2025/exam.json",
@@ -24,17 +20,10 @@ const examene = [
 ];
 
 
-// ==================================================
-// CATEGORIA SELECTATĂ
-// ==================================================
-
 const category =
     document.body.dataset.category;
 
-// ==================================================
-// CULEGEREA: ...html?sursa=culegere
-// Doar grilele din culegere, în ordinea din carte
-// ==================================================
+// ...html?sursa=culegere: doar grilele din culegere, în ordinea din carte
 
 const doarCulegere =
     new URLSearchParams(window.location.search).get("sursa") === "culegere";
@@ -53,20 +42,9 @@ if (doarCulegere) {
 
 }
 
-// ==================================================
-// DUPĂ CÂTE ÎNCERCĂRI APARE BUTONUL
-// „Afișează răspunsul corect”
-// ==================================================
-
 const INCERCARI_PANA_LA_RASPUNS = 2;
 
-// ==================================================
-// ÎNCĂRCĂM TOATE JSON-URILE
-// ==================================================
-
 Promise.all(
-
-    // La culegere nu avem nevoie de examene
 
     (doarCulegere ? [] : examene).map(async path => {
 
@@ -96,17 +74,11 @@ Promise.all(
 
     const analysisQuestions = [];
 
-    // ==================================================
-    // EXTRAGEM GRILELE DIN TOATE EXAMENELE
-    // ==================================================
-
     exameneData.forEach(examen => {
 
         const examenData = examen.data;
 
         examenData.questions.forEach(questionData => {
-
-            // Luăm doar categoria selectată
 
             if (questionData.category !== category) {
                 return;
@@ -128,10 +100,6 @@ Promise.all(
         });
 
     });
-
-    // ==================================================
-    // CULEGEREA: exam.json DIN FOLDERUL CAPITOLULUI
-    // ==================================================
 
     if (doarCulegere) {
 
@@ -158,10 +126,6 @@ Promise.all(
     }
 
 
-    // ==================================================
-    // RANDOMIZARE
-    // ==================================================
-
     function shuffle(array) {
 
         for (
@@ -186,15 +150,7 @@ Promise.all(
         shuffle(analysisQuestions);
     }
 
-    // ==================================================
-    // INDEX GRILĂ
-    // ==================================================
-
     let currentQuestion = 0;
-
-    // ==================================================
-    // CULEGERE: SARI LA O GRILĂ DUPĂ NUMĂR
-    // ==================================================
 
     const jumpForm = document.querySelector(".salt");
     const jumpInput = document.querySelector("#numarGrila");
@@ -242,16 +198,10 @@ Promise.all(
 
         });
 
-        // Mesajul dispare când scrii alt număr
-
         jumpInput.addEventListener("input", () => showJumpError(""));
 
     }
 
-
-    // ==================================================
-    // AFIȘARE GRILĂ
-    // ==================================================
 
     function showQuestion(index) {
 
@@ -274,10 +224,6 @@ Promise.all(
 
         const question =
             questionData.question;
-
-        // ==================================================
-        // SOURCE
-        // ==================================================
 
         const source =
             document.createElement("p");
@@ -307,20 +253,12 @@ Promise.all(
 
         }
 
-        // ==================================================
-        // QUESTION GROUP
-        // ==================================================
-
         const questionGroup =
             document.createElement("div");
 
         questionGroup.classList.add(
             "question-group"
         );
-
-        // ==================================================
-        // CONTEXT
-        // ==================================================
 
         if (question.context) {
 
@@ -335,10 +273,6 @@ Promise.all(
         }
 
 
-        // ==================================================
-        // QUESTION CARD
-        // ==================================================
-
         const questionCard =
             document.createElement("div");
 
@@ -349,18 +283,12 @@ Promise.all(
         questionCard.dataset.category =
             question.category;
 
-        // ==================================================
-        // QUESTION HEADER
-        // ==================================================
-
         const questionHeader =
             document.createElement("div");
 
         questionHeader.classList.add(
             "question-header"
         );
-
-        // NUMĂR
 
         const questionNumber =
             document.createElement("div");
@@ -371,8 +299,6 @@ Promise.all(
 
         questionNumber.textContent =
             question.questionNumber;
-
-        // TEXT
 
         const questionText =
             document.createElement("p");
@@ -396,10 +322,6 @@ Promise.all(
             questionHeader
         );
 
-        // ==================================================
-        // DIVIDER
-        // ==================================================
-
         const divider =
             document.createElement("div");
 
@@ -410,10 +332,6 @@ Promise.all(
         questionCard.appendChild(
             divider
         );
-
-        // ==================================================
-        // ANSWERS
-        // ==================================================
 
         const answers =
             document.createElement("div");
@@ -484,10 +402,6 @@ Promise.all(
 
         }
 
-        // ==================================================
-        // MESAJ + „AFIȘEAZĂ RĂSPUNSUL CORECT”
-        // ==================================================
-
         const feedback = document.createElement("div");
 
         feedback.classList.add("feedback");
@@ -515,10 +429,6 @@ Promise.all(
         page.appendChild(
             questionGroup
         );
-
-        // ==================================================
-        // BUTOANE
-        // ==================================================
 
         const buttonsContainer =
             document.createElement("div");
@@ -579,20 +489,14 @@ Promise.all(
             buttonsContainer
         );
 
-        // ==================================================
-// SELECTARE / DESELECTARE
-// ==================================================
-
 const answerOptions =
     questionCard.querySelectorAll(
         ".answer-option"
     );
 
-// Starea grilei curente (o ia de la capăt când grila e afișată din nou)
-
-let attempts = 0;         // încercări greșite
-let lastChecked = "";     // ultima variantă verificată
-let canReveal = false;    // se poate afișa răspunsul corect?
+let attempts = 0;
+let lastChecked = "";
+let canReveal = false;
 let locked = false;       // răspunsul corect a fost afișat
 
 // „Verifică răspunsul” se poate apăsa doar dacă e bifat ceva
@@ -652,8 +556,6 @@ answerOptions.forEach(option => {
 
             updateCheckButton();
 
-            // Mesajul vechi nu mai e valabil
-
             showFeedback("");
 
         }
@@ -661,17 +563,11 @@ answerOptions.forEach(option => {
 
 });
 
-        // ==================================================
-        // VERIFICARE
-        // ==================================================
-
         checkButton.addEventListener(
             "click",
             () => {
 
-                // ------------------------------------------
-                // „ÎNCEARCĂ DIN NOU”: grila o ia de la capăt
-                // ------------------------------------------
+                // „Încearcă din nou”: grila o ia de la capăt
 
                 if (locked) {
 
@@ -741,10 +637,6 @@ answerOptions.forEach(option => {
             }
         );
 
-        // ==================================================
-        // AFIȘEAZĂ RĂSPUNSUL CORECT
-        // ==================================================
-
         revealButton.addEventListener("click", () => {
 
             answerOptions.forEach(option => {
@@ -762,8 +654,6 @@ answerOptions.forEach(option => {
 
             });
 
-            // Grila se blochează până la „Încearcă din nou”
-
             attempts = 0;
             canReveal = false;
             locked = true;
@@ -775,10 +665,6 @@ answerOptions.forEach(option => {
             showFeedback("");
 
         });
-
-        // ==================================================
-        // URMĂTOAREA GRILĂ
-        // ==================================================
 
         skipButton.addEventListener(
             "click",
@@ -802,10 +688,6 @@ answerOptions.forEach(option => {
             }
         );
 
-        // ==================================================
-        // GRILA ANTERIOARĂ
-        // ==================================================
-
         previousButton.addEventListener(
             "click",
             () => {
@@ -828,17 +710,9 @@ answerOptions.forEach(option => {
             }
         );
 
-        // ==================================================
-        // MATHJAX
-        // ==================================================
-
         showWhenReady(page, typesetMath(questionGroup));
 
     }
-
-    // ==================================================
-    // INDICAȚIA DE REZOLVARE (doar la unele grile din culegere)
-    // ==================================================
 
     function createHintButton(hint, questionGroup) {
 
@@ -887,13 +761,9 @@ answerOptions.forEach(option => {
     }
 
 
-    // ==================================================
-    // SCHIMBĂM GRILA CÂND E GATA
     // Așteptăm formulele și imaginile, ca să nu se vadă cum
     // se încarcă. Dacă durează prea mult, o arătăm oricum:
-    // după 6 secunde prima grilă (până atunci scrie „Se încarcă
-    // grilele…”), după 2 secunde celelalte.
-    // ==================================================
+    // după 6 secunde prima grilă, după 2 secunde celelalte.
 
     async function showWhenReady(page, mathReady) {
 
@@ -922,10 +792,6 @@ answerOptions.forEach(option => {
 
     }
 
-    // ==================================================
-    // AȘTEPTĂM MATHJAX
-    // ==================================================
-
     async function typesetMath(element) {
 
         while (
@@ -945,10 +811,6 @@ answerOptions.forEach(option => {
         ]);
 
     }
-
-    // ==================================================
-    // PORNIM CU PRIMA GRILĂ
-    // ==================================================
 
     if (analysisQuestions.length > 0) {
 

@@ -1,7 +1,3 @@
-/* ==========================================================================
-   confidentialitate.css  -  TEXTUL PAGINII DE CONFIDENTIALITATE
-   ========================================================================== */
-
 .politica { max-width: 760px; padding-top: 36px; padding-bottom: 80px; }
 .politica h2 { margin: 34px 0 8px; font: 600 24px/1.25 var(--serif); color: var(--ink); }
 .politica p, .politica li { margin: 0; font-size: 17px; line-height: 1.65; color: var(--muted); }
@@ -11,7 +7,6 @@
 .politica .pe-scurt h2 { margin-top: 0; }
 .politica b { color: var(--ink); }
 
-/* "Detalii tehnice": inchis la inceput */
 .politica details { margin-top: 38px; padding: 0 24px; border: 1px solid var(--card-line); border-radius: 18px; }
 .politica summary { display: flex; align-items: center; gap: 14px; padding: 16px 0; font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
 .politica summary::-webkit-details-marker { display: none; }

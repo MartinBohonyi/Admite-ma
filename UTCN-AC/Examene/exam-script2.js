@@ -1,12 +1,6 @@
-// ==================================================
-// EXAMENUL: două moduri, cu aceleași grile
-//   Exersare  - verifici fiecare grilă când vrei
-//   Simulare  - 3 ore, nota se calculează la final
-// Grilele sunt create de loading-script.js, care apelează
-// la final initExam(data)
-// ==================================================
+// Grilele sunt create de loading-script.js, care apelează la final initExam(data)
 
-const DURATA_SIMULARE = 3 * 60 * 60 * 1000;    // 3 ore, ca la admitere
+const DURATA_SIMULARE = 3 * 60 * 60 * 1000;
 const INCERCARI_PANA_LA_RASPUNS = 2;
 const PUNCTE_OFICIU = 4;                       // 4 + 30 de grile x 0,2 = 10
 
@@ -33,10 +27,7 @@ const modeText = document.querySelector(".mod-descriere");
 const previousButtons = document.querySelectorAll(".grila-anterioara");
 const nextButtons = document.querySelectorAll(".grila-urmatoare");
 
-// ==================================================
-// ÎNTREBARE DE CONFIRMARE
 // Răspunsul vine ca true (butonul plin) sau false
-// ==================================================
 
 const confirmDialog = document.querySelector(".intrebare");
 
@@ -73,7 +64,7 @@ function initExam(data) {
 
     const questionCards = [...document.querySelectorAll(".question-card")];
 
-    let mode = "exersare";         // fiecare examen începe cu exersarea
+    let mode = "exersare";
     let currentQuestion = 0;
     let testCorectat = false;      // simulare: nota a fost calculată
     let practiceGraded = false;    // exersare: se vede nota răspunsurilor de acum
@@ -83,8 +74,6 @@ function initExam(data) {
     let pausedLeft = 0;            // simulare: timpul rămas cât pagina e ascunsă
     let gradedLeft = 0;            // simulare: timpul rămas la calcularea notei
     let timeWasUp = false;
-
-    // Variantele bifate la o grilă, de exemplu ["A", "C"]
 
     function getSelectedAnswers(card) {
 
@@ -97,8 +86,6 @@ function initExam(data) {
     function getLetters(card) {
         return card.querySelectorAll(".answer-letter");
     }
-
-    // Corectă sau greșită (pentru culori și mesaje)
 
     function getStatus(questionData, selectedAnswers) {
 
@@ -120,10 +107,6 @@ function initExam(data) {
         "": "necompletată"
     };
 
-    // ==================================================
-    // EXERSARE: starea fiecărei grile și mesajul din card
-    // ==================================================
-
     const practice = questionCards.map(card => {
 
         const feedback = document.createElement("div");
@@ -140,7 +123,7 @@ function initExam(data) {
         return {
             feedback: feedback,
             attempts: 0,          // încercări greșite sau incomplete
-            lastChecked: "",      // ultima combinație verificată
+            lastChecked: "",
             canReveal: false,
             locked: false,        // răspunsul corect a fost afișat
             status: ""            // rezultatul ultimei verificări
@@ -281,8 +264,6 @@ function initExam(data) {
 
         });
 
-        // Grila se blochează până la „Încearcă din nou”
-
         state.attempts = 0;
         state.canReveal = false;
         state.locked = true;
@@ -303,8 +284,6 @@ function initExam(data) {
             .addEventListener("click", () => revealAnswer(index));
 
     });
-
-    // O grilă revine la început (fără bife, culori, mesaje)
 
     function resetQuestion(index) {
 
@@ -334,10 +313,6 @@ function initExam(data) {
         showFeedback(index, "");
 
     }
-
-    // ==================================================
-    // PANOUL CU NUMERE
-    // ==================================================
 
     questionCards.forEach((card, index) => {
 
@@ -378,8 +353,6 @@ function initExam(data) {
 
     }
 
-    // Culorile și textul panoului, după mod
-
     function updatePanel() {
 
         if (mode === "simulare" && testCorectat) {
@@ -395,8 +368,6 @@ function initExam(data) {
             const hasAnswer = getSelectedAnswers(card).length > 0;
 
             if (mode === "exersare" && practice[index].status) {
-
-                // Exersare: culoarea ultimei verificări
 
                 const status = practice[index].status;
 
@@ -420,8 +391,6 @@ function initExam(data) {
 
         totals.necompletata = questionCards.length - completed;
 
-        // La exersare, resetarea se poate apăsa doar dacă ai lucrat ceva
-
         resetButton.disabled =
             mode === "exersare" &&
             completed === 0 &&
@@ -440,10 +409,6 @@ function initExam(data) {
         numbers.children[currentQuestion].setAttribute("aria-current", "true");
 
     }
-
-    // ==================================================
-    // NAVIGAREA: se vede o singură grilă
-    // ==================================================
 
     function showQuestion(index) {
 
@@ -508,10 +473,6 @@ function initExam(data) {
 
     checkButton.addEventListener("click", checkQuestion);
 
-    // ==================================================
-    // PANOUL PE TELEFON
-    // ==================================================
-
     function openPanel() {
 
         panel.classList.add("deschis");
@@ -544,10 +505,6 @@ function initExam(data) {
         }
 
     });
-
-    // ==================================================
-    // SELECTARE / DESELECTARE RĂSPUNSURI
-    // ==================================================
 
     questionCards.forEach((card, index) => {
 
@@ -591,10 +548,6 @@ function initExam(data) {
 
     });
 
-    // ==================================================
-    // SIMULARE: CRONOMETRUL
-    // ==================================================
-
     function formatTime(milliseconds) {
 
         const seconds = Math.max(0, Math.round(milliseconds / 1000));
@@ -618,8 +571,6 @@ function initExam(data) {
         updatePhoneBar();
 
         saveProgress();
-
-        // Timpul a expirat: nota se calculează singură
 
         if (left <= 0) {
             gradeExam(true);
@@ -691,10 +642,6 @@ function initExam(data) {
 
     });
 
-    // ==================================================
-    // SIMULARE: PUNCTAJUL UNEI GRILE
-    // ==================================================
-
     function getQuestionScore(questionData, selectedAnswers) {
 
         // Răspuns corect: 0,2 puncte. Greșit sau necompletat: 0
@@ -705,10 +652,6 @@ function initExam(data) {
 
     }
 
-
-    // ==================================================
-    // SIMULARE: CALCULEAZĂ NOTA
-    // ==================================================
 
     function gradeExam(timeIsUp = false) {
 
@@ -723,8 +666,6 @@ function initExam(data) {
         if (confirmDialog.open) {
             confirmDialog.close();
         }
-
-        // Cât timp a durat (sau că a expirat)
 
         gradedLeft = timeIsUp ? 0 : Math.max(0, deadline - Date.now());
         timeWasUp = timeIsUp;
@@ -752,8 +693,6 @@ function initExam(data) {
 
             scor += getQuestionScore(questionData, selectedAnswers);
 
-            // Colorăm variantele
-
             card.classList.add("blocat");
 
             getLetters(card).forEach(letter => {
@@ -770,8 +709,6 @@ function initExam(data) {
                 }
 
             });
-
-            // Colorăm numărul din panou
 
             const status = getStatus(questionData, selectedAnswers);
 
@@ -820,8 +757,6 @@ function initExam(data) {
 
             if (!grade) {
 
-                // Ne întoarcem la prima grilă fără răspuns
-
                 closePanel();
 
                 showQuestion(
@@ -845,11 +780,8 @@ function initExam(data) {
 
     });
 
-    // ==================================================
-    // EXERSARE: NOTA RĂSPUNSURILOR DE ACUM
     // Aceeași formulă ca la simulare; grilele nu se blochează,
     // iar nota dispare când schimbi un răspuns
-    // ==================================================
 
     function gradePractice() {
 
@@ -878,10 +810,6 @@ function initExam(data) {
 
     }
 
-    // ==================================================
-    // DE LA CAPĂT (Reia examenul / schimbarea modului)
-    // ==================================================
-
     function resetAll() {
 
         testCorectat = false;
@@ -895,8 +823,6 @@ function initExam(data) {
         questionCards.forEach((card, index) => resetQuestion(index));
 
     }
-
-    // Ce se vede în fiecare mod
 
     function updateLayout() {
 
@@ -917,8 +843,6 @@ function initExam(data) {
 
         timerBox.hidden = !isSimulation;
         resultCard.hidden = !graded && !(practiceGraded && !isSimulation);
-
-        // Exersare: se vede mereu. Simulare: doar după notă
 
         resetButton.hidden = isSimulation && !graded;
         resetButton.textContent =
@@ -953,11 +877,8 @@ function initExam(data) {
 
     }
 
-    // ==================================================
-    // PROGRESUL SALVAT ÎN BROWSER (localStorage)
     // Fiecare examen are două salvări: una la exersare, una la simulare.
     // Schimbarea modului nu șterge nimic; resetarea o ia de la capăt
-    // ==================================================
 
     const STORAGE_KEY =
         "progres:" + location.pathname + "?" +
@@ -983,8 +904,6 @@ function initExam(data) {
             graded: testCorectat,
             timeWasUp: timeWasUp
         };
-
-        // La exersare păstrăm și verificările: culori, mesaje, încercări
 
         if (mode === "exersare") {
 
@@ -1067,8 +986,6 @@ function initExam(data) {
 
     }
 
-
-    // Deschide un mod: continuă ce e salvat sau pornește de la zero
 
     function openMode(newMode) {
 
@@ -1218,10 +1135,6 @@ function initExam(data) {
 
     });
 
-
-    // ==================================================
-    // PORNIRE
-    // ==================================================
 
     // Examenul se deschide mereu în Exersare
 
